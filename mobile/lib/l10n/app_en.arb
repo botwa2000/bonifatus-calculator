@@ -993,5 +993,10 @@
   "redeemErrorGeneric": "Couldn’t connect. Check your internet connection and try again.",
   "@redeemErrorGeneric": {
     "description": "Redeem failed: network or server error"
-  }
+  },
+  "settingsDeleteAccountEmailLabel": "Your e-mail address",
+  "settingsDeleteAccountEmailHint": "You sign in with Google or Apple. Type your e-mail address to confirm.",
+  "settingsDeleteAccountWrongPassword": "Incorrect password.",
+  "settingsDeleteAccountEmailMismatch": "The e-mail address does not match this account.",
+  "settingsDeleteAccountError": "Your account could not be deleted. Please try again."
 }

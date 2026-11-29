@@ -649,5 +649,10 @@
   "redeemErrorExpired": "Срок действия кода истёк. Попроси у родителей новый.",
   "redeemErrorRateLimited": "Слишком много неверных кодов. Попробуй снова через {minutes} мин.",
   "redeemErrorBusy": "Попробуй ещё раз через минуту.",
-  "redeemErrorGeneric": "Не удалось подключиться. Проверь интернет и попробуй ещё раз."
+  "redeemErrorGeneric": "Не удалось подключиться. Проверь интернет и попробуй ещё раз.",
+  "settingsDeleteAccountEmailLabel": "Ваш адрес электронной почты",
+  "settingsDeleteAccountEmailHint": "Вы входите через Google или Apple. Введите адрес электронной почты для подтверждения.",
+  "settingsDeleteAccountWrongPassword": "Неверный пароль.",
+  "settingsDeleteAccountEmailMismatch": "Адрес электронной почты не совпадает с этим аккаунтом.",
+  "settingsDeleteAccountError": "Не удалось удалить аккаунт. Попробуйте ещё раз."
 }

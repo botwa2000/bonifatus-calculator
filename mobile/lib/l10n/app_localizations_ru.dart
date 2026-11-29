@@ -1850,4 +1850,22 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get redeemErrorGeneric =>
       'Не удалось подключиться. Проверь интернет и попробуй ещё раз.';
+
+  @override
+  String get settingsDeleteAccountEmailLabel => 'Ваш адрес электронной почты';
+
+  @override
+  String get settingsDeleteAccountEmailHint =>
+      'Вы входите через Google или Apple. Введите адрес электронной почты для подтверждения.';
+
+  @override
+  String get settingsDeleteAccountWrongPassword => 'Неверный пароль.';
+
+  @override
+  String get settingsDeleteAccountEmailMismatch =>
+      'Адрес электронной почты не совпадает с этим аккаунтом.';
+
+  @override
+  String get settingsDeleteAccountError =>
+      'Не удалось удалить аккаунт. Попробуйте ещё раз.';
 }

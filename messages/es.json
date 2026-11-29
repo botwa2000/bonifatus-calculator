@@ -179,7 +179,8 @@
     "faq19Q": "¿Pueden varios padres conectarse a un mismo hijo?",
     "faq19A": "¡Sí! Un hijo puede estar conectado a varios padres y cada padre puede tener varios hijos conectados. Cada padre puede personalizar sus propios factores de bonificación de forma independiente para cada hijo.",
     "faq20Q": "¿Cumple Bonifatus con el GDPR?",
-    "faq20A": "Sí. Bonifatus opera desde Alemania y cumple plenamente con el Reglamento General de Protección de Datos de la UE. Tus datos se almacenan en servidores alemanes, solo recopilamos lo necesario para el servicio y tienes pleno derecho a acceder, corregir, exportar y eliminar tus datos en cualquier momento."
+    "faq20A": "Sí. Bonifatus opera desde Alemania y cumple plenamente con el Reglamento General de Protección de Datos de la UE. Tus datos se almacenan en servidores alemanes, solo recopilamos lo necesario para el servicio y tienes pleno derecho a acceder, corregir, exportar y eliminar tus datos en cualquier momento.",
+    "footerDeleteAccount": "Eliminar cuenta"
   },
   "auth": {
     "welcomeBack": "¡Bienvenido de nuevo! Inicia sesión en tu cuenta",
@@ -888,7 +889,7 @@
   "privacy": {
     "title": "Política de privacidad",
     "lastUpdated": "Última actualización:",
-    "lastUpdatedDate": "28 de noviembre de 2026",
+    "lastUpdatedDate": "29 de noviembre de 2026",
     "introTitle": "Introducción",
     "introDesc": "Bonifatus (\"nosotros\", \"nos\", \"nuestro\") se compromete a proteger su privacidad. Esta Política de privacidad explica cómo recopilamos, utilizamos, almacenamos y protegemos su información personal cuando utiliza nuestra plataforma en bonifatus.com.",
     "controllerTitle": "Responsable del tratamiento de datos",
@@ -926,7 +927,7 @@
     "thirdPartyL2": "Netcup SMTP: envío de correos electrónicos para códigos de verificación y notificaciones. Su dirección de correo electrónico se transmite para enviar los mensajes.",
     "thirdPartyL3": "Financial Modeling Prep API: datos opcionales del mercado bursátil para el simulador de inversiones. No se comparte ningún dato personal con este servicio.",
     "thirdPartyL4": "Google Analytics 4 (Google Ireland Ltd.): solo si permites la analítica en el aviso de cookies. Mide las visitas al sitio web con cookies (_ga). Google Signals y la personalización de anuncios están desactivados. Puedes retirar tu consentimiento en cualquier momento con el icono de cookies. Consulta la política de privacidad de Google.",
-    "thirdPartyL5": "Google Analytics para Firebase (Google Ireland Ltd.) en las apps de iOS y Android: qué pantallas de la app se abren y cómo se usa, con un ID aleatorio de instancia de la app. No se recopilan identificadores publicitarios y la personalización de anuncios está desactivada.",
+    "thirdPartyL5": "Google Analytics para Firebase (Google Ireland Ltd.) en las apps de iOS y Android: qué pantallas de la app se abren y cómo se usa, con un ID aleatorio de instancia de la app. Google deduce una ubicación aproximada (país o región) a partir de la dirección IP abreviada. No se recopilan identificadores publicitarios y la personalización de anuncios está desactivada.",
     "reminderTitle": "Recordatorio del día de notas por correo (Zeugnis-Erinnerung)",
     "reminderDesc": "En nuestras guías en alemán sobre el boletín de mitad de curso (Halbjahreszeugnis) puede pedir que le recordemos el día de entrega de notas de su estado federado. Se aplica lo siguiente:",
     "reminderL1": "Datos: su dirección de correo y el estado federado elegido. Como prueba de su consentimiento guardamos también cuándo solicitó el recordatorio y cuándo lo confirmó, y en qué página estaba el formulario. Para ello no guardamos su dirección IP.",
@@ -956,7 +957,8 @@
     "changesTitle": "Cambios en esta política",
     "changesDesc": "Podemos actualizar esta Política de privacidad periódicamente. Notificaremos a los usuarios registrados de cambios sustanciales por correo electrónico. La fecha de \"Última actualización\" en la parte superior refleja la revisión más reciente.",
     "contactTitle": "Contacto",
-    "contactDesc": "Para consultas sobre privacidad, solicitudes de acceso a datos o para ejercer cualquiera de sus derechos, contáctenos en:"
+    "contactDesc": "Para consultas sobre privacidad, solicitudes de acceso a datos o para ejercer cualquiera de sus derechos, contáctenos en:",
+    "deletePageLead": "Cómo eliminar su cuenta y qué se elimina o se conserva:"
   },
   "terms": {
     "title": "Términos de servicio",
@@ -1210,7 +1212,12 @@
     "redeemExpired": "Este código ha caducado. Pide uno nuevo a tus padres.",
     "redeemRateLimited": "Demasiados códigos incorrectos. Inténtalo de nuevo en {minutes} min.",
     "redeemBusy": "Inténtalo de nuevo en un momento.",
-    "connectButton": "Conectar"
+    "connectButton": "Conectar",
+    "deleteWhat": "Esto elimina al instante tu perfil, notas, recompensas, conexiones familiares y estadísticas de uso. No se puede deshacer.",
+    "deleteConfirmPassword": "Escribe tu contraseña para confirmar",
+    "deleteConfirmEmail": "Inicias sesión con Google o Apple. Escribe tu dirección de correo para confirmar",
+    "deleteWrongPassword": "Contraseña incorrecta.",
+    "deleteEmailMismatch": "La dirección de correo no coincide con esta cuenta."
   },
   "about": {
     "title": "Acerca de Bonifatus",
@@ -1296,7 +1303,9 @@
     "compareTitle": "Comparar apps de recompensas por notas",
     "compareDescription": "Descubre cómo Bonifatus se compara con otras apps que recompensan a los niños por sus resultados académicos.",
     "compareAppsTitle": "Apps que premian las buenas notas: Comparativa",
-    "compareAppsDescription": "Una comparativa detallada de apps que recompensan a los niños por sus buenas notas, incluyendo Bonifatus, ClassDojo, GoHenry y más."
+    "compareAppsDescription": "Una comparativa detallada de apps que recompensan a los niños por sus buenas notas, incluyendo Bonifatus, ClassDojo, GoHenry y más.",
+    "deleteAccountTitle": "Eliminar tu cuenta",
+    "deleteAccountDescription": "Cómo eliminar tu cuenta de Bonifatus en la app o en bonifatus.com: qué se elimina y qué se conserva."
   },
   "tools": {
     "indexTitle": "Herramientas gratuitas para padres",
@@ -1452,5 +1461,30 @@
     "dashboardButton": "Ir al panel",
     "expiredTitle": "Esta invitación ha caducado",
     "expiredText": "Este código es de una invitación antigua y ya no funciona. Pide a tu madre o padre que te envíe una nueva invitación en Bonifatus: es válida durante 7 días."
+  },
+  "deleteAccountPage": {
+    "title": "Eliminar tu cuenta de Bonifatus",
+    "intro": "Cómo eliminar tu cuenta de Bonifatus – Grade Rewards (la app para Android e iOS y bonifatus.com) y qué ocurre con tus datos. La eliminación es inmediata y no se puede deshacer.",
+    "appTitle": "En la app",
+    "appStep1": "Abre Bonifatus e inicia sesión.",
+    "appStep2": "Ve a Ajustes y toca «Eliminar cuenta».",
+    "appStep3": "Confirma con tu contraseña. Si inicias sesión con Google o Apple, escribe tu dirección de correo electrónico. Después toca «Eliminar cuenta».",
+    "webTitle": "En bonifatus.com",
+    "webStep1": "Inicia sesión en bonifatus.com.",
+    "webStep2": "Abre Perfil → Zona de peligro.",
+    "webStep3": "Confirma con tu contraseña (cuentas de Google o Apple: tu dirección de correo) y haz clic en «Eliminar cuenta».",
+    "emailTitle": "Si no puedes iniciar sesión",
+    "emailDesc": "Escribe a {email} desde la dirección de correo de tu cuenta y pide que la eliminemos. La eliminamos en el plazo de un mes y te lo confirmamos por correo.",
+    "deletedTitle": "Qué se elimina",
+    "deletedL1": "Tu cuenta: nombre, dirección de correo, fecha de nacimiento, contraseña y la vinculación con tu inicio de sesión de Google o Apple.",
+    "deletedL2": "Todo lo que has introducido: notas, asignaturas, boletines, recompensas, puntos y liquidaciones.",
+    "deletedL3": "Las conexiones familiares y los códigos de invitación. Lo que compartes con un padre o hijo conectado (por ejemplo, las liquidaciones de ese hijo) desaparece también de su cuenta.",
+    "deletedL4": "Las estadísticas de uso y los comentarios vinculados a tu cuenta o a tu instalación de la app.",
+    "keptTitle": "Qué se conserva y durante cuánto tiempo",
+    "keptL1": "Los registros de seguridad (intentos de inicio de sesión con dirección IP y versión del navegador o de la app) se conservan hasta 90 días para prevenir fraudes. Ya no remiten a tu cuenta.",
+    "keptL2": "Las estadísticas de la app en Google Analytics for Firebase usan un ID aleatorio de instancia de la app que no está vinculado a tu cuenta. Google las elimina al terminar el plazo de conservación de Google Analytics.",
+    "keptL3": "Los recordatorios del día de notas (Zeugnis-Erinnerung) de bonifatus.com no forman parte de tu cuenta. El enlace para darse de baja de cada correo de recordatorio elimina tu dirección al instante.",
+    "childrenTitle": "Cuentas de niños",
+    "childrenDesc": "Los niños eliminan su propia cuenta de la misma forma. Un padre o una madre que quiera eliminar la cuenta de su hijo puede hacerlo en el dispositivo del niño o escribirnos como se indica arriba."
   }
 }

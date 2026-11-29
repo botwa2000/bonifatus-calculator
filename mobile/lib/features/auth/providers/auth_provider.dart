@@ -85,10 +85,10 @@ class AuthStateNotifier extends AsyncNotifier<AuthState> {
     return result;
   }
 
-  Future<void> deleteAccount({required String password}) async {
-    state = const AsyncValue.loading();
+  /// Throws when the server refuses; the account and session then stay as they were.
+  Future<void> deleteAccount({String? password, String? confirmEmail}) async {
     final service = ref.read(authServiceProvider);
-    await service.deleteAccount(password: password);
+    await service.deleteAccount(password: password, confirmEmail: confirmEmail);
     state = AsyncValue.data(AuthState.unauthenticated());
   }
 }

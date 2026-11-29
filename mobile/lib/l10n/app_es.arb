@@ -649,5 +649,10 @@
   "redeemErrorExpired": "Este código ha caducado. Pide uno nuevo a tus padres.",
   "redeemErrorRateLimited": "Demasiados códigos incorrectos. Inténtalo de nuevo en {minutes} min.",
   "redeemErrorBusy": "Inténtalo de nuevo en un momento.",
-  "redeemErrorGeneric": "No se pudo conectar. Comprueba tu conexión a internet e inténtalo de nuevo."
+  "redeemErrorGeneric": "No se pudo conectar. Comprueba tu conexión a internet e inténtalo de nuevo.",
+  "settingsDeleteAccountEmailLabel": "Tu dirección de correo",
+  "settingsDeleteAccountEmailHint": "Inicias sesión con Google o Apple. Escribe tu dirección de correo para confirmar.",
+  "settingsDeleteAccountWrongPassword": "Contraseña incorrecta.",
+  "settingsDeleteAccountEmailMismatch": "La dirección de correo no coincide con esta cuenta.",
+  "settingsDeleteAccountError": "No se pudo eliminar la cuenta. Inténtalo de nuevo."
 }

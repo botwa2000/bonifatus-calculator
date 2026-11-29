@@ -649,5 +649,10 @@
   "redeemErrorExpired": "Questo codice è scaduto. Chiedine uno nuovo ai tuoi genitori.",
   "redeemErrorRateLimited": "Troppi codici errati. Riprova tra {minutes} min.",
   "redeemErrorBusy": "Riprova tra un momento.",
-  "redeemErrorGeneric": "Connessione non riuscita. Controlla la connessione a internet e riprova."
+  "redeemErrorGeneric": "Connessione non riuscita. Controlla la connessione a internet e riprova.",
+  "settingsDeleteAccountEmailLabel": "Il tuo indirizzo e-mail",
+  "settingsDeleteAccountEmailHint": "Accedi con Google o Apple. Inserisci il tuo indirizzo e-mail per confermare.",
+  "settingsDeleteAccountWrongPassword": "Password errata.",
+  "settingsDeleteAccountEmailMismatch": "L’indirizzo e-mail non corrisponde a questo account.",
+  "settingsDeleteAccountError": "Non è stato possibile eliminare l’account. Riprova."
 }

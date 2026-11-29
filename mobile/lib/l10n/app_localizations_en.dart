@@ -1840,4 +1840,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get redeemErrorGeneric =>
       'Couldn’t connect. Check your internet connection and try again.';
+
+  @override
+  String get settingsDeleteAccountEmailLabel => 'Your e-mail address';
+
+  @override
+  String get settingsDeleteAccountEmailHint =>
+      'You sign in with Google or Apple. Type your e-mail address to confirm.';
+
+  @override
+  String get settingsDeleteAccountWrongPassword => 'Incorrect password.';
+
+  @override
+  String get settingsDeleteAccountEmailMismatch =>
+      'The e-mail address does not match this account.';
+
+  @override
+  String get settingsDeleteAccountError =>
+      'Your account could not be deleted. Please try again.';
 }

@@ -24,6 +24,8 @@ type ParentConnection = {
 
 interface ProfileClientProps {
   email: string
+  /** False for accounts created with Google or Apple: they confirm deletion with their e-mail. */
+  hasPassword: boolean
   fullName: string
   dateOfBirth: string | null
   themePreference: ThemeChoice
@@ -56,6 +58,7 @@ function resolveInitialTab(initialTab: string | undefined, role: 'parent' | 'chi
 
 export default function ProfileClient({
   email,
+  hasPassword,
   fullName,
   dateOfBirth,
   themePreference,
@@ -367,20 +370,37 @@ export default function ProfileClient({
     setSaving((prev) => ({ ...prev, school: false }))
   }
 
-  const handleDeleteAccount = async () => {
+  const [deleteConfirm, setDeleteConfirm] = useState('')
+  const [deleteError, setDeleteError] = useState('')
+  const handleDeleteAccount = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!deleteConfirm.trim()) return
+    setDeleteError('')
     setSaving((prev) => ({ ...prev, deleting: true }))
     try {
-      const response = await fetch('/api/profile/delete', { method: 'POST' })
+      const response = await fetch('/api/profile/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(
+          hasPassword ? { password: deleteConfirm } : { confirmEmail: deleteConfirm.trim() }
+        ),
+      })
       if (!response.ok) {
         const data = await response.json().catch(() => ({}))
-        throw new Error(data.error || ta('unexpectedError'))
+        throw new Error(
+          data.errorCode === 'wrong_password'
+            ? t('deleteWrongPassword')
+            : data.errorCode === 'email_mismatch'
+              ? t('deleteEmailMismatch')
+              : ta('unexpectedError')
+        )
       }
       showStatus(t('accountDeleted'), 'success')
       await signOut({ redirect: false })
       router.push('/')
       router.refresh()
     } catch (error) {
-      showStatus(error instanceof Error ? error.message : ta('unexpectedError'), 'error')
+      setDeleteError(error instanceof Error ? error.message : ta('unexpectedError'))
     } finally {
       setSaving((prev) => ({ ...prev, deleting: false }))
     }
@@ -1033,14 +1053,41 @@ export default function ProfileClient({
               </h2>
               <p className="text-sm text-error-600 dark:text-error-200">{t('dangerDesc')}</p>
             </div>
-            <button
-              type="button"
-              onClick={handleDeleteAccount}
-              disabled={saving.deleting}
-              className="w-full px-4 py-2 rounded-lg bg-error-600 text-white font-semibold hover:bg-error-700 transition-colors disabled:opacity-60"
-            >
-              {saving.deleting ? t('deleting') : t('deleteAccount')}
-            </button>
+            <p className="text-sm text-error-700 dark:text-error-200">{t('deleteWhat')}</p>
+            <form onSubmit={handleDeleteAccount} className="space-y-3">
+              <label className="block text-sm font-medium text-error-700 dark:text-error-200">
+                {hasPassword ? t('deleteConfirmPassword') : t('deleteConfirmEmail')}
+                <input
+                  type={hasPassword ? 'password' : 'email'}
+                  autoComplete={hasPassword ? 'current-password' : 'off'}
+                  value={deleteConfirm}
+                  onChange={(e) => {
+                    setDeleteConfirm(e.target.value)
+                    setDeleteError('')
+                  }}
+                  aria-invalid={deleteError ? true : undefined}
+                  aria-describedby={deleteError ? 'delete-error' : undefined}
+                  placeholder={hasPassword ? undefined : email}
+                  className="mt-1 w-full rounded-lg border border-error-300 dark:border-error-700 bg-white dark:bg-neutral-900 px-3 py-2 text-neutral-900 dark:text-neutral-100"
+                />
+              </label>
+              {deleteError && (
+                <p
+                  id="delete-error"
+                  role="alert"
+                  className="text-sm font-medium text-error-700 dark:text-error-300"
+                >
+                  {deleteError}
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={saving.deleting || !deleteConfirm.trim()}
+                className="w-full px-4 py-2 rounded-lg bg-error-600 text-white font-semibold hover:bg-error-700 transition-colors disabled:opacity-60"
+              >
+                {saving.deleting ? t('deleting') : t('deleteAccount')}
+              </button>
+            </form>
           </div>
         )}
       </div>

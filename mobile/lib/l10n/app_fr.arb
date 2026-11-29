@@ -649,5 +649,10 @@
   "redeemErrorExpired": "Ce code a expiré. Demande un nouveau code à tes parents.",
   "redeemErrorRateLimited": "Trop de codes erronés. Réessaie dans {minutes} min.",
   "redeemErrorBusy": "Réessaie dans un instant.",
-  "redeemErrorGeneric": "Connexion impossible. Vérifie ta connexion internet et réessaie."
+  "redeemErrorGeneric": "Connexion impossible. Vérifie ta connexion internet et réessaie.",
+  "settingsDeleteAccountEmailLabel": "Ton adresse e-mail",
+  "settingsDeleteAccountEmailHint": "Tu te connectes avec Google ou Apple. Saisis ton adresse e-mail pour confirmer.",
+  "settingsDeleteAccountWrongPassword": "Mot de passe incorrect.",
+  "settingsDeleteAccountEmailMismatch": "L’adresse e-mail ne correspond pas à ce compte.",
+  "settingsDeleteAccountError": "Le compte n’a pas pu être supprimé. Réessaie."
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -10,6 +9,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/providers/theme_mode_provider.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../auth/providers/auth_provider.dart';
+import '../../../auth/widgets/delete_account_dialog.dart';
 import '../../../../api/services/connection_service.dart';
 import '../../../../api/services/biometric_service.dart';
 import '../../../../api/services/profile_service.dart';
@@ -252,7 +252,7 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
         icon: Icons.delete_outline_rounded,
         label: l10n.settingsDeleteAccount,
         color: AppColors.error,
-        onTap: () => _confirmDeleteAccount(context),
+        onTap: () => showDeleteAccountDialog(context, ref),
       ),
     ]);
   }
@@ -664,53 +664,6 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
             child: Text(l10n.settingsRemoveConnection),
           ),
         ],
-      ),
-    );
-  }
-
-  void _confirmDeleteAccount(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final pwCtrl = TextEditingController();
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
-          title: Text(l10n.settingsDeleteAccountDialogTitle),
-          content: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(l10n.settingsDeleteAccountDialogContent),
-            const SizedBox(height: 16),
-            TextField(
-              controller: pwCtrl,
-              obscureText: true,
-              decoration: InputDecoration(
-                labelText: l10n.settingsCurrentPassword,
-                border: const OutlineInputBorder(),
-              ),
-              onChanged: (_) => setDialogState(() {}),
-            ),
-          ]),
-          actions: [
-            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l10n.settingsCancel)),
-            TextButton(
-              onPressed: pwCtrl.text.isEmpty ? null : () async {
-                final password = pwCtrl.text;
-                Navigator.of(ctx).pop();
-                try {
-                  await ref.read(authStateNotifierProvider.notifier).deleteAccount(password: password);
-                  if (context.mounted) context.go('/onboarding');
-                } catch (e) {
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.settingsDeleteAccountFailed(e.toString())), backgroundColor: AppColors.error),
-                    );
-                  }
-                }
-              },
-              style: TextButton.styleFrom(foregroundColor: AppColors.error),
-              child: Text(l10n.settingsDeleteAccountConfirm),
-            ),
-          ],
-        ),
       ),
     );
   }

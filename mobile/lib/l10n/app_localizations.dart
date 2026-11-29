@@ -3399,6 +3399,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t connect. Check your internet connection and try again.'**
   String get redeemErrorGeneric;
+
+  /// No description provided for @settingsDeleteAccountEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your e-mail address'**
+  String get settingsDeleteAccountEmailLabel;
+
+  /// No description provided for @settingsDeleteAccountEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You sign in with Google or Apple. Type your e-mail address to confirm.'**
+  String get settingsDeleteAccountEmailHint;
+
+  /// No description provided for @settingsDeleteAccountWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password.'**
+  String get settingsDeleteAccountWrongPassword;
+
+  /// No description provided for @settingsDeleteAccountEmailMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The e-mail address does not match this account.'**
+  String get settingsDeleteAccountEmailMismatch;
+
+  /// No description provided for @settingsDeleteAccountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account could not be deleted. Please try again.'**
+  String get settingsDeleteAccountError;
 }
 
 class _AppLocalizationsDelegate

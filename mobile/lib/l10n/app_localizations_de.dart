@@ -1858,4 +1858,22 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get redeemErrorGeneric =>
       'Verbindung fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.';
+
+  @override
+  String get settingsDeleteAccountEmailLabel => 'Deine E-Mail-Adresse';
+
+  @override
+  String get settingsDeleteAccountEmailHint =>
+      'Du meldest dich mit Google oder Apple an. Gib zur Bestätigung deine E-Mail-Adresse ein.';
+
+  @override
+  String get settingsDeleteAccountWrongPassword => 'Falsches Passwort.';
+
+  @override
+  String get settingsDeleteAccountEmailMismatch =>
+      'Die E-Mail-Adresse passt nicht zu diesem Konto.';
+
+  @override
+  String get settingsDeleteAccountError =>
+      'Das Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal.';
 }

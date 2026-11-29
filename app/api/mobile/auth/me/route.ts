@@ -25,7 +25,7 @@ export async function GET() {
       .limit(1)
 
     const [user] = await db
-      .select({ email: users.email })
+      .select({ email: users.email, password: users.password })
       .from(users)
       .where(eq(users.id, authUser.id))
       .limit(1)
@@ -41,6 +41,8 @@ export async function GET() {
       name: profile.fullName,
       role: profile.role,
       avatarUrl: profile.avatarUrl ?? null,
+      // False for Google / Apple accounts: they confirm deletion with their e-mail address.
+      hasPassword: !!user?.password,
     })
   } catch (err) {
     console.error('[mobile/auth/me]', err)

@@ -179,7 +179,8 @@
     "faq19Q": "Can multiple parents connect to one child?",
     "faq19A": "Yes! A child can be connected to multiple parents, and each parent can have multiple children connected. Each parent can customize their own bonus factors independently for each child.",
     "faq20Q": "Is Bonifatus GDPR compliant?",
-    "faq20A": "Yes. Bonifatus is operated from Germany and fully complies with the EU General Data Protection Regulation. Your data is stored on German servers, we only collect what is necessary for the service, and you have full rights to access, correct, export, and delete your data at any time."
+    "faq20A": "Yes. Bonifatus is operated from Germany and fully complies with the EU General Data Protection Regulation. Your data is stored on German servers, we only collect what is necessary for the service, and you have full rights to access, correct, export, and delete your data at any time.",
+    "footerDeleteAccount": "Delete account"
   },
   "auth": {
     "welcomeBack": "Welcome back! Sign in to your account",
@@ -888,7 +889,7 @@
   "privacy": {
     "title": "Privacy Policy",
     "lastUpdated": "Last Updated:",
-    "lastUpdatedDate": "November 28, 2026",
+    "lastUpdatedDate": "November 29, 2026",
     "introTitle": "Introduction",
     "introDesc": "Bonifatus (\"we\", \"us\", \"our\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal information when you use our platform at bonifatus.com.",
     "controllerTitle": "Data Controller",
@@ -926,7 +927,7 @@
     "thirdPartyL2": "Netcup SMTP: Email delivery for verification codes and notifications. Your email address is transmitted to send messages.",
     "thirdPartyL3": "Financial Modeling Prep API: Optional stock market data for the investment simulator. No personal data is shared with this service.",
     "thirdPartyL4": "Google Analytics 4 (Google Ireland Ltd.): only if you allow analytics in the cookie banner. It measures website visits with cookies (_ga). Google Signals and ad personalization are switched off. You can withdraw consent at any time via the cookie icon. See Google's privacy policy.",
-    "thirdPartyL5": "Google Analytics for Firebase (Google Ireland Ltd.) in the iOS and Android apps: which app screens are opened and how the app is used, with a random app-instance ID. Advertising IDs are not collected and ad personalization is switched off.",
+    "thirdPartyL5": "Google Analytics for Firebase (Google Ireland Ltd.) in the iOS and Android apps: which app screens are opened and how the app is used, with a random app-instance ID. Google derives an approximate location (country or region) from the shortened IP address. Advertising IDs are not collected and ad personalization is switched off.",
     "reminderTitle": "Report-day reminder by email (Zeugnis-Erinnerung)",
     "reminderDesc": "On our German guide pages about the half-year report (Halbjahreszeugnis) you can ask to be reminded of your federal state's report day. This applies:",
     "reminderL1": "Data: your email address and the federal state you chose. As proof of your consent we also store when you asked for the reminder and when you confirmed it, and on which page the form was. We do not store your IP address for this.",
@@ -956,7 +957,8 @@
     "changesTitle": "Changes to This Policy",
     "changesDesc": "We may update this Privacy Policy from time to time. We will notify registered users of material changes via email. The \"Last Updated\" date at the top reflects the most recent revision.",
     "contactTitle": "Contact",
-    "contactDesc": "For privacy inquiries, data access requests, or to exercise any of your rights, contact us at:"
+    "contactDesc": "For privacy inquiries, data access requests, or to exercise any of your rights, contact us at:",
+    "deletePageLead": "How to delete your account, and what is deleted or kept:"
   },
   "terms": {
     "title": "Terms of Service",
@@ -1210,7 +1212,12 @@
     "redeemExpired": "This code has expired. Ask your parent for a new one.",
     "redeemRateLimited": "Too many wrong codes. Please try again in {minutes} min.",
     "redeemBusy": "Please try again in a moment.",
-    "connectButton": "Connect"
+    "connectButton": "Connect",
+    "deleteWhat": "This deletes your profile, grades, rewards, family connections and usage statistics at once. It cannot be undone.",
+    "deleteConfirmPassword": "Enter your password to confirm",
+    "deleteConfirmEmail": "You sign in with Google or Apple. Type your e-mail address to confirm",
+    "deleteWrongPassword": "Incorrect password.",
+    "deleteEmailMismatch": "The e-mail address does not match this account."
   },
   "about": {
     "title": "About Bonifatus",
@@ -1296,7 +1303,9 @@
     "compareTitle": "Compare Grade Reward Apps",
     "compareDescription": "See how Bonifatus compares to other apps and systems that reward children for academic performance.",
     "compareAppsTitle": "Apps That Reward Good Grades: Comparison",
-    "compareAppsDescription": "A detailed comparison of apps that pay children for good grades, including Bonifatus, ClassDojo, GoHenry, and more."
+    "compareAppsDescription": "A detailed comparison of apps that pay children for good grades, including Bonifatus, ClassDojo, GoHenry, and more.",
+    "deleteAccountTitle": "Delete your account",
+    "deleteAccountDescription": "How to delete your Bonifatus account in the app or on bonifatus.com, what is deleted and what is kept."
   },
   "tools": {
     "indexTitle": "Free Parenting Tools",
@@ -1452,5 +1461,30 @@
     "dashboardButton": "Go to your dashboard",
     "expiredTitle": "This invite has expired",
     "expiredText": "This code is from an older invite and no longer works. Ask your parent to send you a new invite in Bonifatus – it's valid for 7 days."
+  },
+  "deleteAccountPage": {
+    "title": "Delete your Bonifatus account",
+    "intro": "How to delete your account in Bonifatus – Grade Rewards (the Android and iOS app and bonifatus.com), and what happens to your data. Deletion takes effect at once and cannot be undone.",
+    "appTitle": "In the app",
+    "appStep1": "Open Bonifatus and sign in.",
+    "appStep2": "Go to Settings and tap “Delete account”.",
+    "appStep3": "Confirm with your password. If you sign in with Google or Apple, type your e-mail address instead. Then tap “Delete account”.",
+    "webTitle": "On bonifatus.com",
+    "webStep1": "Sign in at bonifatus.com.",
+    "webStep2": "Open Profile → Danger zone.",
+    "webStep3": "Confirm with your password (Google or Apple accounts: your e-mail address) and click “Delete account”.",
+    "emailTitle": "If you can’t sign in",
+    "emailDesc": "Write to {email} from the e-mail address of your account and ask us to delete it. We delete the account within one month and confirm by e-mail.",
+    "deletedTitle": "What is deleted",
+    "deletedL1": "Your account: name, e-mail address, date of birth, password and the link to your Google or Apple sign-in.",
+    "deletedL2": "Everything you entered: grades, subjects, report cards, rewards, points and settlements.",
+    "deletedL3": "Family connections and invitation codes. Records shared with a connected parent or child (for example settlements for that child) disappear from their account too.",
+    "deletedL4": "Usage statistics and feedback linked to your account or to your app installation.",
+    "keptTitle": "What is kept, and for how long",
+    "keptL1": "Security logs (sign-in attempts with IP address and browser or app version) are kept for up to 90 days to prevent fraud. They no longer point to your account.",
+    "keptL2": "App statistics in Google Analytics for Firebase use a random app-instance ID that is not linked to your account. Google deletes them at the end of the Google Analytics retention period.",
+    "keptL3": "Report-day reminders (Zeugnis-Erinnerung) on bonifatus.com are not part of your account. The unsubscribe link in every reminder e-mail deletes your address at once.",
+    "childrenTitle": "Children’s accounts",
+    "childrenDesc": "Children delete their own account the same way. A parent who wants a child’s account deleted can do it on the child’s device or write to us as described above."
   }
 }

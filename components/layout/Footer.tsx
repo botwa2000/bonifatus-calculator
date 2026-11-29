@@ -177,6 +177,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/delete-account"
+                  className="hover:text-primary-600 dark:hover:text-blue-400 transition-colors"
+                >
+                  {t('footerDeleteAccount')}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/contact"
                   className="hover:text-primary-600 dark:hover:text-blue-400 transition-colors"
                 >

@@ -58,6 +58,11 @@ class AppleSignInNeedsProfile extends AppleSignInResult {
   AppleSignInNeedsProfile({required this.name, required this.email, required this.identityToken});
 }
 
+class DeleteAccountRefused implements Exception {
+  final String code;
+  DeleteAccountRefused(this.code);
+}
+
 String _serverError(DioException e, String fallback) {
   final data = e.response?.data;
   if (data is Map) return (data['error'] ?? data['message'] ?? fallback).toString();
@@ -345,8 +350,30 @@ class AuthService {
     }
   }
 
-  Future<void> deleteAccount({required String password}) async {
-    await _client.post('/api/profile/delete', data: {'password': password});
+  /// False for accounts created with Google or Apple (no password): they confirm
+  /// deletion by typing their e-mail address.
+  Future<bool> accountHasPassword() async {
+    final resp = await _client.get('/api/mobile/auth/me');
+    final data = resp.data;
+    return !(data is Map && data['hasPassword'] == false);
+  }
+
+  /// Deletes the signed-in account. Pass [password], or [confirmEmail] for an
+  /// account without a password. Throws [DeleteAccountRefused] with the server's
+  /// `errorCode` (wrong_password, email_mismatch, …) when the confirmation is refused.
+  Future<void> deleteAccount({String? password, String? confirmEmail}) async {
+    try {
+      await _client.post('/api/profile/delete', data: {
+        if (password != null) 'password': password,
+        if (confirmEmail != null) 'confirmEmail': confirmEmail,
+      });
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      if (e.response?.statusCode == 400 && data is Map && data['errorCode'] is String) {
+        throw DeleteAccountRefused(data['errorCode'] as String);
+      }
+      rethrow;
+    }
     await _storage.deleteAll();
   }
 

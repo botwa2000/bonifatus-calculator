@@ -649,5 +649,10 @@
   "redeemErrorExpired": "Dieser Code ist abgelaufen. Bitte deine Eltern um einen neuen.",
   "redeemErrorRateLimited": "Zu viele falsche Codes. Bitte versuche es in {minutes} Min. erneut.",
   "redeemErrorBusy": "Bitte versuche es gleich noch einmal.",
-  "redeemErrorGeneric": "Verbindung fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut."
+  "redeemErrorGeneric": "Verbindung fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.",
+  "settingsDeleteAccountEmailLabel": "Deine E-Mail-Adresse",
+  "settingsDeleteAccountEmailHint": "Du meldest dich mit Google oder Apple an. Gib zur Bestätigung deine E-Mail-Adresse ein.",
+  "settingsDeleteAccountWrongPassword": "Falsches Passwort.",
+  "settingsDeleteAccountEmailMismatch": "Die E-Mail-Adresse passt nicht zu diesem Konto.",
+  "settingsDeleteAccountError": "Das Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal."
 }

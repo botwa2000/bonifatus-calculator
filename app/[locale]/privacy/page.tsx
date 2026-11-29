@@ -27,6 +27,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const isAuthed = Boolean(session?.user)
   const t = await getTranslations('privacy')
   const tc = await getTranslations('common')
+  const tda = await getTranslations('deleteAccountPage')
 
   const sections: Array<{
     id?: string
@@ -34,6 +35,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
     desc?: string
     paragraphs?: string[]
     items?: string[]
+    link?: { href: string; lead: string; label: string }
   }> = [
     {
       title: t('introTitle'),
@@ -112,8 +114,10 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       ],
     },
     {
+      id: 'delete-account',
       title: t('retentionTitle'),
       paragraphs: [t('retentionDesc')],
+      link: { href: '/delete-account', lead: t('deletePageLead'), label: tda('title') },
     },
     {
       title: t('changesTitle'),
@@ -155,6 +159,17 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
                     {p}
                   </p>
                 ))}
+                {section.link && (
+                  <p className="text-neutral-600 dark:text-neutral-300 mb-3">
+                    {section.link.lead}{' '}
+                    <Link
+                      href={section.link.href}
+                      className="text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300 font-semibold"
+                    >
+                      {section.link.label}
+                    </Link>
+                  </p>
+                )}
                 {section.items && (
                   <ul className="list-disc pl-6 text-neutral-600 dark:text-neutral-400 space-y-2">
                     {section.items.map((item, i) => (
