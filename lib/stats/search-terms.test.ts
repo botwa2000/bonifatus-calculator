@@ -34,6 +34,11 @@ describe('matching a term to a page', () => {
       fit('halbjahreszeugnisse nrw 2027', OVERVIEW)
     )
   })
+  it('matches the plural -nisse to the singular -nis in a page URL', () => {
+    expect(fit('halbjahreszeugnisse', OVERVIEW)).toBeGreaterThan(0)
+    expect(fit('zeugnissen', OVERVIEW)).toBeGreaterThan(0)
+    expect(fit('zeugnisgeld', OVERVIEW)).toBe(0)
+  })
   it('prefers the exact Land over a longer name that contains it', () => {
     expect(bestExistingPage('zeugnis sachsen', OVERVIEW, URLS)?.url).toBe(SACHSEN)
     expect(bestExistingPage('zeugnis sachsen anhalt', OVERVIEW, URLS)?.url).toBe(SACHSEN_ANHALT)
@@ -81,6 +86,10 @@ describe('buildWorklist', () => {
       ],
       URLS
     )
+    expect(w.find((i) => i.kind === 'missing')).toBeUndefined()
+  })
+  it('does not flag a plural term that ranks on the page it fits', () => {
+    const w = buildWorklist([row('wann bekommt man halbjahreszeugnisse', OVERVIEW, 11, 5.8)], URLS)
     expect(w.find((i) => i.kind === 'missing')).toBeUndefined()
   })
   it('flags a term that ranks only on a hub as a candidate for a new page', () => {

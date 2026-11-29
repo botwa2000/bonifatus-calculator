@@ -92,8 +92,16 @@ export function isHub(url: string): boolean {
   return p === '/' || /^\/(ratgeber|tools|blog|compare)$/.test(p)
 }
 
-/** Light German/English stemming: Zeugnisse → zeugnis, Ferien → ferie (both sides alike). */
-const stem = (w: string) => (w.length > 5 ? w.replace(/(se|en|er|e|n|s)$/, '') : w)
+/**
+ * Light German/English stemming, both sides alike: Zeugnis/Zeugnisse/Zeugnissen → zeugnis
+ * (the -nis family first, or the bare -s would turn zeugnis into zeugni), Ferien → feri.
+ */
+function stem(w: string): string {
+  if (w.length <= 5) return w
+  const nis = /nis(?:s(?:e[ns]?)?)?$/.exec(w)
+  if (nis) return w.slice(0, nis.index) + 'nis'
+  return w.replace(/(se|en|er|e|n|s)$/, '')
+}
 
 function wordMatch(a: string, b: string): boolean {
   const x = stem(a)
