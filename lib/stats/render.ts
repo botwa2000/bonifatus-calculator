@@ -265,6 +265,7 @@ p.secnote{color:var(--muted);font-size:.8rem;margin-bottom:10px}
 .big{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
 .err{background:#fde8e8;color:#8a1c1c;padding:10px 12px;border-radius:8px;margin-bottom:12px}
 .ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card>h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;margin:14px 0 8px;color:var(--muted)}
 .ins h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
 .ins h3.w{color:var(--bad)} .ins h3.s{color:var(--good)}
 .in{border-left:3px solid var(--border);padding:6px 10px;margin-bottom:8px;background:var(--bg);border-radius:0 8px 8px 0}
@@ -838,6 +839,56 @@ const DASHBOARD_JS = String.raw`
           } }
       ], gs.rows, "No tracked page.") + "</div>";
     html.push('<div class="grid">' + wide(card("Google Search", gscBody, "Search Console · Ratgeber pages and the grade calculator, every language they exist in · Google reports with 2–3 days delay · index status checked nightly")) + "</div>");
+
+    // ── Search terms (Search Console query × page) and the SEO work list
+    var st = d.searchTerms;
+    var hidden = "Google leaves out rare search terms (“anonymized queries”), so these totals stay below the page numbers above.";
+    var pageLink = function (url, path) { return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(path) + "</a>" : '<span class="muted">—</span>'; };
+    var termsTable = function (x, kind) {
+      if (!x) return "";
+      var ctr = function (c, i) { return i ? pct(c / i, 1) : "—"; };
+      return '<div class="tiles">' + tile("Terms", fmt(x.terms), kind) + tile("Clicks", fmt(x.clicks), "from these terms") +
+        tile("Impressions", fmt(x.impressions), x.lastDay ? "data up to " + esc(x.lastDay) : "") + "</div>" +
+        '<div class="stick">' + table([
+          { h: "Search term", f: function (r) { return esc(r.query); } },
+          { h: "Impr.", n: 1, f: function (r) { return fmt(r.impressions) + " " + delta(r.impressions, r.prevImpressions).replace(" vs prev", ""); } },
+          { h: "Clicks", n: 1, f: function (r) { return fmt(r.clicks); } },
+          { h: "CTR", n: 1, f: function (r) { return ctr(r.clicks, r.impressions); } },
+          { h: "Pos.", n: 1, f: function (r) { return r.position == null ? "—" : r.position.toFixed(1); } },
+          { h: "Page that ranks", f: function (r) { return pageLink(r.url, r.page); } }
+        ], x.rows, "No search term in this range.") + "</div>";
+    };
+    var stBody;
+    if (!st.status) stBody = '<p class="muted">Not imported yet — it runs with the nightly store import (↻ Store import runs it now).</p>';
+    else stBody = (st.status.ok ? "" : '<p class="bad">Last import failed: ' + esc(st.status.detail) + "</p>") +
+      "<h3>Web search</h3>" + termsTable(st.web, "web search") +
+      (st.image && st.image.terms ? "<h3>Image search</h3>" + termsTable(st.image, "image search") : "");
+    html.push('<div class="grid">' + wide(card("Top search terms", stBody, "Search Console · what people searched before they saw one of our pages · impressions ▲▼ vs the previous period · page that ranks = most impressions for the term · " + hidden)) + "</div>");
+
+    var KIND = {
+      almost: ["Almost there", "position 4–20, ≥ 20 impressions → strengthen this page (depth, examples, FAQ, internal links)"],
+      noclick: ["Ranks but no clicks", "position ≤ 5, CTR under 2 % → rewrite title and description for this term"],
+      competing: ["Wrong or competing page", "2+ of our pages rank → decide on one, link the others to it"],
+      missing: ["Missing page", "only a hub or a loosely related page ranks → new page, or strengthen the page that fits"]
+    };
+    var wl = st.worklist;
+    var wlBody = table([
+      { h: "#", n: 1, f: function (r) { return fmt(r.rank); } },
+      { h: "Kind", f: function (r) { return '<span title="' + attr(KIND[r.kind] ? KIND[r.kind][1] : "") + '">' + esc(KIND[r.kind] ? KIND[r.kind][0] : r.kind) + "</span>" + (r.searchType === "image" ? ' <span class="muted">image</span>' : ""); } },
+      { h: "Search term", f: function (r) { return esc(r.query); } },
+      { h: "Impr.", n: 1, f: function (r) { return fmt(r.impressions); } },
+      { h: "Clicks", n: 1, f: function (r) { return fmt(r.clicks); } },
+      { h: "Pos.", n: 1, f: function (r) { return r.position == null ? "—" : Number(r.position).toFixed(1); } },
+      { h: "Work on", f: function (r) {
+          if (r.kind === "competing") return r.pages.map(function (p) { return pageLink(p.page, p.path) + ' <span class="muted">' + fmt(p.impressions) + " impr. · pos. " + Number(p.position).toFixed(1) + "</span>"; }).join("<br>");
+          if (r.kind === "missing") return (r.suggest ? "fits better: " + pageLink(r.suggest, r.suggestPath) + '<br><span class="muted">ranks: ' : '<span class="muted">new page? ranks: ') +
+            r.pages.map(function (p) { return esc(p.path); }).join(", ") + "</span>";
+          return pageLink(r.url, r.page);
+        } }
+    ], wl.rows, st.status ? "Nothing on the list: no term meets a rule in the last " + wl.days + " days of data." : "Built after the first import.");
+    html.push('<div class="grid">' + wide(card("SEO work list", '<div class="stick">' + wlBody + "</div>",
+      "rebuilt nightly from the last " + wl.days + " days of Search Console data" + (wl.builtAt ? " (" + esc(wl.builtAt.slice(0, 16).replace("T", " ")) + " UTC)" : "") +
+      " · biggest first · at each checkpoint, work the top 10 and log before/after in GROWTH-PLAN.md · hover a kind for its rule · " + hidden)) + "</div>");
 
     // ── Accounts & data (records)
     var t = rec.totals, a = rec.activation;

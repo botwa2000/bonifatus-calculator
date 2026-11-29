@@ -89,3 +89,7 @@ screenshots/store/
 # GCP service account keys and OAuth client secrets
 bonifatus-calculator-*.json
 client_secret_*.json
+
+# Internal growth plan, never committed
+docs/GROWTH-PLAN.md
+docs/PROMPT-*.md

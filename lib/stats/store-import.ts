@@ -23,6 +23,7 @@ import zlib from 'node:zlib'
 import { pool } from '@/lib/db/client'
 import { PRODUCTION_URL } from '@/lib/site'
 import { trackedPageUrls } from '@/lib/stats/search-console'
+import { SEARCH_TYPES, rebuildWorklist } from '@/lib/stats/search-terms'
 
 const IOS_APP_ID = process.env.APP_STORE_APPLE_ID || '6745130824'
 const ANDROID_PACKAGE = 'com.bonifatus.app'
@@ -1001,6 +1002,119 @@ async function importSearchConsole() {
   return `${rows} page-days, ${indexed}/${inspected} tracked pages indexed (${site})`
 }
 
+// Search terms: query × page × country per day, web and image search, the last 90 days
+// (each night replaces the whole window: Google revises recent days and drops rare
+// queries). Then the SEO work list is rebuilt from it (lib/stats/search-terms.ts).
+const TERMS_DAYS = 90
+
+type TermRow = {
+  keys: [string, string, string, string]
+  clicks: number
+  impressions: number
+  position: number
+}
+
+async function importSearchTerms() {
+  const sa = playSa()
+  if (!sa) throw new Error('PLAY_SERVICE_ACCOUNT_JSON is not valid')
+  const token = await googleAccessToken(sa, GSC_SCOPE)
+  const site = await gscSite(token, sa)
+  const auth = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+  const start = daysAgo(TERMS_DAYS)
+  const counts: string[] = []
+
+  for (const searchType of SEARCH_TYPES) {
+    const rows: TermRow[] = []
+    for (let startRow = 0; ; startRow += 25_000) {
+      let r = await gscTermsPage(site, auth, searchType, start, startRow)
+      // Search Console answers the odd 5xx; try twice more before giving up.
+      for (let attempt = 1; r.status >= 500 && attempt <= 2; attempt++) {
+        await sleep(2000 * attempt)
+        r = await gscTermsPage(site, auth, searchType, start, startRow)
+      }
+      if (r.status !== 200)
+        throw new Error(
+          `Search Analytics (${searchType} terms): HTTP ${r.status} ${r.text.slice(0, 200)}`
+        )
+      const list = (r.body?.rows ?? []) as TermRow[]
+      rows.push(...list)
+      if (list.length < 25_000) break
+    }
+
+    const client = await pool.connect()
+    try {
+      await client.query('BEGIN')
+      await client.query('DELETE FROM gsc_queries WHERE search_type = $1 AND day >= $2::date', [
+        searchType,
+        start,
+      ])
+      for (let i = 0; i < rows.length; i += 500) {
+        const values: unknown[] = []
+        const tuples = rows.slice(i, i + 500).map((x, j) => {
+          values.push(
+            x.keys[0],
+            searchType,
+            x.keys[1].slice(0, 500),
+            x.keys[2].slice(0, 500),
+            (x.keys[3] || 'zzz').slice(0, 8),
+            Math.round(x.clicks),
+            Math.round(x.impressions),
+            x.position * x.impressions
+          )
+          const b = j * 8
+          return `($${b + 1}, $${b + 2}, $${b + 3}, $${b + 4}, $${b + 5}, $${b + 6}, $${b + 7}, $${b + 8})`
+        })
+        await client.query(
+          `INSERT INTO gsc_queries (day, search_type, query, page, country, clicks, impressions, position_sum)
+           VALUES ${tuples.join(', ')}
+           ON CONFLICT (day, search_type, query, page, country) DO UPDATE SET clicks = EXCLUDED.clicks,
+             impressions = EXCLUDED.impressions, position_sum = EXCLUDED.position_sum`,
+          values
+        )
+      }
+      // Keep a little more than the window, so a failed night never empties it.
+      await client.query('DELETE FROM gsc_queries WHERE search_type = $1 AND day < $2::date', [
+        searchType,
+        daysAgo(TERMS_DAYS + 10),
+      ])
+      await client.query('COMMIT')
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {})
+      throw err
+    } finally {
+      client.release()
+    }
+    counts.push(`${rows.length} ${searchType}`)
+  }
+  const work = await rebuildWorklist()
+  return `${counts.join(' + ')} term rows (${TERMS_DAYS} days), work list ${work} items (${site})`
+}
+
+function gscTermsPage(
+  site: string,
+  headers: Record<string, string>,
+  searchType: string,
+  start: string,
+  startRow: number
+) {
+  return fetchJson(
+    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`,
+    {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        startDate: start,
+        endDate: daysAgo(0),
+        dimensions: ['date', 'query', 'page', 'country'],
+        type: searchType,
+        dataState: 'all',
+        rowLimit: 25_000,
+        startRow,
+      }),
+    }
+  )
+}
+
 // ── orchestration ─────────────────────────────────────────────────────────────
 type Ready = true | string
 export const SOURCES: { id: string; needs: () => Ready; run: () => Promise<string> }[] = [
@@ -1055,6 +1169,13 @@ export const SOURCES: { id: string; needs: () => Ready; run: () => Promise<strin
       !!process.env.PLAY_SERVICE_ACCOUNT_JSON ||
       'PLAY_SERVICE_ACCOUNT_JSON (service account with Restricted access to the Search Console property)',
     run: importSearchConsole,
+  },
+  {
+    id: 'search_terms',
+    needs: () =>
+      !!process.env.PLAY_SERVICE_ACCOUNT_JSON ||
+      'PLAY_SERVICE_ACCOUNT_JSON (service account with Restricted access to the Search Console property)',
+    run: importSearchTerms,
   },
   // Last: ~10 minutes (≈20 lookups/min across ~175 storefronts).
   { id: 'ios_ratings', needs: () => true, run: importIosRatings },
