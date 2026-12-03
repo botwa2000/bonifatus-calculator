@@ -13,7 +13,16 @@ export interface LandDraft {
   slug: string
   name: string
   abbr: string
-  /** Meta description, written for "halbjahreszeugnis <land> 2027". */
+  /** The Land as people search it, when that differs from `name` ("NRW", "RLP"). */
+  short?: string
+  /** "im Saarland"; default "in <short>". */
+  inLand?: string
+  /** Start of the title when the query uses another word ("Zwischenzeugnis Bayern"). */
+  titleSubject?: string
+  /**
+   * Meta description, written for "halbjahreszeugnisse <land> 2027": it opens with the exact
+   * date ("Freitag, 29. Januar 2027") so the snippet answers the query.
+   */
   description: string
   /** The two facts in the box at the top. */
   facts: { zeugnis: string; ferien: string }
@@ -29,7 +38,9 @@ export interface LandDraft {
   faqs: Array<{ question: string; answer: string }>
 }
 
-export interface LandPage extends Omit<LandDraft, 'facts'> {
+export interface LandPage extends Omit<LandDraft, 'facts' | 'short' | 'inLand'> {
+  short: string
+  inLand: string
   path: string
   title: string
   facts: { zeugnis: string; ferien: string }

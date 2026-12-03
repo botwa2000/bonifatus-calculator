@@ -61,7 +61,7 @@ export async function LandArticle({ page, locale }: { page: LandPage; locale: st
           </p>
         </header>
 
-        <dl className="mb-10 grid sm:grid-cols-2 gap-4">
+        <dl className="mb-6 grid sm:grid-cols-2 gap-4">
           {[
             [c.factZeugnis, page.facts.zeugnis],
             [c.factFerien, page.facts.ferien],
@@ -78,6 +78,9 @@ export async function LandArticle({ page, locale }: { page: LandPage; locale: st
           ))}
         </dl>
 
+        {/* Directly under the date: the reader came for the day, the reminder is about that day. */}
+        <ZeugnisErinnerungBlock land={page.slug} className="mb-10" />
+
         <div className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed space-y-4 mb-10">
           {page.intro.map((para, i) => (
             <p key={i}>
@@ -86,16 +89,14 @@ export async function LandArticle({ page, locale }: { page: LandPage; locale: st
           ))}
         </div>
 
-        <ZeugnisErinnerungBlock land={page.slug} className="mb-12" />
-
         <article>
           <section id="termin" className="scroll-mt-24 mb-10">
-            <h2 className={h2}>{c.terminHeading(page.name)}</h2>
+            <h2 className={h2}>{c.terminHeading(page.inLand)}</h2>
             <RatgeberBlocks blocks={page.termin} cta={cta} />
           </section>
 
           <section id="ferien" className="scroll-mt-24 mb-10">
-            <h2 className={h2}>{c.ferienHeading(page.name)}</h2>
+            <h2 className={h2}>{c.ferienHeading(page.inLand)}</h2>
             <RatgeberBlocks blocks={page.ferien} cta={cta} />
           </section>
 

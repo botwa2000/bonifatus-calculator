@@ -16,87 +16,84 @@ const body: RatgeberBody = {
         },
         {
           type: 'table',
-          head: ['Bundesland', 'Halbjahreszeugnis 2026/27'],
+          head: ['Bundesland', 'Zeugnistag'],
           rows: [
             [
-              '[Baden-Württemberg (BW)](/ratgeber/halbjahreszeugnis-baden-wuerttemberg)',
-              'in der Regel zwischen 1. und 10. Februar 2027; den Tag legt die Schule fest[^1]',
-            ],
-            ['[Bayern (BY)](/ratgeber/halbjahreszeugnis-bayern)', 'Freitag, 19. Februar 2027[^2]'],
-            ['[Berlin (BE)](/ratgeber/halbjahreszeugnis-berlin)', 'Freitag, 29. Januar 2027[^3]'],
-            [
-              '[Brandenburg (BB)](/ratgeber/halbjahreszeugnis-brandenburg)',
-              'Freitag, 29. Januar 2027[^4]',
-            ],
-            ['[Bremen (HB)](/ratgeber/halbjahreszeugnis-bremen)', 'Freitag, 29. Januar 2027[^5]'],
-            [
-              '[Hamburg (HH)](/ratgeber/halbjahreszeugnis-hamburg)',
-              'kein landesweiter Termin veröffentlicht (Halbjahrespause: Freitag, 29. Januar 2027)[^6]',
+              '[Halbjahreszeugnisse Baden-Württemberg 2027](/ratgeber/halbjahreszeugnis-baden-wuerttemberg)',
+              '1.–10. Februar (die Schule legt den Tag fest)[^1]',
             ],
             [
-              '[Hessen (HE)](/ratgeber/halbjahreszeugnis-hessen)',
-              'in der Regel Freitag, 29. Januar 2027 – letzter Unterrichtstag vor dem ersten Montag im Februar[^7]',
+              '[Zwischenzeugnis Bayern 2027](/ratgeber/halbjahreszeugnis-bayern)',
+              '19. Februar[^2]',
             ],
             [
-              '[Mecklenburg-Vorpommern (MV)](/ratgeber/halbjahreszeugnis-mecklenburg-vorpommern)',
-              'kein landesweiter Termin veröffentlicht (Winterferien ab 8. Februar 2027)[^8]',
+              '[Halbjahreszeugnisse Berlin 2027](/ratgeber/halbjahreszeugnis-berlin)',
+              '29. Januar[^3]',
             ],
             [
-              '[Niedersachsen (NI)](/ratgeber/halbjahreszeugnis-niedersachsen)',
-              'Freitag, 29. Januar 2027[^9]',
+              '[Halbjahreszeugnisse Brandenburg 2027](/ratgeber/halbjahreszeugnis-brandenburg)',
+              '29. Januar[^4]',
             ],
             [
-              '[Nordrhein-Westfalen (NRW)](/ratgeber/halbjahreszeugnis-nordrhein-westfalen)',
-              'Freitag, 12. Februar 2027[^10]',
+              '[Halbjahreszeugnisse Bremen 2027](/ratgeber/halbjahreszeugnis-bremen)',
+              '29. Januar[^5]',
             ],
             [
-              '[Rheinland-Pfalz (RLP)](/ratgeber/halbjahreszeugnis-rheinland-pfalz)',
-              'Freitag, 29. Januar 2027 – Regel: letzter Freitag im Januar[^11]',
+              '[Halbjahreszeugnisse Hamburg 2027](/ratgeber/halbjahreszeugnis-hamburg)',
+              'kein landesweiter Termin[^6]',
             ],
             [
-              '[Saarland (SL)](/ratgeber/halbjahreszeugnis-saarland)',
-              'Freitag, 29. Januar 2027 (Gymnasien und Gemeinschaftsschulen ab Klasse 5)[^12]',
+              '[Halbjahreszeugnisse Hessen 2027](/ratgeber/halbjahreszeugnis-hessen)',
+              'in der Regel 29. Januar[^7]',
             ],
             [
-              '[Sachsen (SN)](/ratgeber/halbjahreszeugnis-sachsen)',
-              'Freitag, 5. Februar 2027[^13]',
+              '[Halbjahreszeugnisse Mecklenburg-Vorpommern 2027](/ratgeber/halbjahreszeugnis-mecklenburg-vorpommern)',
+              'kein landesweiter Termin[^8]',
             ],
             [
-              '[Sachsen-Anhalt (ST)](/ratgeber/halbjahreszeugnis-sachsen-anhalt)',
-              'Freitag, 29. Januar 2027[^14]',
+              '[Halbjahreszeugnisse Niedersachsen 2027](/ratgeber/halbjahreszeugnis-niedersachsen)',
+              '29. Januar[^9]',
             ],
             [
-              '[Schleswig-Holstein (SH)](/ratgeber/halbjahreszeugnis-schleswig-holstein)',
-              'Freitag, 29. Januar 2027 – Regel: letzter Freitag vor dem Halbjahresende am 31. Januar[^15][^16]',
+              '[Halbjahreszeugnisse NRW 2027](/ratgeber/halbjahreszeugnis-nordrhein-westfalen)',
+              '12. Februar[^10]',
             ],
             [
-              '[Thüringen (TH)](/ratgeber/halbjahreszeugnis-thueringen)',
-              'Freitag, 29. Januar 2027 – Regel: letzter Schultag vor den Winterferien (ab 1. Februar)[^17][^19]',
+              '[Halbjahreszeugnisse RLP 2027](/ratgeber/halbjahreszeugnis-rheinland-pfalz)',
+              '29. Januar[^11]',
+            ],
+            [
+              '[Halbjahreszeugnisse Saarland 2027](/ratgeber/halbjahreszeugnis-saarland)',
+              '29. Januar[^12]',
+            ],
+            [
+              '[Halbjahreszeugnisse Sachsen 2027](/ratgeber/halbjahreszeugnis-sachsen)',
+              '5. Februar[^13]',
+            ],
+            [
+              '[Halbjahreszeugnisse Sachsen-Anhalt 2027](/ratgeber/halbjahreszeugnis-sachsen-anhalt)',
+              '29. Januar[^14]',
+            ],
+            [
+              '[Halbjahreszeugnisse Schleswig-Holstein 2027](/ratgeber/halbjahreszeugnis-schleswig-holstein)',
+              '29. Januar[^15][^16]',
+            ],
+            [
+              '[Halbjahreszeugnisse Thüringen 2027](/ratgeber/halbjahreszeugnis-thueringen)',
+              '29. Januar[^17]',
             ],
           ],
-          note: 'Stand: 27. November 2026. Maßgeblich ist der Termin, den die Schule nennt.',
+          note: 'Stand: 27. November 2026. Uhrzeit, Ferien und Besonderheiten stehen auf der Seite des jeweiligen Landes. Maßgeblich ist der Termin, den die Schule nennt.',
         },
+        { type: 'zeugnisErinnerung' },
         {
-          type: 'ul',
-          items: [
-            '**Baden-Württemberg:** Ein Halbjahreszeugnis gibt es nur in Abschlussklassen; die Klasse 4 der Grundschule erhält eine Halbjahresinformation.[^1]',
-            '**Bayern:** In der Jahrgangsstufe 4 gibt es statt des Zwischenzeugnisses schon am 22. Januar eine Zwischeninformation.[^2]',
-            '**Berlin:** Der Unterricht endet an diesem Tag nach der dritten Stunde. In der Kursphase der gymnasialen Oberstufe endet das Halbjahr schon vor den Weihnachtsferien; die Zeugnisse tragen dort das Datum 22. Dezember 2026 oder 6. Januar 2027.[^3]',
-            '**Brandenburg:** Der Kalender des Bildungsministeriums nennt den 29. Januar für die Ausgabe der Grundschulgutachten, der Halbjahreszeugnisse und der Anmeldeformulare für den Übergang in Klasse 7.[^4]',
-            '**Hessen:** Weil die Sommerferien 2027 schon am 28. Juni beginnen[^18], darf das Kultusministerium einen früheren landeseinheitlichen Termin festlegen.[^7] Eine solche Festlegung für 2026/27 haben wir nicht gefunden.',
-            '**Niedersachsen:** Danach folgen am 1. und 2. Februar die Halbjahresferien.[^9]',
-            '**Nordrhein-Westfalen:** Grundschulen geben die Zeugnisse zwischen dem 8. und 12. Februar aus.[^10]',
-            '**Saarland:** In der Hauptphase der gymnasialen Oberstufe gibt es die Halbjahreszeugnisse schon am 18. Dezember 2026.[^12]',
-            '**Sachsen:** An diesem Tag werden Halbjahreszeugnisse und Halbjahresinformationen ausgegeben.[^13]',
-            '**Schleswig-Holstein:** Die Zeugnisverordnung formuliert eine Soll-Regel; Abweichungen sind möglich.[^15]',
-            '**Thüringen:** Seit August 2025 wird im Halbjahreszeugnis vermerkt, wenn nach den Leistungen im ersten Halbjahr die Versetzung gefährdet ist.[^17]',
-          ],
+          type: 'p',
+          text: 'Die Länder unterscheiden sich nicht nur im Datum: In Bayern heißt das Halbjahreszeugnis Zwischenzeugnis, in Baden-Württemberg und Sachsen gibt es Halbjahresinformationen, in Berlin und im Saarland endet das Halbjahr der Oberstufe früher. Das Wichtigste dazu steht auf der Seite des jeweiligen Landes.',
         },
         {
           type: 'p',
-          text: 'Für Hamburg und Mecklenburg-Vorpommern schätzen wir keinen Termin: Im Internet kursierende Daten widersprechen sich, und eine amtliche Festlegung lag uns nicht vor. Verlässlich ist der Terminplan Ihrer Schule. Wann in Ihrem Land die Winterferien liegen, zeigt der Ferienkalender der Kultusministerkonferenz.[^19]',
+          text: 'Für Hamburg und Mecklenburg-Vorpommern schätzen wir keinen Termin: Im Internet kursierende Daten widersprechen sich, und eine amtliche Festlegung lag uns nicht vor. Verlässlich ist der Terminplan Ihrer Schule. Wann in Ihrem Land die Winterferien liegen, zeigt der Ferienkalender der Kultusministerkonferenz.[^18]',
         },
-        { type: 'zeugnisErinnerung' },
       ],
     },
     {
@@ -105,7 +102,7 @@ const body: RatgeberBody = {
       blocks: [
         {
           type: 'p',
-          text: 'Das Schuljahr ist in zwei Halbjahre geteilt. Am Ende des Schuljahres gibt es das Jahreszeugnis, am Ende des ersten Halbjahres in der Regel ein Zeugnis über die bis dahin erbrachten Leistungen. So steht es zum Beispiel im nordrhein-westfälischen Schulgesetz.[^20] Neben den Noten kann es Fehlzeiten und Aussagen zum Arbeits- und Sozialverhalten enthalten.[^20]',
+          text: 'Das Schuljahr ist in zwei Halbjahre geteilt. Am Ende des Schuljahres gibt es das Jahreszeugnis, am Ende des ersten Halbjahres in der Regel ein Zeugnis über die bis dahin erbrachten Leistungen. So steht es zum Beispiel im nordrhein-westfälischen Schulgesetz.[^19] Neben den Noten kann es Fehlzeiten und Aussagen zum Arbeits- und Sozialverhalten enthalten.[^19]',
         },
         {
           type: 'p',
@@ -119,15 +116,15 @@ const body: RatgeberBody = {
       blocks: [
         {
           type: 'p',
-          text: 'Über die Versetzung wird in der Regel am Ende des Schuljahres entschieden. Das nordrhein-westfälische Schulgesetz regelt das ausdrücklich – und legt fest, dass in der Versetzungskonferenz die Lehrkräfte sitzen, die das Kind **im zweiten Halbjahr** unterrichtet haben.[^20] Das zweite Halbjahr zählt also voll. Eine schwache Note im Februar ist ein Zwischenstand, kein Endergebnis.',
+          text: 'Über die Versetzung wird in der Regel am Ende des Schuljahres entschieden. Das nordrhein-westfälische Schulgesetz regelt das ausdrücklich – und legt fest, dass in der Versetzungskonferenz die Lehrkräfte sitzen, die das Kind **im zweiten Halbjahr** unterrichtet haben.[^19] Das zweite Halbjahr zählt also voll. Eine schwache Note im Februar ist ein Zwischenstand, kein Endergebnis.',
         },
         {
           type: 'p',
-          text: 'Das Gesetz sieht die Schule dabei in der Pflicht: Sie hat ihren Unterricht so zu gestalten und die Kinder so zu fördern, dass die Versetzung der Regelfall ist. Wessen Versetzung gefährdet ist, soll an schulischen Förderangeboten teilnehmen können – mit dem Ziel, die Lücken unter Einbeziehung der Eltern bis zur Versetzungsentscheidung zu schließen.[^20] Für Eltern heißt das: Ein schwaches Halbjahreszeugnis ist der richtige Moment, nach genau diesen Angeboten zu fragen.',
+          text: 'Das Gesetz sieht die Schule dabei in der Pflicht: Sie hat ihren Unterricht so zu gestalten und die Kinder so zu fördern, dass die Versetzung der Regelfall ist. Wessen Versetzung gefährdet ist, soll an schulischen Förderangeboten teilnehmen können – mit dem Ziel, die Lücken unter Einbeziehung der Eltern bis zur Versetzungsentscheidung zu schließen.[^19] Für Eltern heißt das: Ein schwaches Halbjahreszeugnis ist der richtige Moment, nach genau diesen Angeboten zu fragen.',
         },
         {
           type: 'p',
-          text: 'Ebenso wenig ist das Halbjahreszeugnis ein Urteil über die Fähigkeiten eines Kindes. Noten beruhen auf dem Urteil von Lehrkräften, die die Leistungen ihrer Schülerinnen und Schüler zwar recht gut, aber nicht fehlerfrei einschätzen.[^21] Ein Halbjahr ist zudem kurz: Wenige Klassenarbeiten können eine Note stark prägen.',
+          text: 'Ebenso wenig ist das Halbjahreszeugnis ein Urteil über die Fähigkeiten eines Kindes. Noten beruhen auf dem Urteil von Lehrkräften, die die Leistungen ihrer Schülerinnen und Schüler zwar recht gut, aber nicht fehlerfrei einschätzen.[^20] Ein Halbjahr ist zudem kurz: Wenige Klassenarbeiten können eine Note stark prägen.',
         },
       ],
     },
@@ -142,8 +139,8 @@ const body: RatgeberBody = {
         {
           type: 'ul',
           items: [
-            '**Übergang nach Klasse 4.** In Nordrhein-Westfalen gibt die Grundschule mit dem Halbjahreszeugnis der Klasse 4 eine begründete Empfehlung für die weiterführende Schulform; die Entscheidung treffen danach die Eltern nach Beratung.[^20] In Bayern erhalten Viertklässler am 22. Januar 2027 eine Zwischeninformation; das Übertrittszeugnis folgt am 3. Mai 2027.[^2]',
-            '**Gefährdete Versetzung.** Wenn die Versetzung gefährdet ist, sieht etwa das nordrhein-westfälische Schulgesetz zum Ende des Halbjahres eine individuelle Lern- und Förderempfehlung vor. Reichen die Leistungen in einem Fach anders als im letzten Zeugnis nicht mehr aus, müssen die Eltern schriftlich benachrichtigt werden – umgangssprachlich der „blaue Brief“.[^20]',
+            '**Übergang nach Klasse 4.** In Nordrhein-Westfalen gibt die Grundschule mit dem Halbjahreszeugnis der Klasse 4 eine begründete Empfehlung für die weiterführende Schulform; die Entscheidung treffen danach die Eltern nach Beratung.[^19] In Bayern erhalten Viertklässler am 22. Januar 2027 eine Zwischeninformation; das Übertrittszeugnis folgt am 3. Mai 2027.[^2]',
+            '**Gefährdete Versetzung.** Wenn die Versetzung gefährdet ist, sieht etwa das nordrhein-westfälische Schulgesetz zum Ende des Halbjahres eine individuelle Lern- und Förderempfehlung vor. Reichen die Leistungen in einem Fach anders als im letzten Zeugnis nicht mehr aus, müssen die Eltern schriftlich benachrichtigt werden – umgangssprachlich der „blaue Brief“.[^19]',
           ],
         },
       ],
@@ -158,7 +155,7 @@ const body: RatgeberBody = {
             '**Mit dem letzten Jahreszeugnis vergleichen.** Entscheidend ist die Richtung: Hat sich ein Fach verschlechtert, ist es gleich geblieben, gibt es Fortschritte?',
             '**Auf die Bemerkungen achten.** Aussagen zum Arbeits- und Sozialverhalten und Fehlzeiten sagen oft mehr über das Halbjahr als eine einzelne Note.',
             '**Einzelne Noten nicht überbewerten.** Eine Drei statt einer Zwei in einem Fach ist kein Alarmsignal. Mehrere Fächer, die gleichzeitig abrutschen, sind ein Anlass für ein Gespräch.',
-            '**Nachfragen.** Lehrkräfte müssen ihre Bewertungsmaßstäbe erläutern und informieren auf Wunsch über den Leistungsstand – so regelt es zum Beispiel Nordrhein-Westfalen.[^22]',
+            '**Nachfragen.** Lehrkräfte müssen ihre Bewertungsmaßstäbe erläutern und informieren auf Wunsch über den Leistungsstand – so regelt es zum Beispiel Nordrhein-Westfalen.[^21]',
           ],
         },
       ],
@@ -288,10 +285,6 @@ const body: RatgeberBody = {
     {
       text: 'Thüringer Schulordnung (ThürSchulO) vom 20. Januar 1994, § 60 Abs. 3 Satz 1 und Abs. 5 Satz 3; Abs. 5 in der Fassung der Dreizehnten Änderungsverordnung vom 6. Juni 2025 (GVBl. S. 179), in Kraft seit 1. August 2025.',
       url: 'https://landesrecht.thueringen.de/bsth/document/jlr-NNLTH0000384ENN00000000302',
-    },
-    {
-      text: 'Hessisches Kultusministerium: Ferientermine (Schuljahr 2026/2027).',
-      url: 'https://kultus.hessen.de/schulsystem/ferien/ferientermine',
     },
     {
       text: 'Kultusministerkonferenz: Ferien im Schuljahr 2026/2027 (Stand 09.10.2025).',

@@ -45,12 +45,23 @@ describe('Halbjahreszeugnis pages per Land', () => {
     }
   })
 
-  it('titles match the query', () => {
-    for (const p of LAND_PAGES)
-      expect(p.title).toBe(`Halbjahreszeugnis ${p.name} 2027: Termin & Ferien`)
-    expect(LAND_PAGES.find((p) => p.slug === 'berlin')?.title).toBe(
-      'Halbjahreszeugnis Berlin 2027: Termin & Ferien'
-    )
+  it('titles match the query ("halbjahreszeugnisse <land> 2027")', () => {
+    const title = (slug: string) => LAND_PAGES.find((p) => p.slug === slug)?.title
+    expect(title('berlin')).toBe('Halbjahreszeugnisse Berlin 2027: Termin & Ferien')
+    expect(title('nordrhein-westfalen')).toBe('Halbjahreszeugnisse NRW 2027: Termin & Ferien')
+    expect(title('rheinland-pfalz')).toBe('Halbjahreszeugnisse RLP 2027: Termin & Ferien')
+    expect(title('bayern')).toBe('Zwischenzeugnis Bayern 2027: Termin & Ferien')
+    for (const p of LAND_PAGES) expect(p.title).toMatch(/^\S+ \S+ 2027: Termin & Ferien$/)
+    expect(LAND_PAGES.find((p) => p.slug === 'saarland')?.inLand).toBe('im Saarland')
+  })
+
+  it('meta descriptions open with the query and the date the page gives', () => {
+    for (const p of LAND_PAGES) {
+      expect(p.description.slice(0, 80), p.slug).toContain(`${p.short} 2027:`)
+      // The exact day from the facts box ("Freitag, 29. Januar 2027"), where the Land sets one.
+      const day = p.facts.zeugnis.match(/Freitag, \d+\. \w+ 2027/)?.[0]
+      if (day && !p.facts.zeugnis.startsWith('kein')) expect(p.description, p.slug).toContain(day)
+    }
   })
 
   it('are registered in routes.ts (and so the sitemap), German only', () => {

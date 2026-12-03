@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * "Erinnerung zum Zeugnistag + Zeugnisgeld-Tipps per E-Mail" (growth plan B8), German only
+ * "Erinnerung an den Zeugnistag: E-Mail eintragen" (growth plan B8), German only
  * like the Ratgeber. On a Land page the Land is fixed; on the overview the reader picks it.
  * Double opt-in: the form only sends the confirmation mail (POST /api/zeugnis-erinnerung).
  * Turnstile loads on the first interaction with the form, not with the page.
@@ -108,7 +108,7 @@ export function ZeugnisErinnerung({
       className={`scroll-mt-24 rounded-2xl border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-900/20 p-6 sm:p-8 ${className}`}
     >
       <h2 id={`${ids}-title`} className="text-xl font-bold text-neutral-900 dark:text-white mb-2">
-        Erinnerung zum Zeugnistag + Zeugnisgeld-Tipps per E-Mail
+        Erinnerung an den Zeugnistag: E-Mail eintragen
       </h2>
 
       {state.s === 'done' ? (

@@ -4,8 +4,9 @@ export const LAND_COPY = {
   breadcrumbOverview: 'Halbjahreszeugnis 2027',
   factZeugnis: 'Halbjahreszeugnis',
   factFerien: 'Ferien',
-  terminHeading: (name: string) => `Wann gibt es in ${name} 2027 Halbjahreszeugnisse?`,
-  ferienHeading: (name: string) => `Winterferien 2027 in ${name}`,
+  /** "in NRW", "im Saarland". Worded for "zeugnisse <land> 2027". */
+  terminHeading: (inLand: string) => `Wann gibt es ${inLand} 2027 Zeugnisse?`,
+  ferienHeading: (inLand: string) => `Winterferien 2027 ${inLand}`,
   nextHeading: 'Was Eltern jetzt tun können',
   nextSteps: [
     '**Vorher überlegen, wie Sie reagieren.** Was am Zeugnistag zuerst gesagt wird, prägt das Gespräch mehr als jede einzelne Note. Einen Leitfaden finden Sie im Ratgeber [Das Zeugnisgespräch](/ratgeber/zeugnis-gespraech-fuehren).',

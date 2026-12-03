@@ -54,10 +54,13 @@ function compileLand(d: LandDraft): LandPage {
           ? { ...b, items: b.items.map(num) }
           : b
     )
+  const short = d.short ?? d.name
   return {
     ...d,
+    short,
+    inLand: d.inLand ?? `in ${short}`,
     path: landPath(d.slug),
-    title: `Halbjahreszeugnis ${d.name} 2027: Termin & Ferien`,
+    title: `${d.titleSubject ?? `Halbjahreszeugnisse ${short}`} 2027: Termin & Ferien`,
     intro: d.intro.map(num),
     termin: blocks(d.termin),
     ferien: blocks(d.ferien),
