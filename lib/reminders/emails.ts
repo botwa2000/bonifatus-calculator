@@ -182,7 +182,11 @@ ${button(calc, 'Zeugnisgeld ausrechnen')}
   return { subject, text, html, headers: unsubscribeHeaders(o.unsubscribeApiUrl) }
 }
 
-/** On the day: the app link. */
+/**
+ * On the day: "Zeugnis eintragen" (B8b). The link is an app link: with the app installed it
+ * opens the report-card screen (works without an account, B12); without the app it is a
+ * page with the store links and the web calculator.
+ */
 export function dayMail(o: {
   landName: string
   when: string
@@ -192,7 +196,7 @@ export function dayMail(o: {
   unsubscribeApiUrl: string
 }): Mail {
   const c = 'zeugnistag'
-  const register = siteLink('/register', c)
+  const enter = siteLink('/app/zeugnis-eintragen', c)
   const subject =
     o.kind === 'fixed'
       ? `Heute gibt es Halbjahreszeugnisse in ${o.landName}`
@@ -203,16 +207,17 @@ export function dayMail(o: {
       : `in ${o.landName} kommen die Halbjahreszeugnisse ${o.when}.`
   const fm = reminderFooter({ landName: o.landName, unsubscribeUrl: o.unsubscribeUrl, last: true })
   const app =
-    'Damit die Belohnung beim nächsten Zeugnis keine Verhandlung wird: In der Bonifatus-App legen Sie einmal fest, was eine Note wert ist. Ihr Kind trägt die Noten ein oder fotografiert das Zeugnis, und die App rechnet die Punkte aus. Kostenlos, ohne Werbung.'
+    'Tragen Sie das Zeugnis gleich ein und sehen Sie, was es ergibt: Der Link öffnet die Bonifatus-App beim Zeugnis, ohne App eine Seite mit dem Rechner im Browser. Ein Konto brauchen Sie erst, wenn Sie die Regel speichern oder die Familie verbinden möchten. Kostenlos, ohne Werbung.'
   const text = `Guten Morgen,
 
 ${opening} Ein guter erster Satz, bevor es um Noten geht: „Zeig mal – worüber freust du dich?“
 
 ${app}
 
-Android (Google Play): ${PLAY_URL}
-iPhone (App Store): ${APP_STORE_URL}
-Im Browser: ${register}
+Zeugnis eintragen: ${enter}
+
+Die App: Android (Google Play) ${PLAY_URL}
+iPhone (App Store) ${APP_STORE_URL}
 
 Maßgeblich ist der Termin, den die Schule nennt.
 
@@ -222,8 +227,8 @@ ${fm.text}`
     `<p style="${P}">Guten Morgen,</p>
 <p style="${P}">${esc(opening)} Ein guter erster Satz, bevor es um Noten geht: „Zeig mal – worüber freust du dich?“</p>
 <p style="${P}">${esc(app)}</p>
-${button(PLAY_URL, 'Bonifatus bei Google Play')}
-<p style="${P}">${link(APP_STORE_URL, 'Bonifatus im App Store (iPhone)')} · ${link(register, 'im Browser registrieren')}</p>
+${button(enter, 'Zeugnis eintragen')}
+<p style="${P}">Die App: ${link(PLAY_URL, 'Google Play (Android)')} · ${link(APP_STORE_URL, 'App Store (iPhone)')}</p>
 <p style="${SMALL}">Maßgeblich ist der Termin, den die Schule nennt.</p>`,
     fm.html
   )

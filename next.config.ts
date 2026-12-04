@@ -24,6 +24,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // iOS app links (B8b): the file has no extension, so name its type.
+        source: '/.well-known/apple-app-site-association',
+        headers: [{ key: 'Content-Type', value: 'application/json' }],
+      },
     ]
   },
 }

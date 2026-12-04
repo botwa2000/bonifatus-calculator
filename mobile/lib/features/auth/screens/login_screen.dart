@@ -7,6 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../api/services/biometric_service.dart';
+import '../../../core/router/app_router.dart' show sessionEndFlagProvider;
 import '../providers/auth_provider.dart';
 import '../widgets/social_sign_in_buttons.dart';
 
@@ -282,6 +283,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     child: Text(l10n.loginSignUpLink),
                   ),
                 ]),
+                // Trial mode (B12): the app works without an account; grades stay on this device.
+                TextButton(
+                  key: const Key('login-continue-without-account'),
+                  onPressed: _busy
+                      ? null
+                      : () {
+                          ref.read(sessionEndFlagProvider).signedOut = false;
+                          context.go('/student/home');
+                        },
+                  child: Text(l10n.trialContinueWithout),
+                ),
               ],
             ),
           ),

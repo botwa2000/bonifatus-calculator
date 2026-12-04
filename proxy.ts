@@ -86,7 +86,14 @@ const FILE_PATTERN = /\/[^/]+\.[a-z0-9]+$/i
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
 
-  if (pathname.startsWith('/_next') || FILE_PATTERN.test(pathname) || isStatsDashboard(pathname)) {
+  // /.well-known/ holds the app-link files; apple-app-site-association has no extension
+  // and Apple does not follow redirects, so it must never be localized.
+  if (
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/.well-known/') ||
+    FILE_PATTERN.test(pathname) ||
+    isStatsDashboard(pathname)
+  ) {
     return NextResponse.next()
   }
 

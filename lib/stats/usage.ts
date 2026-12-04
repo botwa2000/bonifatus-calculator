@@ -436,6 +436,9 @@ export const EVENTS = new Set([
   'review_store_open', // the store page was opened from the app
   'feedback_open', // the feedback form was opened
   'signup_start', // registration form shown
+  'trial_save', // app trial mode (no account): a grade or report card saved on the device (props: mode quick|term)
+  'trial_migrated', // trial data moved into the account after sign-in (props: count, result ok|partial)
+  'deep_link_open', // an app link opened the app (props: source, e.g. zeugnis)
   'error',
 ])
 const MAX_EVENTS_PER_BATCH = 50

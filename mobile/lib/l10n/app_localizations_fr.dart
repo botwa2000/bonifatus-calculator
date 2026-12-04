@@ -1882,4 +1882,45 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsDeleteAccountError =>
       'Le compte n’a pas pu être supprimé. Réessaie.';
+
+  @override
+  String get trialHomeTitle => 'Bienvenue sur Bonifatus';
+
+  @override
+  String get trialCardTitle => 'Essai sans compte';
+
+  @override
+  String get trialCardBody =>
+      'Tes notes restent uniquement sur ce téléphone. Avec un compte gratuit, elles sont sauvegardées et tu peux connecter ta famille.';
+
+  @override
+  String get trialCreateAccount => 'Créer un compte gratuit';
+
+  @override
+  String get trialSignIn => 'J\'ai déjà un compte';
+
+  @override
+  String get trialContinueWithout => 'Continuer sans compte';
+
+  @override
+  String get trialSavedOnDevice =>
+      'Enregistré sur ce téléphone. Crée un compte pour le garder en sécurité et le partager avec ta famille.';
+
+  @override
+  String get trialConnectNeedsAccount =>
+      'Pour te connecter avec tes parents, il faut un compte gratuit – avec Google, ça prend quelques secondes.';
+
+  @override
+  String get getStartedEnterReportCard => 'Saisir le bulletin';
+
+  @override
+  String trialMovedToAccount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments de ce téléphone ont été ajoutés à ton compte.',
+      one: '1 élément de ce téléphone a été ajouté à ton compte.',
+    );
+    return '$_temp0';
+  }
 }

@@ -1,10 +1,16 @@
 {
   "applinks": {
-    "apps": [],
     "details": [
       {
-        "appID": "TEAMID.com.bonifatus.app",
-        "paths": ["*"]
+        "appIDs": ["W68QGMMW85.dev.bonifatus.gradecalc"],
+        "components": [
+          {
+            "/": "/??/app/*",
+            "comment": "App links (B8b): /<locale>/app/<action>, e.g. /de/app/zeugnis-eintragen"
+          }
+        ],
+        "appID": "W68QGMMW85.dev.bonifatus.gradecalc",
+        "paths": ["/??/app/*"]
       }
     ]
   }

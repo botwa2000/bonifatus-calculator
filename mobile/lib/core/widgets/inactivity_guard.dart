@@ -16,8 +16,7 @@ class InactivityGuard extends ConsumerStatefulWidget {
   ConsumerState<InactivityGuard> createState() => _InactivityGuardState();
 }
 
-class _InactivityGuardState extends ConsumerState<InactivityGuard>
-    with WidgetsBindingObserver {
+class _InactivityGuardState extends ConsumerState<InactivityGuard> with WidgetsBindingObserver {
   Timer? _timer;
   DateTime _lastActivity = DateTime.now();
 
@@ -60,6 +59,8 @@ class _InactivityGuardState extends ConsumerState<InactivityGuard>
 
   Future<void> _expire() async {
     if (!mounted) return;
+    // Trial mode (no account): there is no session to end.
+    if (!(ref.read(authStateNotifierProvider).value?.isAuthenticated ?? false)) return;
     await ref.read(authStateNotifierProvider.notifier).logout();
   }
 

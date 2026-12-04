@@ -3429,6 +3429,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account could not be deleted. Please try again.'**
   String get settingsDeleteAccountError;
+
+  /// No description provided for @trialHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Bonifatus'**
+  String get trialHomeTitle;
+
+  /// No description provided for @trialCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying it out without an account'**
+  String get trialCardTitle;
+
+  /// No description provided for @trialCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your grades are saved on this phone only. With a free account they are backed up and you can connect your family.'**
+  String get trialCardBody;
+
+  /// No description provided for @trialCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create free account'**
+  String get trialCreateAccount;
+
+  /// No description provided for @trialSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get trialSignIn;
+
+  /// No description provided for @trialContinueWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without an account'**
+  String get trialContinueWithout;
+
+  /// No description provided for @trialSavedOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone. Create an account to keep it safe and share it with your family.'**
+  String get trialSavedOnDevice;
+
+  /// No description provided for @trialConnectNeedsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting with your parents needs a free account – with Google it takes a few seconds.'**
+  String get trialConnectNeedsAccount;
+
+  /// No description provided for @getStartedEnterReportCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter report card'**
+  String get getStartedEnterReportCard;
+
+  /// No description provided for @trialMovedToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry from this phone was added to your account.} other{{count} entries from this phone were added to your account.}}'**
+  String trialMovedToAccount(int count);
 }
 
 class _AppLocalizationsDelegate

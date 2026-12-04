@@ -86,14 +86,20 @@ describe('invite links from the mobile app QR code', () => {
 })
 
 describe('non-page requests', () => {
-  it.each(['/sitemap.xml', '/robots.txt', '/sw.js', '/manifest.json', '/images/logo-192.png'])(
-    'does not localize %s',
-    async (path) => {
-      const res = await proxy(request(path, { lang: 'de' }))
-      expect(res.headers.get('location')).toBeNull()
-      expect(res.headers.get('x-middleware-rewrite')).toBeNull()
-    }
-  )
+  it.each([
+    '/sitemap.xml',
+    '/robots.txt',
+    '/sw.js',
+    '/manifest.json',
+    '/images/logo-192.png',
+    // App links: Apple does not follow redirects for this file (no extension).
+    '/.well-known/apple-app-site-association',
+    '/.well-known/assetlinks.json',
+  ])('does not localize %s', async (path) => {
+    const res = await proxy(request(path, { lang: 'de' }))
+    expect(res.headers.get('location')).toBeNull()
+    expect(res.headers.get('x-middleware-rewrite')).toBeNull()
+  })
 
   it('rejects protected API calls without a session', async () => {
     expect((await proxy(request('/api/grades'))).status).toBe(401)

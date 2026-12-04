@@ -654,5 +654,15 @@
   "settingsDeleteAccountEmailHint": "Вы входите через Google или Apple. Введите адрес электронной почты для подтверждения.",
   "settingsDeleteAccountWrongPassword": "Неверный пароль.",
   "settingsDeleteAccountEmailMismatch": "Адрес электронной почты не совпадает с этим аккаунтом.",
-  "settingsDeleteAccountError": "Не удалось удалить аккаунт. Попробуйте ещё раз."
+  "settingsDeleteAccountError": "Не удалось удалить аккаунт. Попробуйте ещё раз.",
+  "trialHomeTitle": "Добро пожаловать в Bonifatus",
+  "trialCardTitle": "Пробный режим без аккаунта",
+  "trialCardBody": "Твои оценки хранятся только на этом телефоне. С бесплатным аккаунтом они сохранены, и ты можешь подключить семью.",
+  "trialCreateAccount": "Создать бесплатный аккаунт",
+  "trialSignIn": "У меня уже есть аккаунт",
+  "trialContinueWithout": "Продолжить без аккаунта",
+  "trialSavedOnDevice": "Сохранено на этом телефоне. Создай аккаунт, чтобы не потерять данные и поделиться ими с семьёй.",
+  "trialConnectNeedsAccount": "Чтобы подключиться к родителям, нужен бесплатный аккаунт – через Google это займёт пару секунд.",
+  "getStartedEnterReportCard": "Ввести табель",
+  "trialMovedToAccount": "{count, plural, =1{1 запись с этого телефона добавлена в твой аккаунт.} few{{count} записи с этого телефона добавлены в твой аккаунт.} many{{count} записей с этого телефона добавлено в твой аккаунт.} other{{count} записи с этого телефона добавлены в твой аккаунт.}}"
 }

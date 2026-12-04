@@ -170,6 +170,8 @@ async function signinDenials(
 export const ACTIVATION_STEPS = [
   { id: 'devices', label: 'Installed / first visit' },
   { id: 'onboarded', label: 'Finished onboarding', appOnly: true },
+  // App trial mode (B12, from 2.0.7): a grade or report card saved before any account.
+  { id: 'tried', label: 'Saved without account', appOnly: true },
   { id: 'reg_started', label: 'Started registration' },
   { id: 'created', label: 'Account created' },
   { id: 'verified', label: 'Email confirmed' },
@@ -238,6 +240,7 @@ async function activation(w: { from: Date; to: Date }, p: string, t: Tables) {
      ), d AS (
        SELECT dev, MIN(ts) AS first, (array_agg(platform ORDER BY ts))[1] AS platform,
               bool_or(event = 'screen_view' AND screen NOT IN ('/onboarding', '/splash')) AS past_onboarding,
+              bool_or(event = 'trial_save') AS tried,
               bool_or((event = 'screen_view' AND screen = '/auth/register')
                    OR (event = 'page_view' AND screen ~ '^/[a-z]{2}/register/?$')
                    OR event = 'signup_start' OR action = 'signup'
@@ -267,6 +270,7 @@ async function activation(w: { from: Date; to: Date }, p: string, t: Tables) {
        SELECT d.platform,
               (d.platform = 'web' OR d.past_onboarding OR d.reg_started
                  OR EXISTS (SELECT 1 FROM acct a WHERE a.dev = d.dev)) AS onboarded,
+              d.tried,
               (d.reg_started OR EXISTS (SELECT 1 FROM acct a WHERE a.dev = d.dev)) AS reg_started,
               EXISTS (SELECT 1 FROM acct a WHERE a.dev = d.dev) AS created,
               EXISTS (SELECT 1 FROM acct a WHERE a.dev = d.dev AND a.verified) AS verified,
@@ -280,6 +284,7 @@ async function activation(w: { from: Date; to: Date }, p: string, t: Tables) {
      )
      SELECT platform, COUNT(*) AS devices,
             COUNT(*) FILTER (WHERE onboarded) AS onboarded,
+            COUNT(*) FILTER (WHERE tried) AS tried,
             COUNT(*) FILTER (WHERE reg_started) AS reg_started,
             COUNT(*) FILTER (WHERE created) AS created,
             COUNT(*) FILTER (WHERE verified) AS verified,

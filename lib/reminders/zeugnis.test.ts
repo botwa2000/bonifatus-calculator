@@ -137,6 +137,14 @@ describe('Zeugnis-Erinnerung mails', () => {
     dayMail({ landName: 'Berlin', when: 'am Freitag, 29. Januar 2027', kind: 'fixed', ...urls }),
   ]
 
+  it('the day mail leads with the "Zeugnis eintragen" app link (B8b)', () => {
+    const day = mails[1]
+    const first = day.html.match(/href="([^"]+)"/)![1].replace(/&amp;/g, '&')
+    expect(new URL(first).pathname).toBe('/de/app/zeugnis-eintragen')
+    expect(day.html).toContain('>Zeugnis eintragen</a>')
+    expect(day.text).toMatch(/Zeugnis eintragen: https:\/\/[^\s]+\/de\/app\/zeugnis-eintragen\?/)
+  })
+
   it('carry no tracking: no images, only campaign parameters on links', () => {
     for (const m of [
       ...mails,

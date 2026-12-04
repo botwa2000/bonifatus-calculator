@@ -24,9 +24,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   void dispose() { _controller.dispose(); super.dispose(); }
 
-  Future<void> _goToLogin() async {
+  Future<void> _markSeen() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(AppConstants.keySeenOnboarding, true);
+  }
+
+  /// "Loslegen" / skip: straight into the app in trial mode (B12), no account needed.
+  Future<void> _start() async {
+    await _markSeen();
+    if (!mounted) return;
+    context.go('/student/home');
+  }
+
+  Future<void> _goToLogin() async {
+    await _markSeen();
     if (!mounted) return;
     context.go('/auth/login');
   }
@@ -35,7 +46,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (_page < pagesLength - 1) {
       _controller.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     } else {
-      _goToLogin();
+      _start();
     }
   }
 
@@ -58,7 +69,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     color: theme.colorScheme.onSurface, fontWeight: FontWeight.w700)),
                   const Spacer(),
                   TextButton(
-                    onPressed: _goToLogin,
+                    onPressed: _start,
                     child: Text(l10n.onboardingSkip, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                   ),
                 ],
@@ -87,11 +98,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: 12),
                   TextButton(
-                    onPressed: () => context.go('/auth/register'),
+                    key: const Key('onboarding-sign-in'),
+                    onPressed: _goToLogin,
                     child: RichText(
                       text: TextSpan(style: theme.textTheme.bodyMedium, children: [
-                        TextSpan(text: l10n.onboardingNoAccountPrompt),
-                        TextSpan(text: l10n.onboardingSignUpLink,
+                        TextSpan(text: l10n.registerAlreadyHaveAccount),
+                        TextSpan(text: l10n.registerSignInLink,
                           style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600)),
                       ]),
                     ),

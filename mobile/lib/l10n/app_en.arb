@@ -998,5 +998,22 @@
   "settingsDeleteAccountEmailHint": "You sign in with Google or Apple. Type your e-mail address to confirm.",
   "settingsDeleteAccountWrongPassword": "Incorrect password.",
   "settingsDeleteAccountEmailMismatch": "The e-mail address does not match this account.",
-  "settingsDeleteAccountError": "Your account could not be deleted. Please try again."
+  "settingsDeleteAccountError": "Your account could not be deleted. Please try again.",
+  "trialHomeTitle": "Welcome to Bonifatus",
+  "trialCardTitle": "Trying it out without an account",
+  "trialCardBody": "Your grades are saved on this phone only. With a free account they are backed up and you can connect your family.",
+  "trialCreateAccount": "Create free account",
+  "trialSignIn": "I already have an account",
+  "trialContinueWithout": "Continue without an account",
+  "trialSavedOnDevice": "Saved on this phone. Create an account to keep it safe and share it with your family.",
+  "trialConnectNeedsAccount": "Connecting with your parents needs a free account – with Google it takes a few seconds.",
+  "getStartedEnterReportCard": "Enter report card",
+  "trialMovedToAccount": "{count, plural, =1{1 entry from this phone was added to your account.} other{{count} entries from this phone were added to your account.}}",
+  "@trialMovedToAccount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

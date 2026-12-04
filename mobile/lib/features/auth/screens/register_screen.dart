@@ -5,6 +5,7 @@ import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../api/client.dart';
+import '../../../core/router/app_router.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/social_sign_in_buttons.dart';
 
@@ -147,9 +148,25 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(l10n.registerAlreadyHaveAccount, style: theme.textTheme.bodyMedium),
-                TextButton(onPressed: () => context.go('/auth/login'), child: Text(l10n.registerSignInLink)),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Text(l10n.registerAlreadyHaveAccount, style: theme.textTheme.bodyMedium),
+                  TextButton(
+                    onPressed: () => context.go('/auth/login'),
+                    child: Text(l10n.registerSignInLink),
+                  ),
+                ]),
+                // Trial mode (B12): back to the app without an account; grades stay on this device.
+                TextButton(
+                  key: const Key('register-continue-without-account'),
+                  onPressed: _isLoading || _socialBusy
+                      ? null
+                      : () {
+                          ref.read(sessionEndFlagProvider).signedOut = false;
+                          context.go('/student/home');
+                        },
+                  child: Text(l10n.trialContinueWithout),
+                ),
               ]),
             ),
           ],

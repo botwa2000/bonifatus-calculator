@@ -89,6 +89,9 @@ export const ACTION_LABELS: Record<string, string> = {
   review_store_open: 'Store page opened',
   feedback_open: 'Feedback form opened',
   signup_start: 'Registration started',
+  trial_save: 'Saved without account (trial)',
+  trial_migrated: 'Trial data moved to account',
+  deep_link_open: 'App link opened',
   error: 'App error',
 }
 const actionLabel = (a: string) => ACTION_LABELS[a] ?? a.replace(/_/g, ' ')

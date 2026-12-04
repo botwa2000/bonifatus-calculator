@@ -109,14 +109,15 @@ describe('shapeActivation', () => {
     >),
   })
   const a = shapeActivation([
-    row('android', 10, 8, 4, 2, 2, 1, 0, 1),
-    row('web', 20, 20, 5, 1, 1, 0, 0, 0),
+    row('android', 10, 8, 6, 3, 2, 2, 1, 0, 1),
+    row('web', 20, 20, 0, 5, 1, 1, 0, 0, 0),
   ])
 
   it('keeps the step order of the brief', () => {
     expect(a.steps.map((s) => s.id)).toEqual([
       'devices',
       'onboarded',
+      'tried',
       'reg_started',
       'created',
       'verified',
@@ -128,14 +129,16 @@ describe('shapeActivation', () => {
   it('computes step-to-step and overall conversion', () => {
     const and = a.rows.find((r) => r.platform === 'android')!
     expect(and.steps[1]).toEqual({ id: 'onboarded', n: 8, stepRate: 0.8, overall: 0.8 })
-    expect(and.steps[3]).toEqual({ id: 'created', n: 2, stepRate: 0.5, overall: 0.2 })
-    expect(and.steps[6].stepRate).toBe(0)
-    expect(and.steps[7].stepRate).toBeNull() // nothing to convert from
+    expect(and.steps[2]).toEqual({ id: 'tried', n: 6, stepRate: 0.75, overall: 0.6 })
+    expect(and.steps[4]).toEqual({ id: 'created', n: 2, stepRate: 2 / 3, overall: 0.2 })
+    expect(and.steps[7].stepRate).toBe(0)
+    expect(and.steps[8].stepRate).toBeNull() // nothing to convert from
   })
-  it('has no onboarding on the web and compares registration with the first visit', () => {
+  it('has no onboarding or trial on the web and compares registration with the first visit', () => {
     const web = a.rows.find((r) => r.platform === 'web')!
     expect(web.steps[1]).toEqual({ id: 'onboarded', n: null, stepRate: null, overall: null })
-    expect(web.steps[2]).toEqual({ id: 'reg_started', n: 5, stepRate: 0.25, overall: 0.25 })
+    expect(web.steps[2]).toEqual({ id: 'tried', n: null, stepRate: null, overall: null })
+    expect(web.steps[3]).toEqual({ id: 'reg_started', n: 5, stepRate: 0.25, overall: 0.25 })
   })
   it('lists platforms in a fixed order and adds a total', () => {
     expect(a.rows.map((r) => r.platform)).toEqual(['web', 'android', 'all'])

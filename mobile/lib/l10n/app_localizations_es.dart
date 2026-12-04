@@ -1870,4 +1870,45 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsDeleteAccountError =>
       'No se pudo eliminar la cuenta. Inténtalo de nuevo.';
+
+  @override
+  String get trialHomeTitle => 'Bienvenido a Bonifatus';
+
+  @override
+  String get trialCardTitle => 'Probando sin cuenta';
+
+  @override
+  String get trialCardBody =>
+      'Tus notas se guardan solo en este móvil. Con una cuenta gratuita quedan a salvo y puedes conectar a tu familia.';
+
+  @override
+  String get trialCreateAccount => 'Crear cuenta gratuita';
+
+  @override
+  String get trialSignIn => 'Ya tengo una cuenta';
+
+  @override
+  String get trialContinueWithout => 'Continuar sin cuenta';
+
+  @override
+  String get trialSavedOnDevice =>
+      'Guardado en este móvil. Crea una cuenta para conservarlo y compartirlo con tu familia.';
+
+  @override
+  String get trialConnectNeedsAccount =>
+      'Para conectarte con tus padres necesitas una cuenta gratuita: con Google tarda unos segundos.';
+
+  @override
+  String get getStartedEnterReportCard => 'Introducir boletín de notas';
+
+  @override
+  String trialMovedToAccount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se han añadido a tu cuenta $count registros de este móvil.',
+      one: 'Se ha añadido a tu cuenta 1 registro de este móvil.',
+    );
+    return '$_temp0';
+  }
 }

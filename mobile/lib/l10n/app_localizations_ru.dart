@@ -1868,4 +1868,47 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settingsDeleteAccountError =>
       'Не удалось удалить аккаунт. Попробуйте ещё раз.';
+
+  @override
+  String get trialHomeTitle => 'Добро пожаловать в Bonifatus';
+
+  @override
+  String get trialCardTitle => 'Пробный режим без аккаунта';
+
+  @override
+  String get trialCardBody =>
+      'Твои оценки хранятся только на этом телефоне. С бесплатным аккаунтом они сохранены, и ты можешь подключить семью.';
+
+  @override
+  String get trialCreateAccount => 'Создать бесплатный аккаунт';
+
+  @override
+  String get trialSignIn => 'У меня уже есть аккаунт';
+
+  @override
+  String get trialContinueWithout => 'Продолжить без аккаунта';
+
+  @override
+  String get trialSavedOnDevice =>
+      'Сохранено на этом телефоне. Создай аккаунт, чтобы не потерять данные и поделиться ими с семьёй.';
+
+  @override
+  String get trialConnectNeedsAccount =>
+      'Чтобы подключиться к родителям, нужен бесплатный аккаунт – через Google это займёт пару секунд.';
+
+  @override
+  String get getStartedEnterReportCard => 'Ввести табель';
+
+  @override
+  String trialMovedToAccount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count записи с этого телефона добавлены в твой аккаунт.',
+      many: '$count записей с этого телефона добавлено в твой аккаунт.',
+      few: '$count записи с этого телефона добавлены в твой аккаунт.',
+      one: '1 запись с этого телефона добавлена в твой аккаунт.',
+    );
+    return '$_temp0';
+  }
 }

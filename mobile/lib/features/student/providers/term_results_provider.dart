@@ -1,16 +1,34 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../../api/services/grade_service.dart';
+import '../../../core/trial/trial_mode.dart';
+import '../../../core/trial/trial_store.dart';
+import '../../../core/usage/usage_service.dart';
 import '../../../models/term_result.dart';
+import 'calculator_config_provider.dart';
 
+/// The signed-in child's saved report cards; in trial mode the ones kept on this
+/// device (bonus calculated here, uploaded after sign-up by TrialMigration).
 class TermResultsNotifier extends AsyncNotifier<List<TermResult>> {
   @override
-  Future<List<TermResult>> build() {
+  Future<List<TermResult>> build() async {
     ref.watch(currentUserIdProvider);
+    if (ref.watch(isTrialProvider)) {
+      // Watched so subject names follow a language change.
+      final config = await ref.watch(calculatorConfigProvider.future);
+      return ref.read(trialStoreProvider).terms(config);
+    }
     return _fetch();
   }
 
-  Future<List<TermResult>> _fetch() {
+  bool get _trial => ref.read(isTrialProvider);
+  TrialStore get _store => ref.read(trialStoreProvider);
+
+  Future<List<TermResult>> _fetch() async {
+    if (_trial) {
+      final config = await ref.read(calculatorConfigProvider.future);
+      return _store.terms(config);
+    }
     final service = ref.read(gradeServiceProvider);
     return service.fetchTermResults();
   }
@@ -21,26 +39,53 @@ class TermResultsNotifier extends AsyncNotifier<List<TermResult>> {
   }
 
   Future<void> deleteTerm(String id) async {
-    final service = ref.read(gradeServiceProvider);
-    await service.deleteTerm(id);
+    if (_trial) {
+      await _store.deleteTerm(id);
+    } else {
+      await ref.read(gradeServiceProvider).deleteTerm(id);
+    }
     await reload();
   }
 
   Future<void> updateTermName(String id, String newName) async {
-    final service = ref.read(gradeServiceProvider);
     final terms = state.value ?? [];
     final term = terms.where((t) => t.id == id).firstOrNull;
     if (term == null) return;
-    await service.updateTermName(term: term, newName: newName);
+    if (_trial) {
+      final record = _store.termRecords.where((r) => r['id'] == id).firstOrNull;
+      if (record == null) return;
+      await _store.saveTerm(
+        id: id,
+        gradingSystemId: record['gradingSystemId'] as String,
+        classLevel: (record['classLevel'] as num).toInt(),
+        termType: record['termType'] as String,
+        schoolYear: record['schoolYear'] as String? ?? '',
+        termName: newName.trim().isEmpty ? null : newName.trim(),
+        subjects: (record['subjects'] as List).cast<Map<String, dynamic>>(),
+      );
+    } else {
+      await ref.read(gradeServiceProvider).updateTermName(term: term, newName: newName);
+    }
     await reload();
   }
 
   Future<void> updateTermGrades(String termId, List<Map<String, dynamic>> subjects) async {
-    final service = ref.read(gradeServiceProvider);
     final terms = state.value ?? [];
     final term = terms.where((t) => t.id == termId).firstOrNull;
     if (term == null) return;
-    await service.updateTerm(term: term, subjects: subjects);
+    if (_trial) {
+      await _store.saveTerm(
+        id: termId,
+        gradingSystemId: term.gradingSystemId ?? '',
+        classLevel: term.classLevel,
+        termType: term.termType,
+        schoolYear: term.schoolYear,
+        termName: term.termName,
+        subjects: subjects,
+      );
+    } else {
+      await ref.read(gradeServiceProvider).updateTerm(term: term, subjects: subjects);
+    }
     await reload();
   }
 
@@ -53,16 +98,29 @@ class TermResultsNotifier extends AsyncNotifier<List<TermResult>> {
     String? termName,
     required List<Map<String, dynamic>> subjects,
   }) async {
-    final service = ref.read(gradeServiceProvider);
-    await service.updateFullTerm(
-      termId: termId,
-      gradingSystemId: gradingSystemId,
-      classLevel: classLevel,
-      termType: termType,
-      schoolYear: schoolYear,
-      termName: termName,
-      subjects: subjects,
-    );
+    if (_trial) {
+      await _store.saveTerm(
+        id: termId,
+        gradingSystemId: gradingSystemId,
+        classLevel: classLevel,
+        termType: termType,
+        schoolYear: schoolYear,
+        termName: termName,
+        subjects: subjects,
+      );
+    } else {
+      await ref
+          .read(gradeServiceProvider)
+          .updateFullTerm(
+            termId: termId,
+            gradingSystemId: gradingSystemId,
+            classLevel: classLevel,
+            termType: termType,
+            schoolYear: schoolYear,
+            termName: termName,
+            subjects: subjects,
+          );
+    }
     await reload();
   }
 
@@ -74,21 +132,34 @@ class TermResultsNotifier extends AsyncNotifier<List<TermResult>> {
     String? termName,
     required List<Map<String, dynamic>> subjects,
   }) async {
-    final service = ref.read(gradeServiceProvider);
-    final termId = await service.saveTerm(
-      gradingSystemId: gradingSystemId,
-      classLevel: classLevel,
-      termType: termType,
-      schoolYear: schoolYear,
-      termName: termName,
-      subjects: subjects,
-    );
+    final String termId;
+    if (_trial) {
+      termId = await _store.saveTerm(
+        gradingSystemId: gradingSystemId,
+        classLevel: classLevel,
+        termType: termType,
+        schoolYear: schoolYear,
+        termName: termName,
+        subjects: subjects,
+      );
+      UsageService.instance.track('trial_save', props: {'mode': 'term'});
+    } else {
+      termId = await ref
+          .read(gradeServiceProvider)
+          .saveTerm(
+            gradingSystemId: gradingSystemId,
+            classLevel: classLevel,
+            termType: termType,
+            schoolYear: schoolYear,
+            termName: termName,
+            subjects: subjects,
+          );
+    }
     await reload();
     return termId;
   }
 }
 
-final termResultsProvider =
-    AsyncNotifierProvider<TermResultsNotifier, List<TermResult>>(
+final termResultsProvider = AsyncNotifierProvider<TermResultsNotifier, List<TermResult>>(
   TermResultsNotifier.new,
 );

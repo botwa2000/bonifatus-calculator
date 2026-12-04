@@ -1486,5 +1486,14 @@
     "keptL3": "I promemoria del giorno della pagella (Zeugnis-Erinnerung) su bonifatus.com non fanno parte del tuo account. Il link per annullare l’iscrizione in ogni e-mail di promemoria elimina subito il tuo indirizzo.",
     "childrenTitle": "Account dei bambini",
     "childrenDesc": "I bambini eliminano il proprio account nello stesso modo. Un genitore che vuole eliminare l’account del figlio può farlo sul dispositivo del figlio o scriverci come descritto sopra."
+  },
+  "appLink": {
+    "metaTitle": "Inserisci la pagella – app Bonifatus",
+    "title": "Inserisci la pagella",
+    "text": "Questo link apre l'app Bonifatus sulla pagella. Non ancora installata? È gratuita e funziona anche senza account.",
+    "storeLabel": "Gratis, senza pubblicità",
+    "webTitle": "Non hai l'app a portata di mano?",
+    "webText": "Inserisci i voti nel browser e vedi subito la ricompensa.",
+    "webButton": "Apri il calcolatore"
   }
 }

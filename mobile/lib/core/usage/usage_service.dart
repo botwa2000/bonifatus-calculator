@@ -47,6 +47,9 @@ class UsageService with WidgetsBindingObserver {
     'review_store_open',
     'feedback_open',
     'signup_start',
+    'trial_save',
+    'trial_migrated',
+    'deep_link_open',
     'error',
   };
 

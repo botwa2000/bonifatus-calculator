@@ -1486,5 +1486,14 @@
     "keptL3": "Die Zeugnis-Erinnerung auf bonifatus.com gehört nicht zu Ihrem Konto. Über den Abmeldelink in jeder Erinnerungs-E-Mail wird Ihre Adresse sofort gelöscht.",
     "childrenTitle": "Konten von Kindern",
     "childrenDesc": "Kinder löschen ihr Konto auf demselben Weg. Eltern, die das Konto ihres Kindes löschen lassen möchten, tun das auf dem Gerät des Kindes oder schreiben uns wie oben beschrieben."
+  },
+  "appLink": {
+    "metaTitle": "Zeugnis eintragen – Bonifatus-App",
+    "title": "Zeugnis eintragen",
+    "text": "Dieser Link öffnet die Bonifatus-App direkt beim Zeugnis. Noch nicht installiert? Die App ist kostenlos und funktioniert auch ohne Konto.",
+    "storeLabel": "Kostenlos, ohne Werbung",
+    "webTitle": "Keine App zur Hand?",
+    "webText": "Tragen Sie die Noten im Browser ein und sehen Sie sofort, was die Regel ergibt.",
+    "webButton": "Zeugnisgeld ausrechnen"
   }
 }

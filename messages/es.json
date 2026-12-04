@@ -1486,5 +1486,14 @@
     "keptL3": "Los recordatorios del día de notas (Zeugnis-Erinnerung) de bonifatus.com no forman parte de tu cuenta. El enlace para darse de baja de cada correo de recordatorio elimina tu dirección al instante.",
     "childrenTitle": "Cuentas de niños",
     "childrenDesc": "Los niños eliminan su propia cuenta de la misma forma. Un padre o una madre que quiera eliminar la cuenta de su hijo puede hacerlo en el dispositivo del niño o escribirnos como se indica arriba."
+  },
+  "appLink": {
+    "metaTitle": "Introducir boletín – app Bonifatus",
+    "title": "Introducir el boletín de notas",
+    "text": "Este enlace abre la app Bonifatus en el boletín de notas. ¿Aún no la tienes? Es gratis y funciona sin cuenta.",
+    "storeLabel": "Gratis, sin anuncios",
+    "webTitle": "¿Sin la app a mano?",
+    "webText": "Introduce las notas en el navegador y ve la recompensa al instante.",
+    "webButton": "Abrir la calculadora"
   }
 }

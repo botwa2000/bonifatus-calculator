@@ -654,5 +654,15 @@
   "settingsDeleteAccountEmailHint": "Inicias sesión con Google o Apple. Escribe tu dirección de correo para confirmar.",
   "settingsDeleteAccountWrongPassword": "Contraseña incorrecta.",
   "settingsDeleteAccountEmailMismatch": "La dirección de correo no coincide con esta cuenta.",
-  "settingsDeleteAccountError": "No se pudo eliminar la cuenta. Inténtalo de nuevo."
+  "settingsDeleteAccountError": "No se pudo eliminar la cuenta. Inténtalo de nuevo.",
+  "trialHomeTitle": "Bienvenido a Bonifatus",
+  "trialCardTitle": "Probando sin cuenta",
+  "trialCardBody": "Tus notas se guardan solo en este móvil. Con una cuenta gratuita quedan a salvo y puedes conectar a tu familia.",
+  "trialCreateAccount": "Crear cuenta gratuita",
+  "trialSignIn": "Ya tengo una cuenta",
+  "trialContinueWithout": "Continuar sin cuenta",
+  "trialSavedOnDevice": "Guardado en este móvil. Crea una cuenta para conservarlo y compartirlo con tu familia.",
+  "trialConnectNeedsAccount": "Para conectarte con tus padres necesitas una cuenta gratuita: con Google tarda unos segundos.",
+  "getStartedEnterReportCard": "Introducir boletín de notas",
+  "trialMovedToAccount": "{count, plural, =1{Se ha añadido a tu cuenta 1 registro de este móvil.} other{Se han añadido a tu cuenta {count} registros de este móvil.}}"
 }

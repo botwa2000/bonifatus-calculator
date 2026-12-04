@@ -31,8 +31,39 @@ import '../../features/parent/settings/screens/parent_settings_screen.dart';
 import '../shells/student_shell.dart';
 import '../shells/parent_shell.dart';
 
+/// Set when a session ends on this device (logout, inactivity, account deletion):
+/// the next screen is the login screen, not trial mode. Cleared by "Continue
+/// without an account" on the login screen and by the next sign-in.
+class SessionEndFlag {
+  bool signedOut = false;
+}
+
+final sessionEndFlagProvider = Provider<SessionEndFlag>((ref) => SessionEndFlag());
+
+/// App links (B8b): `https://bonifatus.com/{locale}/app/{action}`. Android and iOS hand
+/// the path to the router; the same URL without the app is a web page with the store
+/// links (app/[locale]/app/[action] on the website).
+final _appLink = RegExp(r'^/[a-z]{2}/app/([a-z-]+)/?$');
+
+/// Where an app link leads. "zeugnis-eintragen": the calculator for a child or in
+/// trial mode; parents enter no grades themselves and land on their home.
+String appLinkTarget(String action, {required bool parent}) {
+  if (parent) return '/parent/home';
+  switch (action) {
+    case 'zeugnis-eintragen':
+      return '/student/calculator';
+    default:
+      return '/student/home';
+  }
+}
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   final listenable = _AuthListenable(ref);
+  final sessionEnd = ref.read(sessionEndFlagProvider);
+  // An app link that arrives while the session is still being restored waits here.
+  String? pendingLink;
+  // Set once the session restored at app start has resolved.
+  var restored = false;
 
   final router = GoRouter(
     initialLocation: '/splash',
@@ -41,45 +72,67 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final authState = ref.read(authStateNotifierProvider);
       final loc = state.matchedLocation;
+      final link = _appLink.firstMatch(state.uri.path);
 
-      // Hold at splash while session is being restored — prevents login screen
-      // from mounting (and showing the biometric button) before auth resolves.
-      // Exception: don't redirect away from auth/onboarding routes during loading
-      // (e.g. mid-login submission) — doing so would destroy the LoginScreen before
-      // it can display the error returned by the failed request.
+      // Hold at splash only while the session is restored at app start — prevents the
+      // login screen from mounting (and showing the biometric button) before auth
+      // resolves. Later loading phases are sign-in submissions: never navigate then, or
+      // the login screen (pushed over the trial home, B12) is destroyed before it can
+      // show the error of a failed request.
       if (authState.isLoading) {
+        if (link != null) {
+          pendingLink = link.group(1);
+          return restored ? null : '/splash';
+        }
+        if (restored) return null;
         final isAuthOrSplash = loc == '/splash' || loc.startsWith('/auth') || loc == '/onboarding';
         return isAuthOrSplash ? null : '/splash';
       }
+      restored = true;
 
       final isAuthenticated = authState.value?.isAuthenticated ?? false;
+      final role = authState.value?.role ?? 'child';
+      final home = role == 'parent' ? '/parent/home' : '/student/home';
       final hasSeen = ref.read(hasSeenOnboardingProvider);
       final isAuthRoute = loc.startsWith('/auth') || loc == '/onboarding' || loc == '/splash';
+      if (isAuthenticated) sessionEnd.signedOut = false;
+
+      // App link: straight to its screen, signed in or in trial mode.
+      final action = link?.group(1) ?? pendingLink;
+      if (action != null) {
+        pendingLink = null;
+        sessionEnd.signedOut = false;
+        UsageService.instance.track('deep_link_open', props: {'source': action});
+        return appLinkTarget(action, parent: isAuthenticated && role == 'parent');
+      }
 
       // Once auth is resolved, always leave the splash screen immediately.
       if (loc == '/splash') {
-        if (!isAuthenticated) return hasSeen ? '/auth/login' : '/onboarding';
-        final role = authState.value?.role ?? 'child';
-        return role == 'parent' ? '/parent/home' : '/student/home';
+        if (isAuthenticated) return home;
+        // Without an account the app opens in trial mode (B12); first launch shows
+        // the short walkthrough first.
+        return hasSeen ? '/student/home' : '/onboarding';
       }
 
-      // Returning user: skip the onboarding walkthrough and go straight to login
-      if (!isAuthenticated && loc == '/onboarding' && hasSeen) return '/auth/login';
-
-      // Any protected route while unauthenticated
-      if (!isAuthenticated && !isAuthRoute) {
-        return hasSeen ? '/auth/login' : '/onboarding';
+      if (!isAuthenticated) {
+        // Right after a session ended here: the login screen, so the next person
+        // doesn't land in someone's trial data by accident.
+        if (sessionEnd.signedOut && !isAuthRoute) return '/auth/login';
+        // Trial mode: the student area works on the device; the parent area needs an account.
+        if (loc.startsWith('/student')) return null;
+        if (!isAuthRoute) return '/student/home';
+        if (loc == '/onboarding' && hasSeen) return '/student/home';
+        return null;
       }
 
       // Authenticated user landing on an auth/onboarding screen → go home
-      if (isAuthenticated && isAuthRoute) {
-        final role = authState.value?.role ?? 'child';
-        return role == 'parent' ? '/parent/home' : '/student/home';
-      }
+      if (isAuthRoute) return home;
       return null;
     },
     routes: [
       GoRoute(path: '/splash', builder: (_, __) => const SplashScreen()),
+      // App links are resolved in redirect above; this route only makes the path known.
+      GoRoute(path: '/:locale/app/:action', builder: (_, __) => const SplashScreen()),
       GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
       GoRoute(path: '/student/notes/capture', builder: (_, __) => const CaptureScreen()),
       GoRoute(path: '/auth/login', builder: (_, __) => const LoginScreen()),
@@ -131,13 +184,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: 'detail/:id',
-                builder: (_, state) =>
-                    NoteDetailScreen(noteId: state.pathParameters['id']!),
+                builder: (_, state) => NoteDetailScreen(noteId: state.pathParameters['id']!),
               ),
               GoRoute(
                 path: 'cycle/:id',
-                builder: (_, state) =>
-                    CycleSummaryScreen(cycleId: state.pathParameters['id']!),
+                builder: (_, state) => CycleSummaryScreen(cycleId: state.pathParameters['id']!),
               ),
             ],
           ),
@@ -148,17 +199,19 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: ':id',
-                builder: (_, state) =>
-                    TermDetailScreen(termId: state.pathParameters['id']!),
+                builder: (_, state) => TermDetailScreen(termId: state.pathParameters['id']!),
               ),
             ],
           ),
           GoRoute(path: '/student/insights', builder: (_, __) => const StudentInsightsScreen()),
-          GoRoute(path: '/student/settings', builder: (_, state) {
-            final extra = state.extra;
-            final openSchool = extra is Map && extra['open'] == 'school';
-            return StudentSettingsScreen(autoOpenSchool: openSchool);
-          }),
+          GoRoute(
+            path: '/student/settings',
+            builder: (_, state) {
+              final extra = state.extra;
+              final openSchool = extra is Map && extra['open'] == 'school';
+              return StudentSettingsScreen(autoOpenSchool: openSchool);
+            },
+          ),
         ],
       ),
 
@@ -172,8 +225,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: ':id',
-                builder: (_, state) =>
-                    ChildDetailScreen(childId: state.pathParameters['id']!),
+                builder: (_, state) => ChildDetailScreen(childId: state.pathParameters['id']!),
               ),
             ],
           ),
@@ -202,6 +254,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
 class _AuthListenable extends ChangeNotifier {
   _AuthListenable(Ref ref) {
-    ref.listen(authStateNotifierProvider, (_, __) => notifyListeners());
+    ref.listen(authStateNotifierProvider, (prev, next) {
+      final wasIn = prev?.value?.isAuthenticated ?? false;
+      final isIn = next.value?.isAuthenticated ?? false;
+      if (wasIn && !isIn && !next.isLoading) ref.read(sessionEndFlagProvider).signedOut = true;
+      notifyListeners();
+    });
   }
 }

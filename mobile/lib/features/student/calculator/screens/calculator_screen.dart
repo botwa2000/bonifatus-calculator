@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../api/services/grade_service.dart';
 import '../../../../core/review/review_prompt.dart';
+import '../../../../core/trial/trial_mode.dart';
+import '../../../../core/trial/trial_prompt.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../models/calculator_config.dart';
@@ -136,6 +138,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
   void _scheduleServerPreview() {
     _debounceTimer?.cancel();
     if (_subjects.isEmpty) return;
+    // Trial mode: the preview endpoint needs an account; the local result is the same
+    // formula with the same factors (calculator config).
+    if (ref.read(isTrialProvider)) return;
     final seq = ++_previewSeq;
     _debounceTimer = Timer(const Duration(milliseconds: 400), () async {
       if (!mounted) return;
@@ -597,12 +602,16 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             );
         if (mounted) {
           final l10n = AppLocalizations.of(context)!;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(l10n.calculatorResultSaved),
-              backgroundColor: AppColors.tierBest,
-            ),
-          );
+          if (ref.read(isTrialProvider)) {
+            showTrialSavedSnackBar(context);
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(l10n.calculatorResultSaved),
+                backgroundColor: AppColors.tierBest,
+              ),
+            );
+          }
           context.go('/student/results');
         }
       }

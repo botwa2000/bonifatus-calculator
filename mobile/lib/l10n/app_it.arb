@@ -654,5 +654,15 @@
   "settingsDeleteAccountEmailHint": "Accedi con Google o Apple. Inserisci il tuo indirizzo e-mail per confermare.",
   "settingsDeleteAccountWrongPassword": "Password errata.",
   "settingsDeleteAccountEmailMismatch": "L’indirizzo e-mail non corrisponde a questo account.",
-  "settingsDeleteAccountError": "Non è stato possibile eliminare l’account. Riprova."
+  "settingsDeleteAccountError": "Non è stato possibile eliminare l’account. Riprova.",
+  "trialHomeTitle": "Benvenuto in Bonifatus",
+  "trialCardTitle": "Prova senza account",
+  "trialCardBody": "I tuoi voti restano solo su questo telefono. Con un account gratuito sono al sicuro e puoi collegare la tua famiglia.",
+  "trialCreateAccount": "Crea account gratuito",
+  "trialSignIn": "Ho già un account",
+  "trialContinueWithout": "Continua senza account",
+  "trialSavedOnDevice": "Salvato su questo telefono. Crea un account per conservarlo e condividerlo con la tua famiglia.",
+  "trialConnectNeedsAccount": "Per collegarti ai tuoi genitori serve un account gratuito: con Google bastano pochi secondi.",
+  "getStartedEnterReportCard": "Inserisci la pagella",
+  "trialMovedToAccount": "{count, plural, =1{1 elemento di questo telefono è stato aggiunto al tuo account.} other{{count} elementi di questo telefono sono stati aggiunti al tuo account.}}"
 }

@@ -1876,4 +1876,45 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingsDeleteAccountError =>
       'Das Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal.';
+
+  @override
+  String get trialHomeTitle => 'Willkommen bei Bonifatus';
+
+  @override
+  String get trialCardTitle => 'Ausprobieren ohne Konto';
+
+  @override
+  String get trialCardBody =>
+      'Deine Noten bleiben nur auf diesem Handy. Mit einem kostenlosen Konto sind sie gesichert und du kannst deine Familie verbinden.';
+
+  @override
+  String get trialCreateAccount => 'Kostenloses Konto erstellen';
+
+  @override
+  String get trialSignIn => 'Ich habe schon ein Konto';
+
+  @override
+  String get trialContinueWithout => 'Ohne Konto weiter';
+
+  @override
+  String get trialSavedOnDevice =>
+      'Auf diesem Handy gespeichert. Mit einem Konto ist es gesichert und deine Familie sieht es.';
+
+  @override
+  String get trialConnectNeedsAccount =>
+      'Zum Verbinden mit deinen Eltern brauchst du ein kostenloses Konto – mit Google in wenigen Sekunden.';
+
+  @override
+  String get getStartedEnterReportCard => 'Zeugnis eintragen';
+
+  @override
+  String trialMovedToAccount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einträge von diesem Handy sind jetzt in deinem Konto.',
+      one: '1 Eintrag von diesem Handy ist jetzt in deinem Konto.',
+    );
+    return '$_temp0';
+  }
 }

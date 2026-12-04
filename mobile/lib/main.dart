@@ -9,6 +9,7 @@ import 'app.dart';
 import 'core/constants/app_constants.dart';
 import 'core/providers/onboarding_provider.dart';
 import 'core/review/review_prompt.dart';
+import 'core/trial/trial_store.dart';
 import 'core/usage/usage_service.dart';
 import 'firebase_options.dart';
 
@@ -18,9 +19,7 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   if (AppConstants.googleWebClientId.isNotEmpty) {
-    await GoogleSignIn.instance.initialize(
-      serverClientId: AppConstants.googleWebClientId,
-    );
+    await GoogleSignIn.instance.initialize(serverClientId: AppConstants.googleWebClientId);
   }
 
   await SystemChrome.setPreferredOrientations([
@@ -30,10 +29,12 @@ void main() async {
     DeviceOrientation.landscapeRight,
   ]);
 
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    systemNavigationBarColor: Colors.transparent,
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: Colors.transparent,
+    ),
+  );
 
   final prefs = await SharedPreferences.getInstance();
   await UsageService.instance.init(prefs: prefs);
@@ -44,11 +45,14 @@ void main() async {
   final reviewPrompt = ReviewPromptService(InAppReview.instance);
   await reviewPrompt.markFirstUse();
 
-  runApp(ProviderScope(
-    overrides: [
-      hasSeenOnboardingProvider.overrideWithValue(hasSeenOnboarding),
-      reviewPromptServiceProvider.overrideWithValue(reviewPrompt),
-    ],
-    child: const BonifatusApp(),
-  ));
+  runApp(
+    ProviderScope(
+      overrides: [
+        hasSeenOnboardingProvider.overrideWithValue(hasSeenOnboarding),
+        reviewPromptServiceProvider.overrideWithValue(reviewPrompt),
+        trialStoreProvider.overrideWithValue(TrialStore(prefs)),
+      ],
+      child: const BonifatusApp(),
+    ),
+  );
 }

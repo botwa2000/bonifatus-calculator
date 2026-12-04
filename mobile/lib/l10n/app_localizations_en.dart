@@ -1858,4 +1858,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsDeleteAccountError =>
       'Your account could not be deleted. Please try again.';
+
+  @override
+  String get trialHomeTitle => 'Welcome to Bonifatus';
+
+  @override
+  String get trialCardTitle => 'Trying it out without an account';
+
+  @override
+  String get trialCardBody =>
+      'Your grades are saved on this phone only. With a free account they are backed up and you can connect your family.';
+
+  @override
+  String get trialCreateAccount => 'Create free account';
+
+  @override
+  String get trialSignIn => 'I already have an account';
+
+  @override
+  String get trialContinueWithout => 'Continue without an account';
+
+  @override
+  String get trialSavedOnDevice =>
+      'Saved on this phone. Create an account to keep it safe and share it with your family.';
+
+  @override
+  String get trialConnectNeedsAccount =>
+      'Connecting with your parents needs a free account – with Google it takes a few seconds.';
+
+  @override
+  String get getStartedEnterReportCard => 'Enter report card';
+
+  @override
+  String trialMovedToAccount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries from this phone were added to your account.',
+      one: '1 entry from this phone was added to your account.',
+    );
+    return '$_temp0';
+  }
 }

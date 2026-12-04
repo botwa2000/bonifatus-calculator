@@ -654,5 +654,15 @@
   "settingsDeleteAccountEmailHint": "Du meldest dich mit Google oder Apple an. Gib zur Bestätigung deine E-Mail-Adresse ein.",
   "settingsDeleteAccountWrongPassword": "Falsches Passwort.",
   "settingsDeleteAccountEmailMismatch": "Die E-Mail-Adresse passt nicht zu diesem Konto.",
-  "settingsDeleteAccountError": "Das Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal."
+  "settingsDeleteAccountError": "Das Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal.",
+  "trialHomeTitle": "Willkommen bei Bonifatus",
+  "trialCardTitle": "Ausprobieren ohne Konto",
+  "trialCardBody": "Deine Noten bleiben nur auf diesem Handy. Mit einem kostenlosen Konto sind sie gesichert und du kannst deine Familie verbinden.",
+  "trialCreateAccount": "Kostenloses Konto erstellen",
+  "trialSignIn": "Ich habe schon ein Konto",
+  "trialContinueWithout": "Ohne Konto weiter",
+  "trialSavedOnDevice": "Auf diesem Handy gespeichert. Mit einem Konto ist es gesichert und deine Familie sieht es.",
+  "trialConnectNeedsAccount": "Zum Verbinden mit deinen Eltern brauchst du ein kostenloses Konto – mit Google in wenigen Sekunden.",
+  "getStartedEnterReportCard": "Zeugnis eintragen",
+  "trialMovedToAccount": "{count, plural, =1{1 Eintrag von diesem Handy ist jetzt in deinem Konto.} other{{count} Einträge von diesem Handy sind jetzt in deinem Konto.}}"
 }

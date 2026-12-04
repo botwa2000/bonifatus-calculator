@@ -5,6 +5,8 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/review/review_prompt.dart';
+import '../../../../core/trial/trial_mode.dart';
+import '../../../../core/trial/trial_prompt.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/providers/theme_mode_provider.dart';
 import '../../../../core/providers/locale_provider.dart';
@@ -44,6 +46,8 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
   @override
   void initState() {
     super.initState();
+    // Trial mode (B12): no account, so no profile, parents or biometric sign-in to load.
+    if (ref.read(isTrialProvider)) return;
     _loadConnections();
     _checkBiometric();
     _loadProfile();
@@ -118,7 +122,25 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
         elevation: 0,
         title: Text(l10n.settingsTitle, style: TextStyle(color: cs.onSurface, fontWeight: FontWeight.w700, fontSize: 20)),
       ),
-      body: ListView(
+      body: ref.watch(isTrialProvider)
+          ? ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                _SectionHeader(title: l10n.settingsSectionAccount),
+                const SizedBox(height: 8),
+                const TrialAccountCard(),
+                const SizedBox(height: 20),
+                _SectionHeader(title: l10n.settingsSectionPreferences),
+                const SizedBox(height: 8),
+                _buildPreferencesCard(context, currentThemeMode, currentLocale),
+                const SizedBox(height: 20),
+                _SectionHeader(title: l10n.settingsSectionApp),
+                const SizedBox(height: 8),
+                _buildAppCard(context),
+                const SizedBox(height: 32),
+              ],
+            )
+          : ListView(
         padding: const EdgeInsets.all(16),
         children: [
           _SectionHeader(title: l10n.settingsSectionPreferences),

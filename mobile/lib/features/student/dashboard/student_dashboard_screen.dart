@@ -6,6 +6,8 @@ import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../utils/format_utils.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../../core/trial/trial_mode.dart';
+import '../../../core/trial/trial_prompt.dart';
 import '../providers/quick_grades_provider.dart';
 import '../providers/term_results_provider.dart';
 import 'profile_completion_banner.dart';
@@ -20,6 +22,7 @@ class StudentDashboardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final authAsync = ref.watch(authStateNotifierProvider);
+    final trial = ref.watch(isTrialProvider);
     final userName = authAsync.value?.name ?? l10n.registerRoleStudentTitle;
     final gradesAsync = ref.watch(quickGradesProvider);
     final termsAsync = ref.watch(termResultsProvider);
@@ -44,7 +47,7 @@ class StudentDashboardScreen extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-                  child: _buildHeader(context, l10n, userName),
+                  child: _buildHeader(context, l10n, userName, trial: trial),
                 ),
               ),
               // First run (nothing recorded yet): lead straight to the two
@@ -52,13 +55,22 @@ class StudentDashboardScreen extends ConsumerWidget {
               // checklist. 2026-11 stats: 5 child sign-ups, 0 grades, 0 parents.
               if ((gradesAsync.value?.isEmpty ?? false) &&
                   (termsAsync.value?.isEmpty ?? false))
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                    child: _GetStartedCard(trial: trial),
+                  ),
+                ),
+              // Trial mode (B12): no profile to complete; instead what an account adds.
+              if (trial)
                 const SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
-                    child: _GetStartedCard(),
+                    child: TrialAccountCard(),
                   ),
-                ),
-              const SliverToBoxAdapter(child: ProfileCompletionBanner()),
+                )
+              else
+                const SliverToBoxAdapter(child: ProfileCompletionBanner()),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
@@ -103,7 +115,7 @@ class StudentDashboardScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context, AppLocalizations l10n, String name) {
+  Widget _buildHeader(BuildContext context, AppLocalizations l10n, String name, {bool trial = false}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -113,7 +125,7 @@ class StudentDashboardScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                l10n.dashboardHiName(name),
+                trial ? l10n.trialHomeTitle : l10n.dashboardHiName(name),
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurface,
                     ),
@@ -502,7 +514,10 @@ class _HeroCardState extends State<_HeroCard> {
 
 
 class _GetStartedCard extends StatelessWidget {
-  const _GetStartedCard();
+  const _GetStartedCard({this.trial = false});
+
+  /// Trial mode: linking a parent needs an account, so that button leads to sign-up.
+  final bool trial;
 
   @override
   Widget build(BuildContext context) {
@@ -541,14 +556,23 @@ class _GetStartedCard extends StatelessWidget {
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
           const SizedBox(height: 14),
           OutlinedButton.icon(
+            key: const Key('get-started-report-card'),
+            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+            onPressed: () => context.go('/student/calculator'),
+            icon: const Icon(Icons.calculate_rounded),
+            label: Text(l10n.getStartedEnterReportCard),
+          ),
+          const SizedBox(height: 14),
+          OutlinedButton.icon(
             key: const Key('get-started-connect-parent'),
             style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-            onPressed: () => context.go('/student/settings'),
+            onPressed: () =>
+                trial ? context.go('/auth/register') : context.go('/student/settings'),
             icon: const Icon(Icons.family_restroom_rounded),
             label: Text(l10n.getStartedConnectParent),
           ),
           const SizedBox(height: 6),
-          Text(l10n.getStartedConnectParentHint,
+          Text(trial ? l10n.trialConnectNeedsAccount : l10n.getStartedConnectParentHint,
               textAlign: TextAlign.center,
               style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
         ],

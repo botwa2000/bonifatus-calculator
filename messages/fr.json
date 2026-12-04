@@ -1486,5 +1486,14 @@
     "keptL3": "Les rappels du jour du bulletin (Zeugnis-Erinnerung) sur bonifatus.com ne font pas partie de votre compte. Le lien de désinscription présent dans chaque e-mail de rappel supprime immédiatement votre adresse.",
     "childrenTitle": "Comptes des enfants",
     "childrenDesc": "Les enfants suppriment leur propre compte de la même façon. Un parent qui souhaite supprimer le compte de son enfant peut le faire sur l’appareil de l’enfant ou nous écrire comme indiqué ci-dessus."
+  },
+  "appLink": {
+    "metaTitle": "Saisir le bulletin – app Bonifatus",
+    "title": "Saisir le bulletin",
+    "text": "Ce lien ouvre l'app Bonifatus sur le bulletin. Pas encore installée ? Elle est gratuite et fonctionne sans compte.",
+    "storeLabel": "Gratuite, sans publicité",
+    "webTitle": "Pas d'app sous la main ?",
+    "webText": "Saisissez les notes dans le navigateur et voyez tout de suite la récompense.",
+    "webButton": "Ouvrir le calculateur"
   }
 }

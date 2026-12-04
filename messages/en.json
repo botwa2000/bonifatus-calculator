@@ -1486,5 +1486,14 @@
     "keptL3": "Report-day reminders (Zeugnis-Erinnerung) on bonifatus.com are not part of your account. The unsubscribe link in every reminder e-mail deletes your address at once.",
     "childrenTitle": "Children’s accounts",
     "childrenDesc": "Children delete their own account the same way. A parent who wants a child’s account deleted can do it on the child’s device or write to us as described above."
+  },
+  "appLink": {
+    "metaTitle": "Enter report card – Bonifatus app",
+    "title": "Enter the report card",
+    "text": "This link opens the Bonifatus app on the report card screen. Not installed yet? Get it free – it works without an account.",
+    "storeLabel": "Free, no ads",
+    "webTitle": "No app at hand?",
+    "webText": "Enter the grades in the browser and see the reward right away.",
+    "webButton": "Open the calculator"
   }
 }
