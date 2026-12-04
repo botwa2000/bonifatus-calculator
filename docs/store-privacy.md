@@ -42,7 +42,9 @@ No data is sold or used for advertising; nothing is used for tracking across app
 
 ## Google Play Console → Data safety
 
-Entered in Play Console 2026-11-29 (App content → Data safety). Before that only "Approximate location" was
+Entered in Play Console 2026-11-29 (App content → Data safety), but only saved; **sent for review 2026-12-04**
+(until Google approves it the store page keeps showing "No data collected"). Store listing contact e-mail: info@bonifatus.com
+(since 2026-12-04). Before that only "Approximate location" was
 declared, so the store page under-declared.
 
 - Collects or shares required data: **Yes**. Shared: **No** (Google Analytics for Firebase, Netcup and Hetzner act
