@@ -26,7 +26,7 @@ class TermResultsNotifier extends AsyncNotifier<List<TermResult>> {
 
   Future<List<TermResult>> _fetch() async {
     if (_trial) {
-      final config = await ref.read(calculatorConfigProvider.future);
+      final config = await reloadableCalculatorConfig(ref);
       return _store.terms(config);
     }
     final service = ref.read(gradeServiceProvider);

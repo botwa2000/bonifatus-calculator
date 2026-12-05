@@ -378,6 +378,19 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
     if (file != null && mounted) await _processImage(file);
   }
 
+  Future<void> _enterManually() async {
+    try { _config = await ref.read(calculatorConfigProvider.future); } catch (_) {}
+    if (!mounted) return;
+    setState(() {
+      _scanResults = [];
+      _entries = [_EditableEntry(gradeText: '')];
+      _saving = false;
+      _reviewError = null;
+      _savedCount = 0;
+      _state = _CaptureState.confirming;
+    });
+  }
+
   Future<void> _processImage(XFile file) async {
     setState(() => _state = _CaptureState.processing);
     try {
@@ -578,7 +591,15 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 8),
+            // No photo at hand (or no camera): straight to the entry form.
+            TextButton.icon(
+              key: const Key('capture-enter-manually'),
+              onPressed: _enterManually,
+              icon: const Icon(Icons.keyboard_alt_outlined, color: Colors.white70),
+              label: Text(l10n.captureEnterGrade, style: const TextStyle(color: Colors.white)),
+            ),
+            const SizedBox(height: 16),
           ],
         ),
       ),

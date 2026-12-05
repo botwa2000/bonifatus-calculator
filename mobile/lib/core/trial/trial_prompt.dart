@@ -22,6 +22,10 @@ void showTrialSavedSnackBar(BuildContext context) {
       content: Text(l10n.trialSavedOnDevice),
       backgroundColor: AppColors.tierBest,
       duration: const Duration(seconds: 6),
+      // A snackbar with an action stays until dismissed by default; this one must go,
+      // or it still offers an account after sign-in. The trial card on home and in
+      // settings keeps the same offer, so nobody loses the way to it.
+      persist: false,
       action: SnackBarAction(
         label: l10n.trialCreateAccount,
         textColor: AppColors.white,

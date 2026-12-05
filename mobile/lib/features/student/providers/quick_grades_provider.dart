@@ -25,7 +25,7 @@ class QuickGradesNotifier extends AsyncNotifier<List<QuickGrade>> {
 
   Future<List<QuickGrade>> _fetch() async {
     if (_trial) {
-      final config = await ref.read(calculatorConfigProvider.future);
+      final config = await reloadableCalculatorConfig(ref);
       return ref.read(trialStoreProvider).quickGrades(config);
     }
     final service = ref.read(gradeServiceProvider);
