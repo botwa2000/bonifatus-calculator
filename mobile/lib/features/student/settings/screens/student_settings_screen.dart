@@ -1217,15 +1217,21 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Container(
+    // The colour sits on a Material (shadow only on the box outside it): list tiles paint
+    // their ink on the nearest Material, so a coloured box in between hid the tap ripple.
+    return DecoratedBox(
       decoration: BoxDecoration(
-        color: cs.surface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 8, offset: const Offset(0, 2)),
         ],
       ),
-      child: Column(mainAxisSize: MainAxisSize.min, children: children),
+      child: Material(
+        color: cs.surface,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: Column(mainAxisSize: MainAxisSize.min, children: children),
+      ),
     );
   }
 }
