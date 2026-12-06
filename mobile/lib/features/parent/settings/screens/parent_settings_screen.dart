@@ -817,6 +817,10 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
       tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       expandedCrossAxisAlignment: CrossAxisAlignment.start,
+      // No borders: Material 3 draws top/bottom lines on an expanded tile, which cut across
+      // the card's rounded corners; the Dividers between tiles already separate children.
+      shape: const Border(),
+      collapsedShape: const Border(),
       leading: CircleAvatar(
         radius: 20,
         backgroundColor: AppColors.primaryLight,
