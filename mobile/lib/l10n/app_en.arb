@@ -406,7 +406,7 @@
   "insightsUnsettledGrades": "Unsettled",
   "insightsToday": "Today",
   "insightsYesterday": "Yesterday",
-  "insightsDaysAgo": "{days}d ago",
+  "insightsDaysAgo": "{days, plural, =1{1 day ago} other{{days} days ago}}",
   "@insightsDaysAgo": {
     "placeholders": {
       "days": {
@@ -657,7 +657,7 @@
   "settleReportCardBadge": "Report Card",
   "settleGradePeriodBadge": "Grade Period",
   "settleOngoingBadge": "Ongoing",
-  "settlePackageItems": "{count} items",
+  "settlePackageItems": "{count, plural, =1{1 item} other{{count} items}}",
   "@settlePackageItems": {
     "placeholders": {
       "count": {

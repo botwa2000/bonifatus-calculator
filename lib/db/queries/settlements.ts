@@ -137,15 +137,20 @@ export type SettlementPackageItem = {
 export type SettlementPackage = {
   type: 'report_card' | 'grade_period'
   id: string
+  /** English fallback label. Clients should build their own localized label
+   *  from the structured fields (termName/termType/schoolYear, or
+   *  periodUnit + periodStart/periodEnd). */
   label: string
   childId: string
   childName: string
   itemCount: number
   totalPoints: number
+  periodUnit?: string
   periodStart?: string
   periodEnd?: string
   isOngoing?: boolean
   termId?: string
+  termName?: string | null
   schoolYear?: string
   termType?: string
   classLevel?: number
@@ -193,6 +198,14 @@ function getPeriodKey(date: Date, unit: string): { key: string; year: number } {
   return { key: `${year}-Q${quarter}`, year }
 }
 
+/** "YYYY-MM-DD" of a local date. toISOString() would shift it to UTC and,
+ *  on a server east of UTC, report the previous day. */
+function toDay(d: Date): string {
+  const mm = String(d.getMonth() + 1).padStart(2, '0')
+  const dd = String(d.getDate()).padStart(2, '0')
+  return `${d.getFullYear()}-${mm}-${dd}`
+}
+
 function getPeriodBounds(
   key: string,
   unit: string
@@ -204,13 +217,14 @@ function getPeriodBounds(
     const week = parseInt(weekStr, 10)
     const startOfYear = new Date(year, 0, 1)
     const dayOfWeek = startOfYear.getDay() || 7
-    const startMs = startOfYear.getTime() + (week - 1) * 7 * 86400000 - (dayOfWeek - 1) * 86400000
-    const start = new Date(startMs)
-    const end = new Date(startMs + 6 * 86400000)
+    // Calendar-day arithmetic (not milliseconds) so a DST change cannot shift the day.
+    const startDay = 1 + (week - 1) * 7 - (dayOfWeek - 1)
+    const start = new Date(year, 0, startDay)
+    const end = new Date(year, 0, startDay + 6, 23, 59, 59, 999)
     const isOngoing = now >= start && now <= end
     return {
-      start: start.toISOString().slice(0, 10),
-      end: end.toISOString().slice(0, 10),
+      start: toDay(start),
+      end: toDay(end),
       isOngoing,
     }
   }
@@ -222,8 +236,8 @@ function getPeriodBounds(
     const end = new Date(year, month, 0)
     const nowKey = getPeriodKey(now, 'monthly').key
     return {
-      start: start.toISOString().slice(0, 10),
-      end: end.toISOString().slice(0, 10),
+      start: toDay(start),
+      end: toDay(end),
       isOngoing: key === nowKey,
     }
   }
@@ -236,8 +250,8 @@ function getPeriodBounds(
   const end = new Date(year, startMonth + 3, 0)
   const nowKey = getPeriodKey(now, 'quarterly').key
   return {
-    start: start.toISOString().slice(0, 10),
-    end: end.toISOString().slice(0, 10),
+    start: toDay(start),
+    end: toDay(end),
     isOngoing: key === nowKey,
   }
 }
@@ -321,6 +335,7 @@ export async function getSettlementPackages(
       itemCount: items.length,
       totalPoints,
       termId,
+      termName: termName && termName.trim() ? termName : null,
       schoolYear: first.schoolYear,
       termType: first.termType,
       classLevel: first.classLevel,
@@ -386,6 +401,7 @@ export async function getSettlementPackages(
       childName,
       itemCount: items.length,
       totalPoints,
+      periodUnit,
       periodStart: bounds.start,
       periodEnd: bounds.end,
       isOngoing: bounds.isOngoing,

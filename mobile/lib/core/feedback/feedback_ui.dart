@@ -111,6 +111,7 @@ Future<void> showFeedbackSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
+    useSafeArea: true,
     showDragHandle: true,
     builder: (_) => const FeedbackSheet(),
   );

@@ -1036,7 +1036,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String insightsDaysAgo(int days) {
-    return '$daysд назад';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days дня назад',
+      many: '$days дней назад',
+      few: '$days дня назад',
+      one: '$days день назад',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1047,7 +1055,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String rewardsSettleAmount(num pts) {
-    return 'Выплатить · $pts пт';
+    return 'Выплатить · $pts бал.';
   }
 
   @override
@@ -1395,7 +1403,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String settlePackageItems(int count) {
-    return '$count элем.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count элемента',
+      many: '$count элементов',
+      few: '$count элемента',
+      one: '$count элемент',
+    );
+    return '$_temp0';
   }
 
   @override

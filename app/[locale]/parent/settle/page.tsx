@@ -1,10 +1,11 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import type { SettlementPackage } from '@/lib/db/queries/settlements'
+import { settlementPackageLabel } from '@/lib/settlement-label'
 
 type PeriodUnit = 'weekly' | 'monthly' | 'quarterly'
 type PackageTypeFilter = 'all' | 'report_card' | 'grade_period'
@@ -40,6 +41,9 @@ const METHODS = [
 export default function SettlePage() {
   const t = useTranslations('parent')
   const tc = useTranslations('common')
+  const tCalc = useTranslations('calculator')
+  const locale = useLocale()
+  const labelOf = (pkg: SettlementPackage) => settlementPackageLabel(pkg, locale, tCalc)
 
   const [activeTab, setActiveTab] = useState<'pending' | 'history'>('pending')
   const [packages, setPackages] = useState<SettlementPackage[]>([])
@@ -146,7 +150,7 @@ export default function SettlePage() {
           method: confirm.method,
           notes: confirm.notes || undefined,
           packageType: pkg.type,
-          packageLabel: pkg.label,
+          packageLabel: labelOf(pkg),
           ...gradeIds,
         }),
       })
@@ -189,7 +193,7 @@ export default function SettlePage() {
   }
 
   const formatDate = (dateStr: string) =>
-    new Date(dateStr).toLocaleDateString(undefined, {
+    new Date(dateStr).toLocaleDateString(locale, {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
@@ -358,7 +362,7 @@ export default function SettlePage() {
                           {pkg.isOngoing && <Badge variant="success">{t('ongoingBadge')}</Badge>}
                         </div>
                         <p className="font-semibold text-neutral-900 dark:text-white text-base">
-                          {pkg.childName} &mdash; {pkg.label}
+                          {pkg.childName} &mdash; {labelOf(pkg)}
                         </p>
                         <div className="flex flex-wrap gap-3 text-xs text-neutral-500 dark:text-neutral-400">
                           <span>{t('gradeCount', { count: pkg.itemCount })}</span>

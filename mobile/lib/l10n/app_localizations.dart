@@ -2059,7 +2059,7 @@ abstract class AppLocalizations {
   /// No description provided for @insightsDaysAgo.
   ///
   /// In en, this message translates to:
-  /// **'{days}d ago'**
+  /// **'{days, plural, =1{1 day ago} other{{days} days ago}}'**
   String insightsDaysAgo(int days);
 
   /// No description provided for @insightsNote.
@@ -2611,7 +2611,7 @@ abstract class AppLocalizations {
   /// No description provided for @settlePackageItems.
   ///
   /// In en, this message translates to:
-  /// **'{count} items'**
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
   String settlePackageItems(int count);
 
   /// No description provided for @settlePackageButton.

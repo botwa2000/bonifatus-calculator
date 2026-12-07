@@ -1028,7 +1028,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get insightsRecentActivity => 'Actividad reciente';
 
   @override
-  String get insightsPendingPts => 'Pts pendientes';
+  String get insightsPendingPts => 'Puntos pendientes';
 
   @override
   String get insightsUnsettledGrades => 'Pendiente';
@@ -1041,7 +1041,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String insightsDaysAgo(int days) {
-    return 'hace ${days}d';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'hace $days días',
+      one: 'hace 1 día',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1394,7 +1400,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String settlePackageItems(int count) {
-    return '$count elementos';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementos',
+      one: '1 elemento',
+    );
+    return '$_temp0';
   }
 
   @override

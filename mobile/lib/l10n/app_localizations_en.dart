@@ -1032,7 +1032,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String insightsDaysAgo(int days) {
-    return '${days}d ago';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1384,7 +1390,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settlePackageItems(int count) {
-    return '$count items';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
   }
 
   @override

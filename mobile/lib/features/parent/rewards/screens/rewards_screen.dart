@@ -8,6 +8,7 @@ import '../../providers/children_provider.dart';
 import '../../../../models/child_data.dart';
 import '../../../../api/services/grade_service.dart';
 import '../../../../utils/format_utils.dart';
+import '../../../../utils/term_type_utils.dart';
 
 class RewardsScreen extends ConsumerWidget {
   const RewardsScreen({super.key});
@@ -95,12 +96,10 @@ DateTime _rewardsWeekStart(DateTime d) {
   return day.subtract(Duration(days: day.weekday - 1));
 }
 
-String _rewardsWeekLabel(DateTime ws) {
+String _rewardsWeekLabel(DateTime ws, String locale) {
   final we = ws.add(const Duration(days: 6));
-  final fmt = DateFormat.MMM();
-  return ws.month == we.month
-      ? '${fmt.format(ws)} ${ws.day}–${we.day}'
-      : '${fmt.format(ws)} ${ws.day} – ${fmt.format(we)} ${we.day}';
+  final fmt = DateFormat.MMMd(locale);
+  return '${fmt.format(ws)} – ${fmt.format(we)}';
 }
 
 // ── grades tab ───────────────────────────────────────────────────────────────
@@ -208,7 +207,8 @@ class _ChildGradesCard extends ConsumerWidget {
           else ...[
             for (final ws in sortedWeeks)
               _GroupSection(
-                label: l10n.rewardsSectionNotesWeek(_rewardsWeekLabel(ws)),
+                label: l10n.rewardsSectionNotesWeek(_rewardsWeekLabel(
+                    ws, Localizations.localeOf(context).languageCode)),
                 grades: notesByWeek[ws]!,
                 child: child,
               ),
@@ -329,6 +329,7 @@ class _GroupSection extends ConsumerWidget {
                           if (sheetCtx.mounted) Navigator.of(sheetCtx).pop();
                           ref.read(childrenQuickGradesProvider.notifier).reload();
                           ref.read(settlementsProvider.notifier).reload();
+                          ref.invalidate(settlementPackagesProvider);
                           if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text(l10n.rewardsSettled), backgroundColor: AppColors.tierBest),
@@ -393,7 +394,10 @@ class _GradeRow extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              grade.localizedName(Localizations.localeOf(context).languageCode, fallback: AppLocalizations.of(context)!.subjectFallback),
+              isTerm
+                  ? localizeTermLabel(AppLocalizations.of(context)!, grade.rawTermType ?? '',
+                      grade.termSchoolYear ?? '', grade.termName)
+                  : grade.localizedName(Localizations.localeOf(context).languageCode, fallback: AppLocalizations.of(context)!.subjectFallback),
               style: TextStyle(
                 fontSize: 14,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -421,15 +425,18 @@ class _GradeRow extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
-              color: tierColor.withValues(alpha: 0.1),
+              color: (isTerm ? AppColors.primary : tierColor).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
-              '${AppLocalizations.of(context)!.calculatorGradeLabel} ${grade.gradeValue}',
+              // A report card has no single grade: show its term type instead.
+              isTerm
+                  ? localizeTermType(AppLocalizations.of(context)!, grade.rawTermType ?? '')
+                  : grade.gradeValue,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: tierColor,
+                color: isTerm ? AppColors.primary : tierColor,
               ),
             ),
           ),

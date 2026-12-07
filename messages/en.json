@@ -775,7 +775,7 @@
     "filterGradePeriods": "Grade Periods",
     "filterAllTypes": "All Types",
     "settleHistoryEmpty": "No settlements in history yet.",
-    "gradeCount": "{count} grades",
+    "gradeCount": "{count, plural, one {# grade} other {# grades}}",
     "totalPts": "{pts} pts",
     "notePlaceholder": "Add an optional note…",
     "totalLabel": "Total",

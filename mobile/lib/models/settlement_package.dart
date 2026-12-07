@@ -48,11 +48,14 @@ class SettlementPackage {
   final String childName;
   final int itemCount;
   final double totalPoints;
+  /// 'weekly' | 'monthly' | 'quarterly' — grade-period packages only.
+  final String? periodUnit;
   final String? periodStart;
   final String? periodEnd;
   final bool isOngoing;
   // Report card specific
   final String? termId;
+  final String? termName;
   final String? schoolYear;
   final String? termType;
   final int? classLevel;
@@ -66,10 +69,12 @@ class SettlementPackage {
     required this.childName,
     required this.itemCount,
     required this.totalPoints,
+    this.periodUnit,
     this.periodStart,
     this.periodEnd,
     this.isOngoing = false,
     this.termId,
+    this.termName,
     this.schoolYear,
     this.termType,
     this.classLevel,
@@ -95,10 +100,12 @@ class SettlementPackage {
       childName: json['childName'] as String,
       itemCount: ((json['itemCount']) as num?)?.toInt() ?? 0,
       totalPoints: ((json['totalPoints']) as num?)?.toDouble() ?? 0.0,
+      periodUnit: json['periodUnit'] as String?,
       periodStart: json['periodStart'] as String?,
       periodEnd: json['periodEnd'] as String?,
       isOngoing: json['isOngoing'] as bool? ?? false,
       termId: json['termId'] as String?,
+      termName: json['termName'] as String?,
       schoolYear: json['schoolYear'] as String?,
       termType: json['termType'] as String?,
       classLevel: ((json['classLevel']) as num?)?.toInt(),

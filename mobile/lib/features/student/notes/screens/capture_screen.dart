@@ -831,6 +831,7 @@ class _EntryRow extends StatelessWidget {
     final picked = await showModalBottomSheet<SubjectItem>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (_) => _SubjectPickerSheet(subjects: subjects, selected: entry.subject),

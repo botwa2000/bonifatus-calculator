@@ -343,7 +343,7 @@
   "insightsUnsettledGrades": "Не выплачено",
   "insightsToday": "Сегодня",
   "insightsYesterday": "Вчера",
-  "insightsDaysAgo": "{days}д назад",
+  "insightsDaysAgo": "{days, plural, one{{days} день назад} few{{days} дня назад} many{{days} дней назад} other{{days} дня назад}}",
   "@insightsDaysAgo": {
     "placeholders": {
       "days": {
@@ -353,7 +353,7 @@
   },
   "insightsNote": "запись",
   "insightsNotes": "записи",
-  "rewardsSettleAmount": "Выплатить · {pts} пт",
+  "rewardsSettleAmount": "Выплатить · {pts} бал.",
   "@rewardsSettleAmount": {
     "placeholders": {
       "pts": {
@@ -487,7 +487,7 @@
   "settleReportCardBadge": "Табель",
   "settleGradePeriodBadge": "Период оценок",
   "settleOngoingBadge": "Текущий",
-  "settlePackageItems": "{count} элем.",
+  "settlePackageItems": "{count, plural, one{{count} элемент} few{{count} элемента} many{{count} элементов} other{{count} элемента}}",
   "settlePackageButton": "Рассчитать пакет",
   "settleConfirmTitle": "Подтвердить расчёт",
   "settleConfirmBody": "Перевести {pts} пт. {childName}",

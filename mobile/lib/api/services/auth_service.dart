@@ -259,15 +259,9 @@ class AuthService {
   Future<void> logout() async {
     // Clear only the access token — biometric JWT survives so the user can re-authenticate
     // with biometric after logging back in manually.
+    // The mobile JWT is stateless and the app holds no web-session cookie,
+    // so there is no server session to end: deleting the token is the logout.
     await _storage.delete(key: AppConstants.keyAccessToken);
-    // ignore: unawaited_futures
-    _signOutServerAsync();
-  }
-
-  Future<void> _signOutServerAsync() async {
-    try {
-      await _client.post('/api/auth/signout', data: {});
-    } catch (_) {}
   }
 
   Future<GoogleSignInResult> loginWithGoogle({

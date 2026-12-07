@@ -775,7 +775,7 @@
     "filterGradePeriods": "Notenperioden",
     "filterAllTypes": "Alle Typen",
     "settleHistoryEmpty": "Noch keine Abrechnungen im Verlauf.",
-    "gradeCount": "{count} Noten",
+    "gradeCount": "{count, plural, one {# Note} other {# Noten}}",
     "totalPts": "{pts} Pkt.",
     "notePlaceholder": "Optionale Notiz hinzufügen…",
     "totalLabel": "Gesamt",

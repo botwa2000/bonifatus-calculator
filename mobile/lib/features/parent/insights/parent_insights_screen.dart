@@ -1,19 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../models/child_data.dart';
 import '../providers/children_provider.dart';
 import '../../../utils/format_utils.dart';
+import '../../../utils/term_type_utils.dart';
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
-String _relativeDate(DateTime dt, AppLocalizations l10n) {
-  final days = DateTime.now().difference(dt).inDays;
-  if (days == 0) return l10n.insightsToday;
+/// "Today", "Yesterday", "3 days ago" within the last week; the date after that.
+String _relativeDate(DateTime dt, AppLocalizations l10n, String locale) {
+  final local = dt.toLocal();
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final day = DateTime(local.year, local.month, local.day);
+  // Calendar days, rounded so a DST shift cannot change the count.
+  final days = (today.difference(day).inHours / 24).round();
+  if (days <= 0) return l10n.insightsToday;
   if (days == 1) return l10n.insightsYesterday;
-  return l10n.insightsDaysAgo(days);
+  if (days < 7) return l10n.insightsDaysAgo(days);
+  return local.year == now.year
+      ? DateFormat.MMMd(locale).format(local)
+      : DateFormat.yMMMd(locale).format(local);
 }
 
 // ── screen ────────────────────────────────────────────────────────────────────
@@ -367,6 +378,10 @@ class _ActivityRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final tierColor = AppColors.tierColor(grade.gradeQualityTier);
     final isSettled = grade.settlementStatus == 'settled';
+    // A calculator entry is a whole report card: name it by its term and show
+    // the term type, as the parent dashboard does (it has no single grade).
+    final isReportCard = grade.gradeSource == 'calculator';
+    final accent = isReportCard ? AppColors.primary : tierColor;
 
     return Container(
       decoration: BoxDecoration(
@@ -379,7 +394,7 @@ class _ActivityRow extends StatelessWidget {
         children: [
           Container(
             width: 4, height: 40,
-            decoration: BoxDecoration(color: tierColor, borderRadius: BorderRadius.circular(2)),
+            decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(2)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -387,11 +402,12 @@ class _ActivityRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${child.childName}  ·  ${grade.localizedName(Localizations.localeOf(context).languageCode, fallback: l10n.subjectFallback)}',
+                  '${child.childName}  ·  ${isReportCard ? localizeTermLabel(l10n, grade.rawTermType ?? '', grade.termSchoolYear ?? '', grade.termName) : grade.localizedName(Localizations.localeOf(context).languageCode, fallback: l10n.subjectFallback)}',
                   style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
-                Text(_relativeDate(grade.gradedAt, l10n),
+                Text(_relativeDate(grade.gradedAt, l10n,
+                        Localizations.localeOf(context).languageCode),
                     style: theme.textTheme.bodySmall
                         ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               ],
@@ -400,14 +416,14 @@ class _ActivityRow extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: tierColor.withValues(alpha: 0.1),
+              color: accent.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
-              grade.gradeSource == 'calculator'
-                  ? '${l10n.calculatorGradeLabel} ${grade.gradeValue}'
+              isReportCard
+                  ? localizeTermType(l10n, grade.rawTermType ?? '')
                   : grade.gradeValue,
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: tierColor),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: accent),
             ),
           ),
           const SizedBox(width: 8),

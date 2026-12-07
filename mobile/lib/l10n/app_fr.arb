@@ -339,11 +339,11 @@
   "parentInsightsChildren": "Enfants",
   "insightsReadyToSettle": "À régler",
   "insightsRecentActivity": "Activité récente",
-  "insightsPendingPts": "Pts en attente",
+  "insightsPendingPts": "Points en attente",
   "insightsUnsettledGrades": "Non réglé",
   "insightsToday": "Aujourd'hui",
   "insightsYesterday": "Hier",
-  "insightsDaysAgo": "il y a {days}j",
+  "insightsDaysAgo": "{days, plural, =1{il y a 1 jour} other{il y a {days} jours}}",
   "@insightsDaysAgo": {
     "placeholders": {
       "days": {
@@ -487,7 +487,7 @@
   "settleReportCardBadge": "Bulletin",
   "settleGradePeriodBadge": "Période de notes",
   "settleOngoingBadge": "En cours",
-  "settlePackageItems": "{count} éléments",
+  "settlePackageItems": "{count, plural, =1{1 élément} other{{count} éléments}}",
   "settlePackageButton": "Régler le paquet",
   "settleConfirmTitle": "Confirmer le règlement",
   "settleConfirmBody": "Transférer {pts} pts à {childName}",

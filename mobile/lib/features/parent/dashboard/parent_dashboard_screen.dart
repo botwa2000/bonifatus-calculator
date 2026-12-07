@@ -643,14 +643,22 @@ class _ChildCardState extends State<_ChildCard> {
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration:
-                    BoxDecoration(color: tierColorLight, borderRadius: BorderRadius.circular(6)),
+                decoration: BoxDecoration(
+                    color: latest.gradeSource == 'calculator'
+                        ? AppColors.primaryLight
+                        : tierColorLight,
+                    borderRadius: BorderRadius.circular(6)),
                 child: Text(
+                  // A report card has no single grade: show its term type.
                   latest.gradeSource == 'calculator'
-                      ? '${l10n.calculatorGradeLabel} ${latest.gradeValue}'
+                      ? localizeTermType(l10n, latest.rawTermType ?? '')
                       : latest.gradeValue,
                   style: TextStyle(
-                      fontSize: 12, fontWeight: FontWeight.w700, color: tierColor),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: latest.gradeSource == 'calculator'
+                          ? AppColors.primary
+                          : tierColor),
                 ),
               ),
             ],

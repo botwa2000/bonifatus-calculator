@@ -775,7 +775,7 @@
     "filterGradePeriods": "Периоды оценок",
     "filterAllTypes": "Все типы",
     "settleHistoryEmpty": "В истории нет расчётов.",
-    "gradeCount": "{count} оценок",
+    "gradeCount": "{count, plural, one {# оценка} few {# оценки} many {# оценок} other {# оценки}}",
     "totalPts": "{pts} балл.",
     "notePlaceholder": "Добавить необязательную заметку…",
     "totalLabel": "Итого",

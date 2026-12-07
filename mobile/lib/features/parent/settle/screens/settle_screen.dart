@@ -10,6 +10,7 @@ import '../../providers/children_provider.dart';
 import '../../../../models/settlement_package.dart';
 import '../../../../api/services/grade_service.dart';
 import '../../../../utils/format_utils.dart';
+import '../../../../utils/settlement_label.dart';
 
 class SettleScreen extends ConsumerStatefulWidget {
   const SettleScreen({super.key});
@@ -572,13 +573,16 @@ class _PackageCardState extends ConsumerState<_PackageCard> {
       }
       return parts.join(' · ');
     } else {
-      return pkg.label;
+      return settlementPackageLabel(
+          l10n, Localizations.localeOf(context).languageCode, pkg);
     }
   }
 
   void _showConfirmSheet(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final pkg = widget.package;
+    final label = settlementPackageLabel(
+        l10n, Localizations.localeOf(context).languageCode, pkg);
     showModalBottomSheet<void>(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -602,7 +606,7 @@ class _PackageCardState extends ConsumerState<_PackageCard> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  pkg.label,
+                  label,
                   style:
                       TextStyle(fontSize: 13, color: cs.onSurfaceVariant),
                 ),
@@ -668,11 +672,14 @@ class _PackageCardState extends ConsumerState<_PackageCard> {
                                   quickGradeIds: pkg.quickGradeIds,
                                   subjectGradeIds: pkg.subjectGradeIds,
                                   packageType: pkg.type,
-                                  packageLabel: pkg.label,
+                                  packageLabel: label,
                                 );
                                 if (ctx.mounted) Navigator.of(ctx).pop();
                                 ref.invalidate(settlementPackagesProvider);
                                 ref.invalidate(settlementsProvider);
+                                // Dashboard, Insights and Rewards read pending
+                                // grades from here; settled ones must leave.
+                                ref.read(childrenQuickGradesProvider.notifier).reload();
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context)
                                       .showSnackBar(SnackBar(

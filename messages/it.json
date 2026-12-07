@@ -775,7 +775,7 @@
     "filterGradePeriods": "Periodi voti",
     "filterAllTypes": "Tutti i tipi",
     "settleHistoryEmpty": "Nessuna liquidazione nella cronologia.",
-    "gradeCount": "{count} voti",
+    "gradeCount": "{count, plural, one {# voto} other {# voti}}",
     "totalPts": "{pts} pts",
     "notePlaceholder": "Aggiungi una nota opzionale…",
     "totalLabel": "Totale",

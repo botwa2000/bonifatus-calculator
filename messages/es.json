@@ -775,7 +775,7 @@
     "filterGradePeriods": "Períodos de notas",
     "filterAllTypes": "Todos los tipos",
     "settleHistoryEmpty": "No hay liquidaciones en el historial.",
-    "gradeCount": "{count} notas",
+    "gradeCount": "{count, plural, one {# nota} other {# notas}}",
     "totalPts": "{pts} pts",
     "notePlaceholder": "Agregar una nota opcional…",
     "totalLabel": "Total",
