@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/review/review_prompt.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../providers/children_provider.dart';
 import '../../../../models/settlement_package.dart';
 import '../../../../api/services/grade_service.dart';
@@ -59,9 +60,9 @@ class _SettleScreenState extends ConsumerState<SettleScreen>
         ],
         bottom: TabBar(
           controller: _tabController,
-          labelColor: AppColors.primary,
+          labelColor: context.brand.accent,
           unselectedLabelColor: cs.onSurfaceVariant,
-          indicatorColor: AppColors.primary,
+          indicatorColor: context.brand.accent,
           labelStyle: const TextStyle(fontWeight: FontWeight.w600),
           tabs: [
             Tab(text: l10n.settleTabPending),
@@ -189,7 +190,7 @@ class _PendingTab extends ConsumerWidget {
 
     return packagesAsync.when(
       loading: () =>
-          const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+          Center(child: CircularProgressIndicator(color: context.brand.accent)),
       error: (err, _) => Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
@@ -355,13 +356,13 @@ class _PendingTab extends ConsumerWidget {
       selected: selected,
       onSelected: (_) => onSelected(),
       selectedColor: AppColors.primary.withValues(alpha: 0.15),
-      checkmarkColor: AppColors.primary,
+      checkmarkColor: context.brand.accent,
       labelStyle: TextStyle(
         fontWeight: FontWeight.w600,
-        color: selected ? AppColors.primary : cs.onSurfaceVariant,
+        color: selected ? context.brand.accent : cs.onSurfaceVariant,
       ),
       side: BorderSide(
-        color: selected ? AppColors.primary : cs.outlineVariant,
+        color: selected ? context.brand.accent : cs.outlineVariant,
       ),
     );
   }
@@ -388,7 +389,7 @@ class _PackageCardState extends ConsumerState<_PackageCard> {
 
     final badgeLabel =
         pkg.isReportCard ? l10n.settleReportCardBadge : l10n.settleGradePeriodBadge;
-    final badgeColor = pkg.isReportCard ? AppColors.primary : AppColors.tierSecond;
+    final badgeColor = pkg.isReportCard ? context.brand.accent : context.brand.accentAlt;
 
     return Container(
       decoration: BoxDecoration(
@@ -479,16 +480,16 @@ class _PackageCardState extends ConsumerState<_PackageCard> {
                       Container(
                         width: 26,
                         height: 26,
-                        decoration: const BoxDecoration(
-                            color: AppColors.primaryLight,
+                        decoration: BoxDecoration(
+                            color: context.brand.accentContainer,
                             shape: BoxShape.circle),
                         alignment: Alignment.center,
                         child: Text(
                           pkg.childName.substring(0, 1).toUpperCase(),
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.primary),
+                              color: context.brand.accent),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -803,7 +804,7 @@ class _HistoryTab extends ConsumerWidget {
 
     return settlementsAsync.when(
       loading: () =>
-          const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+          Center(child: CircularProgressIndicator(color: context.brand.accent)),
       error: (err, _) => Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
@@ -853,15 +854,15 @@ class _HistoryTab extends ConsumerWidget {
                   children: [
                     Container(
                       width: 40, height: 40,
-                      decoration: const BoxDecoration(
-                          color: AppColors.primaryLight,
+                      decoration: BoxDecoration(
+                          color: context.brand.accentContainer,
                           shape: BoxShape.circle),
                       alignment: Alignment.center,
                       child: Text(
                         (s.childName ?? '?').substring(0, 1).toUpperCase(),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                          color: context.brand.accent,
                           fontSize: 16,
                         ),
                       ),

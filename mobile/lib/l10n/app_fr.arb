@@ -289,43 +289,8 @@
   "childDetailSettled": "Réglé",
   "childDetailBonus": "Bonus",
   "childDetailStatus": "Statut",
-  "rewardsTitle": "Récompenses",
-  "rewardsTabQuickGrades": "Notes rapides",
-  "rewardsTabGrades": "Notes",
-  "rewardsTabSummary": "Résumé",
-  "rewardsTabHistory": "Historique",
   "rewardsHistoryEmpty": "Aucun règlement encore",
-  "rewardsBadgeTerm": "Période",
-  "rewardsNoChildrenConnected": "Aucun enfant connecté",
-  "rewardsFailedToLoadData": "Impossible de charger les données de récompenses",
-  "rewardsRetry": "Réessayer",
-  "rewardsNoPendingGrades": "Aucune note en attente",
-  "rewardsSettle": "Régler",
-  "rewardsSettleBonusFor": "Régler le bonus pour {childName}",
-  "rewardsAmountToTransfer": "Montant à transférer",
   "rewardsCancel": "Annuler",
-  "rewardsConfirmSettle": "Confirmer le règlement",
-  "rewardsSettled": "Réglé !",
-  "rewardsSectionTermGrades": "Notes de trimestre",
-  "rewardsSectionNotesWeek": "Notes — {weekRange}",
-  "@rewardsSectionNotesWeek": {
-    "placeholders": {
-      "weekRange": {
-        "type": "String"
-      }
-    }
-  },
-  "rewardsGroupSettleBonusFor": "Régler {label} pour {childName}",
-  "@rewardsGroupSettleBonusFor": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "childName": {
-        "type": "String"
-      }
-    }
-  },
   "childrenSearchPlaceholder": "Rechercher des enfants...",
   "insightsFilterAll": "Tous",
   "parentInsightsTitle": "Analyses",
@@ -353,14 +318,6 @@
   },
   "insightsNote": "note",
   "insightsNotes": "notes",
-  "rewardsSettleAmount": "Régler · {pts} pts",
-  "@rewardsSettleAmount": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "navHome": "Accueil",
   "navCalculator": "Calculatrice",
   "parentDashboardChildSubtitle": "{count} notes · {pts} pts en attente",
@@ -414,7 +371,6 @@
   "childrenUnsettledCount": "{count, plural, =0{tout réglé} =1{1 en attente} other{{count} en attente}}",
   "childrenView": "Voir",
   "childrenPtsPending": "{pts} pts en attente",
-  "rewardsSummarySubtitle": "{count} notes · {pts} pts au total",
   "subjectFallback": "Matière",
   "genericFailedError": "Erreur : {error}",
   "errorLoadingConfig": "Impossible de charger la configuration",

@@ -9,6 +9,7 @@ import '../../../../core/review/review_prompt.dart';
 import '../../../../core/trial/trial_mode.dart';
 import '../../../../core/trial/trial_prompt.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../models/calculator_config.dart';
 import '../../../../models/term_result.dart';
@@ -369,17 +370,17 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 8),
                         decoration: BoxDecoration(
-                          color: AppColors.primaryLight,
+                          color: context.brand.accentContainer,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.check_circle_rounded,
-                                color: AppColors.primary, size: 16),
+                            Icon(Icons.check_circle_rounded,
+                                color: context.brand.accent, size: 16),
                             const SizedBox(width: 8),
                             Text(pickedSubject!.name.isEmpty ? l10n.nameUnknown : pickedSubject!.name,
-                                style: const TextStyle(
-                                    color: AppColors.primary,
+                                style: TextStyle(
+                                    color: context.brand.accent,
                                     fontWeight: FontWeight.w600,
                                     fontSize: 14)),
                           ],
@@ -641,8 +642,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     return configAsync.when(
       loading: () => Scaffold(
         appBar: AppBar(title: Text(l10n.calculatorTitle)),
-        body: const Center(
-            child: CircularProgressIndicator(color: AppColors.primary)),
+        body: Center(
+            child: CircularProgressIndicator(color: context.brand.accent)),
       ),
       error: (_, __) => _buildBody(CalculatorConfig.fallback, l10n),
       data: (config) {
@@ -721,8 +722,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               icon: const Icon(Icons.add_rounded),
               label: Text(l10n.calculatorAddSubject),
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.primary,
-                side: const BorderSide(color: AppColors.primary),
+                foregroundColor: context.brand.accent,
+                side: BorderSide(color: context.brand.accent),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
                 minimumSize: const Size(double.infinity, 48),
@@ -937,11 +938,11 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               width: 80,
               height: 80,
               decoration: BoxDecoration(
-                color: AppColors.primaryLight,
+                color: context.brand.accentContainer,
                 borderRadius: BorderRadius.circular(22),
               ),
-              child: const Icon(Icons.calculate_rounded,
-                  color: AppColors.primary, size: 40),
+              child: Icon(Icons.calculate_rounded,
+                  color: context.brand.accent, size: 40),
             ),
             const SizedBox(height: 20),
             Text(

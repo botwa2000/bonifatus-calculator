@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/brand_colors.dart';
 import '../../../api/client.dart';
 
 class VerifyEmailScreen extends ConsumerStatefulWidget {
@@ -151,7 +152,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                       borderSide: BorderSide(color: Theme.of(context).colorScheme.outlineVariant, width: 1.5)),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: AppColors.primary, width: 2)),
+                      borderSide: BorderSide(color: context.brand.accent, width: 2)),
                   ),
                   style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
                   onChanged: (v) => _onChanged(i, v),

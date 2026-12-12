@@ -8,6 +8,7 @@ import '../../../../core/review/review_prompt.dart';
 import '../../../../core/trial/trial_mode.dart';
 import '../../../../core/trial/trial_prompt.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/providers/theme_mode_provider.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../auth/providers/auth_provider.dart';
@@ -263,8 +264,8 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
           trailing: Switch(
             value: _biometricEnabled,
             onChanged: _toggleBiometric,
-            activeThumbColor: AppColors.primary,
-            activeTrackColor: AppColors.primaryLight,
+            activeThumbColor: context.brand.accent,
+            activeTrackColor: context.brand.accentContainer,
           ),
           onTap: () => _toggleBiometric(!_biometricEnabled),
         ),
@@ -441,10 +442,10 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
   Widget _buildConnectedParentsCard(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     if (!_connectionsLoaded) {
-      return const _Card(children: [
+      return _Card(children: [
         Padding(padding: EdgeInsets.all(16),
             child: Center(child: SizedBox(width: 20, height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)))),
+                child: CircularProgressIndicator(strokeWidth: 2, color: context.brand.accent)))),
       ]);
     }
 
@@ -501,8 +502,8 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
     final l10n = AppLocalizations.of(context)!;
     return TextButton.icon(
       onPressed: () => _showQrScannerSheet(context),
-      icon: const Icon(Icons.qr_code_scanner_rounded, size: 16, color: AppColors.primary),
-      label: Text(l10n.settingsScanQr, style: const TextStyle(fontSize: 13, color: AppColors.primary, fontWeight: FontWeight.w600)),
+      icon: Icon(Icons.qr_code_scanner_rounded, size: 16, color: context.brand.accent),
+      label: Text(l10n.settingsScanQr, style: TextStyle(fontSize: 13, color: context.brand.accent, fontWeight: FontWeight.w600)),
     );
   }
 
@@ -569,7 +570,7 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
               ListTile(
                 leading: const Text('🌐', style: TextStyle(fontSize: 22)),
                 title: Text(l10n.settingsLanguageAutoSystem, style: TextStyle(color: cs.onSurface)),
-                trailing: current == null ? const Icon(Icons.check_rounded, color: AppColors.primary) : null,
+                trailing: current == null ? Icon(Icons.check_rounded, color: context.brand.accent) : null,
                 onTap: () {
                   Navigator.of(ctx).pop();
                   WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -582,7 +583,7 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
                 leading: Text(lang.flag, style: const TextStyle(fontSize: 22)),
                 title: Text(lang.name, style: TextStyle(color: cs.onSurface)),
                 trailing: current?.languageCode == lang.code
-                    ? const Icon(Icons.check_rounded, color: AppColors.primary)
+                    ? Icon(Icons.check_rounded, color: context.brand.accent)
                     : null,
                 onTap: () {
                   Navigator.of(ctx).pop();
@@ -618,10 +619,10 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
           Container(width: 40, height: 4, margin: const EdgeInsets.only(bottom: 20),
               decoration: BoxDecoration(color: Theme.of(ctx).colorScheme.outlineVariant, borderRadius: BorderRadius.circular(2))),
           Row(children: [
-            Container(width: 48, height: 48, decoration: const BoxDecoration(color: AppColors.primaryLight, shape: BoxShape.circle),
+            Container(width: 48, height: 48, decoration: BoxDecoration(color: context.brand.accentContainer, shape: BoxShape.circle),
               alignment: Alignment.center,
               child: Text(parentName.isNotEmpty ? parentName.substring(0, 1).toUpperCase() : '?',
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.primary))),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: context.brand.accent))),
             const SizedBox(width: 14),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(parentName, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Theme.of(ctx).colorScheme.onSurface)),
@@ -1077,7 +1078,7 @@ class _StudentSettingsScreenState extends ConsumerState<StudentSettingsScreen> {
                     decoration: BoxDecoration(color: cs.outlineVariant, borderRadius: BorderRadius.circular(2)))),
               Row(children: [
                 Container(width: 52, height: 52,
-                  decoration: const BoxDecoration(color: AppColors.primaryLight, shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: context.brand.accentContainer, shape: BoxShape.circle),
                   alignment: Alignment.center,
                   child: const Text('🎓', style: TextStyle(fontSize: 26))),
                 const SizedBox(width: 14),

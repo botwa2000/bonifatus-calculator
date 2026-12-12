@@ -345,50 +345,8 @@
   "childDetailSettled": "Settled",
   "childDetailBonus": "Bonus",
   "childDetailStatus": "Status",
-  "rewardsTitle": "Rewards",
-  "rewardsTabQuickGrades": "Quick Grades",
-  "rewardsTabGrades": "Grades",
-  "rewardsTabSummary": "Summary",
-  "rewardsTabHistory": "History",
   "rewardsHistoryEmpty": "No settlements yet",
-  "rewardsBadgeTerm": "Term",
-  "rewardsNoChildrenConnected": "No children connected",
-  "rewardsFailedToLoadData": "Failed to load rewards data",
-  "rewardsRetry": "Retry",
-  "rewardsNoPendingGrades": "No pending grades",
-  "rewardsSettle": "Settle",
-  "rewardsSettleBonusFor": "Settle Bonus for {childName}",
-  "@rewardsSettleBonusFor": {
-    "placeholders": {
-      "childName": {
-        "type": "String"
-      }
-    }
-  },
-  "rewardsAmountToTransfer": "Amount to transfer",
   "rewardsCancel": "Cancel",
-  "rewardsConfirmSettle": "Confirm Settle",
-  "rewardsSettled": "Settled!",
-  "rewardsSectionTermGrades": "Term Grades",
-  "rewardsSectionNotesWeek": "Notes — {weekRange}",
-  "@rewardsSectionNotesWeek": {
-    "placeholders": {
-      "weekRange": {
-        "type": "String"
-      }
-    }
-  },
-  "rewardsGroupSettleBonusFor": "Settle {label} for {childName}",
-  "@rewardsGroupSettleBonusFor": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "childName": {
-        "type": "String"
-      }
-    }
-  },
   "childrenSearchPlaceholder": "Search children...",
   "insightsFilterAll": "All",
   "parentInsightsTitle": "Insights",
@@ -416,14 +374,6 @@
   },
   "insightsNote": "note",
   "insightsNotes": "notes",
-  "rewardsSettleAmount": "Settle · {pts} pts",
-  "@rewardsSettleAmount": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "navHome": "Home",
   "navCalculator": "Calculator",
   "parentDashboardChildSubtitle": "{count} grades · {pts} pts pending",
@@ -528,17 +478,6 @@
   "childrenPtsPending": "{pts} pts pending",
   "@childrenPtsPending": {
     "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
-  "rewardsSummarySubtitle": "{count} grades · {pts} pts total",
-  "@rewardsSummarySubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
       "pts": {
         "type": "num"
       }

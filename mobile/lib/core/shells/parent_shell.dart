@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../theme/app_colors.dart';
+import '../theme/brand_colors.dart';
 import '../widgets/inactivity_guard.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -49,8 +49,8 @@ class ParentShell extends StatelessWidget {
                 onDestinationSelected: (i) => context.go(_tabs[i].path),
                 labelType: NavigationRailLabelType.all,
                 backgroundColor: Theme.of(context).colorScheme.surface,
-                selectedIconTheme: const IconThemeData(color: AppColors.primary),
-                selectedLabelTextStyle: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600, fontSize: 12),
+                selectedIconTheme: IconThemeData(color: context.brand.accent),
+                selectedLabelTextStyle: TextStyle(color: context.brand.accent, fontWeight: FontWeight.w600, fontSize: 12),
                 destinations: List.generate(_tabs.length, (i) => NavigationRailDestination(
                   icon: Icon(_tabs[i].icon),
                   selectedIcon: Icon(_tabs[i].activeIcon),

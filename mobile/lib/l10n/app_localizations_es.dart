@@ -921,71 +921,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get childDetailStatus => 'Estado';
 
   @override
-  String get rewardsTitle => 'Recompensas';
-
-  @override
-  String get rewardsTabQuickGrades => 'Notas rápidas';
-
-  @override
-  String get rewardsTabGrades => 'Notas';
-
-  @override
-  String get rewardsTabSummary => 'Resumen';
-
-  @override
-  String get rewardsTabHistory => 'Historial';
-
-  @override
   String get rewardsHistoryEmpty => 'Sin liquidaciones aún';
 
   @override
-  String get rewardsBadgeTerm => 'Período';
-
-  @override
-  String get rewardsNoChildrenConnected => 'Sin hijos conectados';
-
-  @override
-  String get rewardsFailedToLoadData =>
-      'No se pudieron cargar los datos de recompensas';
-
-  @override
-  String get rewardsRetry => 'Reintentar';
-
-  @override
-  String get rewardsNoPendingGrades => 'Sin notas pendientes';
-
-  @override
-  String get rewardsSettle => 'Liquidar';
-
-  @override
-  String rewardsSettleBonusFor(String childName) {
-    return 'Liquidar bonificación para $childName';
-  }
-
-  @override
-  String get rewardsAmountToTransfer => 'Cantidad a transferir';
-
-  @override
   String get rewardsCancel => 'Cancelar';
-
-  @override
-  String get rewardsConfirmSettle => 'Confirmar liquidación';
-
-  @override
-  String get rewardsSettled => '¡Liquidado!';
-
-  @override
-  String get rewardsSectionTermGrades => 'Notas trimestrales';
-
-  @override
-  String rewardsSectionNotesWeek(String weekRange) {
-    return 'Notas — $weekRange';
-  }
-
-  @override
-  String rewardsGroupSettleBonusFor(String label, String childName) {
-    return 'Liquidar $label de $childName';
-  }
 
   @override
   String get childrenSearchPlaceholder => 'Buscar alumnos...';
@@ -1055,11 +994,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get insightsNotes => 'notas';
-
-  @override
-  String rewardsSettleAmount(num pts) {
-    return 'Liquidar · $pts pts';
-  }
 
   @override
   String get navHome => 'Inicio';
@@ -1194,11 +1128,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String childrenPtsPending(num pts) {
     return '$pts pts pendientes';
-  }
-
-  @override
-  String rewardsSummarySubtitle(int count, num pts) {
-    return '$count notas · $pts pts total';
   }
 
   @override

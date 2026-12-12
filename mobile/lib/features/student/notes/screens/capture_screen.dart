@@ -9,6 +9,7 @@ import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/review/review_prompt.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../models/calculator_config.dart';
 import '../../providers/quick_grades_provider.dart';
 import '../../providers/calculator_config_provider.dart';
@@ -611,7 +612,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const CircularProgressIndicator(color: AppColors.primary),
+          CircularProgressIndicator(color: context.brand.accent),
           const SizedBox(height: 24),
           Text(l10n.captureAnalyzingImage,
               style: const TextStyle(color: Colors.white70, fontSize: 16)),
@@ -635,12 +636,12 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
               color: AppColors.primary.withValues(alpha: 0.08),
               child: Row(
                 children: [
-                  const Icon(Icons.auto_awesome_rounded, size: 15, color: AppColors.primary),
+                  Icon(Icons.auto_awesome_rounded, size: 15, color: context.brand.accent),
                   const SizedBox(width: 8),
                   Text(
                     l10n.captureNGradesDetected(_scanResults.length),
-                    style: const TextStyle(
-                        color: AppColors.primary, fontWeight: FontWeight.w600, fontSize: 13),
+                    style: TextStyle(
+                        color: context.brand.accent, fontWeight: FontWeight.w600, fontSize: 13),
                   ),
                 ],
               ),
@@ -754,7 +755,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
             if (_saving) ...[
               LinearProgressIndicator(
                 value: _savedCount / _entries.length.clamp(1, 9999),
-                color: AppColors.primary,
+                color: context.brand.accent,
                 backgroundColor: AppColors.primary.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(4),
               ),
@@ -890,7 +891,7 @@ class _EntryRow extends StatelessWidget {
                           size: 14,
                           color: unknown
                               ? theme.colorScheme.error
-                              : AppColors.primary,
+                              : context.brand.accent,
                         ),
                         const SizedBox(width: 6),
                         Expanded(
@@ -903,7 +904,7 @@ class _EntryRow extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                               color: unknown
                                   ? theme.colorScheme.error
-                                  : AppColors.primary,
+                                  : context.brand.accent,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -913,7 +914,7 @@ class _EntryRow extends StatelessWidget {
                           size: 16,
                           color: unknown
                               ? theme.colorScheme.error
-                              : AppColors.primary,
+                              : context.brand.accent,
                         ),
                       ],
                     ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/brand_colors.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -14,7 +14,7 @@ class SplashScreen extends StatelessWidget {
           children: [
             Image.asset('assets/images/logo.png', width: 96, height: 96),
             const SizedBox(height: 32),
-            const CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2),
+            CircularProgressIndicator(color: context.brand.accent, strokeWidth: 2),
           ],
         ),
       ),

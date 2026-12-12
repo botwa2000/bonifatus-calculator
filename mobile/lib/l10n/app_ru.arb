@@ -289,43 +289,8 @@
   "childDetailSettled": "Выплачено",
   "childDetailBonus": "Бонус",
   "childDetailStatus": "Статус",
-  "rewardsTitle": "Награды",
-  "rewardsTabQuickGrades": "Быстрые оценки",
-  "rewardsTabGrades": "Оценки",
-  "rewardsTabSummary": "Сводка",
-  "rewardsTabHistory": "История",
   "rewardsHistoryEmpty": "Расчётов пока нет",
-  "rewardsBadgeTerm": "Четверть",
-  "rewardsNoChildrenConnected": "Дети не подключены",
-  "rewardsFailedToLoadData": "Не удалось загрузить данные о наградах",
-  "rewardsRetry": "Повторить",
-  "rewardsNoPendingGrades": "Ожидающих оценок нет",
-  "rewardsSettle": "Выплатить",
-  "rewardsSettleBonusFor": "Выплатить бонус для {childName}",
-  "rewardsAmountToTransfer": "Сумма для перевода",
   "rewardsCancel": "Отмена",
-  "rewardsConfirmSettle": "Подтвердить выплату",
-  "rewardsSettled": "Выплачено!",
-  "rewardsSectionTermGrades": "Оценки за четверть",
-  "rewardsSectionNotesWeek": "Заметки — {weekRange}",
-  "@rewardsSectionNotesWeek": {
-    "placeholders": {
-      "weekRange": {
-        "type": "String"
-      }
-    }
-  },
-  "rewardsGroupSettleBonusFor": "Выплатить {label} для {childName}",
-  "@rewardsGroupSettleBonusFor": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "childName": {
-        "type": "String"
-      }
-    }
-  },
   "childrenSearchPlaceholder": "Поиск детей...",
   "insightsFilterAll": "Все",
   "parentInsightsTitle": "Аналитика",
@@ -353,14 +318,6 @@
   },
   "insightsNote": "запись",
   "insightsNotes": "записи",
-  "rewardsSettleAmount": "Выплатить · {pts} бал.",
-  "@rewardsSettleAmount": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "navHome": "Главная",
   "navCalculator": "Калькулятор",
   "parentDashboardChildSubtitle": "{count} оценок · {pts} Б ожидает",
@@ -414,7 +371,6 @@
   "childrenUnsettledCount": "{count, plural, =0{всё оплачено} =1{1 не оплачен} few{{count} не оплачено} other{{count} не оплачено}}",
   "childrenView": "Просмотр",
   "childrenPtsPending": "{pts} балл. ожидается",
-  "rewardsSummarySubtitle": "{count} оценок · {pts} балл. всего",
   "subjectFallback": "Предмет",
   "genericFailedError": "Ошибка: {error}",
   "errorLoadingConfig": "Не удалось загрузить конфигурацию",

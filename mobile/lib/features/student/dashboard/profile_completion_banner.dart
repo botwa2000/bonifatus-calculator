@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../api/services/profile_service.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/brand_colors.dart';
 import '../../../l10n/app_localizations.dart';
 
 class _ProfileStatus {
@@ -99,7 +100,7 @@ class _ChecklistCard extends StatelessWidget {
                 value: completed / total,
                 minHeight: 4,
                 backgroundColor: cs.outlineVariant,
-                valueColor: AlwaysStoppedAnimation(AppColors.primary),
+                valueColor: AlwaysStoppedAnimation(context.brand.accent),
               ),
             ),
             const SizedBox(height: 12),
@@ -189,7 +190,7 @@ class _ChecklistItem extends StatelessWidget {
         ),
         if (!done)
           Icon(Icons.chevron_right_rounded, size: 18,
-              color: tappable ? AppColors.primary : cs.outlineVariant),
+              color: tappable ? context.brand.accent : cs.outlineVariant),
       ]),
     );
     return Column(

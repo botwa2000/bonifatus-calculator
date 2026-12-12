@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/app_colors.dart';
+import '../theme/brand_colors.dart';
 
 /// Trial mode (B12): the account is offered where it adds something — keeping the
 /// grades beyond this phone and linking the family — never as a wall in front of the app.
@@ -58,7 +59,7 @@ class TrialAccountCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.phone_android_rounded, color: AppColors.primary),
+              Icon(Icons.phone_android_rounded, color: context.brand.accent),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

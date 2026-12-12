@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../models/child_data.dart';
 import '../../providers/children_provider.dart';
 import '../../../../utils/format_utils.dart';
@@ -57,7 +58,7 @@ class _ChildrenScreenState extends ConsumerState<ChildrenScreen> {
                   ),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(Icons.refresh_rounded, color: AppColors.primary),
+                    icon: Icon(Icons.refresh_rounded, color: context.brand.accent),
                     onPressed: () => ref.read(childrenQuickGradesProvider.notifier).reload(),
                   ),
                 ],
@@ -97,7 +98,7 @@ class _ChildrenScreenState extends ConsumerState<ChildrenScreen> {
             ),
             Expanded(
               child: childrenAsync.when(
-                loading: () => const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+                loading: () => Center(child: CircularProgressIndicator(color: context.brand.accent)),
                 error: (err, _) => Center(
                   child: Padding(
                     padding: const EdgeInsets.all(32),
@@ -152,14 +153,14 @@ class _ChildrenScreenState extends ConsumerState<ChildrenScreen> {
             Container(
               width: 120,
               height: 120,
-              decoration: const BoxDecoration(
-                color: AppColors.primaryLight,
+              decoration: BoxDecoration(
+                color: context.brand.accentContainer,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.people_outline_rounded,
                 size: 56,
-                color: AppColors.primary,
+                color: context.brand.accent,
               ),
             ),
             const SizedBox(height: 24),
@@ -290,17 +291,17 @@ class _ChildCard extends StatelessWidget {
               Container(
                 width: 48,
                 height: 48,
-                decoration: const BoxDecoration(
-                  color: AppColors.primaryLight,
+                decoration: BoxDecoration(
+                  color: context.brand.accentContainer,
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
                 child: Text(
                   child.childName.substring(0, 1).toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: context.brand.accent,
                   ),
                 ),
               ),
@@ -356,15 +357,15 @@ class _ChildCard extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
-                    color: AppColors.primaryLight,
+                    color: context.brand.accentContainer,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     l10n.childrenView,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
+                      color: context.brand.accent,
                     ),
                   ),
                 ),
@@ -406,11 +407,11 @@ class _FilterBar extends StatelessWidget {
               Text(l10n.filterGradeType,
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant)),
               const SizedBox(width: 8),
-              _chip(l10n.filterAll, typeFilter == _TypeFilter.all, () => onTypeChanged(_TypeFilter.all)),
+              _chip(context, l10n.filterAll, typeFilter == _TypeFilter.all, () => onTypeChanged(_TypeFilter.all)),
               const SizedBox(width: 6),
-              _chip(l10n.filterNotes, typeFilter == _TypeFilter.notes, () => onTypeChanged(_TypeFilter.notes)),
+              _chip(context, l10n.filterNotes, typeFilter == _TypeFilter.notes, () => onTypeChanged(_TypeFilter.notes)),
               const SizedBox(width: 6),
-              _chip(l10n.filterTestReports, typeFilter == _TypeFilter.reports, () => onTypeChanged(_TypeFilter.reports)),
+              _chip(context, l10n.filterTestReports, typeFilter == _TypeFilter.reports, () => onTypeChanged(_TypeFilter.reports)),
             ]),
           ),
           const SizedBox(height: 6),
@@ -420,11 +421,11 @@ class _FilterBar extends StatelessWidget {
               Text(l10n.filterStatusLabel,
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: cs.onSurfaceVariant)),
               const SizedBox(width: 8),
-              _chip(l10n.filterAll, statusFilter == _StatusFilter.all, () => onStatusChanged(_StatusFilter.all)),
+              _chip(context, l10n.filterAll, statusFilter == _StatusFilter.all, () => onStatusChanged(_StatusFilter.all)),
               const SizedBox(width: 6),
-              _chip(l10n.filterUnsettled, statusFilter == _StatusFilter.unsettled, () => onStatusChanged(_StatusFilter.unsettled)),
+              _chip(context, l10n.filterUnsettled, statusFilter == _StatusFilter.unsettled, () => onStatusChanged(_StatusFilter.unsettled)),
               const SizedBox(width: 6),
-              _chip(l10n.filterSettled, statusFilter == _StatusFilter.settled, () => onStatusChanged(_StatusFilter.settled)),
+              _chip(context, l10n.filterSettled, statusFilter == _StatusFilter.settled, () => onStatusChanged(_StatusFilter.settled)),
             ]),
           ),
         ],
@@ -432,7 +433,7 @@ class _FilterBar extends StatelessWidget {
     );
   }
 
-  Widget _chip(String label, bool selected, VoidCallback onTap) {
+  Widget _chip(BuildContext context, String label, bool selected, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -450,7 +451,7 @@ class _FilterBar extends StatelessWidget {
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w600,
-            color: selected ? AppColors.white : AppColors.primary,
+            color: selected ? AppColors.white : context.brand.accent,
           ),
         ),
       ),

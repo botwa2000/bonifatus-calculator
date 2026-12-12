@@ -1834,125 +1834,17 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get childDetailStatus;
 
-  /// No description provided for @rewardsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Rewards'**
-  String get rewardsTitle;
-
-  /// No description provided for @rewardsTabQuickGrades.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick Grades'**
-  String get rewardsTabQuickGrades;
-
-  /// No description provided for @rewardsTabGrades.
-  ///
-  /// In en, this message translates to:
-  /// **'Grades'**
-  String get rewardsTabGrades;
-
-  /// No description provided for @rewardsTabSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'Summary'**
-  String get rewardsTabSummary;
-
-  /// No description provided for @rewardsTabHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'History'**
-  String get rewardsTabHistory;
-
   /// No description provided for @rewardsHistoryEmpty.
   ///
   /// In en, this message translates to:
   /// **'No settlements yet'**
   String get rewardsHistoryEmpty;
 
-  /// No description provided for @rewardsBadgeTerm.
-  ///
-  /// In en, this message translates to:
-  /// **'Term'**
-  String get rewardsBadgeTerm;
-
-  /// No description provided for @rewardsNoChildrenConnected.
-  ///
-  /// In en, this message translates to:
-  /// **'No children connected'**
-  String get rewardsNoChildrenConnected;
-
-  /// No description provided for @rewardsFailedToLoadData.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load rewards data'**
-  String get rewardsFailedToLoadData;
-
-  /// No description provided for @rewardsRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get rewardsRetry;
-
-  /// No description provided for @rewardsNoPendingGrades.
-  ///
-  /// In en, this message translates to:
-  /// **'No pending grades'**
-  String get rewardsNoPendingGrades;
-
-  /// No description provided for @rewardsSettle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settle'**
-  String get rewardsSettle;
-
-  /// No description provided for @rewardsSettleBonusFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Settle Bonus for {childName}'**
-  String rewardsSettleBonusFor(String childName);
-
-  /// No description provided for @rewardsAmountToTransfer.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount to transfer'**
-  String get rewardsAmountToTransfer;
-
   /// No description provided for @rewardsCancel.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get rewardsCancel;
-
-  /// No description provided for @rewardsConfirmSettle.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm Settle'**
-  String get rewardsConfirmSettle;
-
-  /// No description provided for @rewardsSettled.
-  ///
-  /// In en, this message translates to:
-  /// **'Settled!'**
-  String get rewardsSettled;
-
-  /// No description provided for @rewardsSectionTermGrades.
-  ///
-  /// In en, this message translates to:
-  /// **'Term Grades'**
-  String get rewardsSectionTermGrades;
-
-  /// No description provided for @rewardsSectionNotesWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes — {weekRange}'**
-  String rewardsSectionNotesWeek(String weekRange);
-
-  /// No description provided for @rewardsGroupSettleBonusFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Settle {label} for {childName}'**
-  String rewardsGroupSettleBonusFor(String label, String childName);
 
   /// No description provided for @childrenSearchPlaceholder.
   ///
@@ -2073,12 +1965,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'notes'**
   String get insightsNotes;
-
-  /// No description provided for @rewardsSettleAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Settle · {pts} pts'**
-  String rewardsSettleAmount(num pts);
 
   /// No description provided for @navHome.
   ///
@@ -2253,12 +2139,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{pts} pts pending'**
   String childrenPtsPending(num pts);
-
-  /// No description provided for @rewardsSummarySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} grades · {pts} pts total'**
-  String rewardsSummarySubtitle(int count, num pts);
 
   /// No description provided for @subjectFallback.
   ///

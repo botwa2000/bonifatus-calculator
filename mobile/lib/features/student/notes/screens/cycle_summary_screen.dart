@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../utils/format_utils.dart';
 import '../../providers/quick_grades_provider.dart';
 import '../../../../models/quick_grade.dart';
@@ -44,8 +45,8 @@ class CycleSummaryScreen extends ConsumerWidget {
         ),
       ),
       body: gradesAsync.when(
-        loading: () => const Center(
-            child: CircularProgressIndicator(color: AppColors.primary)),
+        loading: () => Center(
+            child: CircularProgressIndicator(color: context.brand.accent)),
         error: (_, __) => Center(
           child: Text(l10n.cycleSummaryCouldNotLoad,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),

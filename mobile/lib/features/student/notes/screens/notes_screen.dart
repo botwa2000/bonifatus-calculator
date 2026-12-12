@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../utils/format_utils.dart';
 import '../../providers/quick_grades_provider.dart';
 import '../../../../models/quick_grade.dart';
@@ -79,8 +80,8 @@ class NotesScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.add_circle_outline_rounded,
-                color: AppColors.primary),
+            icon: Icon(Icons.add_circle_outline_rounded,
+                color: context.brand.accent),
             onPressed: () => context.push('/student/notes/capture'),
           ),
         ],
@@ -93,7 +94,7 @@ class NotesScreen extends ConsumerWidget {
       ),
       body: gradesAsync.when(
         loading: () =>
-            const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+            Center(child: CircularProgressIndicator(color: context.brand.accent)),
         error: (err, _) => Center(
           child: Padding(
             padding: const EdgeInsets.all(32),
@@ -153,14 +154,14 @@ class NotesScreen extends ConsumerWidget {
             Container(
               width: 120,
               height: 120,
-              decoration: const BoxDecoration(
-                color: AppColors.primaryLight,
+              decoration: BoxDecoration(
+                color: context.brand.accentContainer,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.photo_camera_outlined,
                 size: 56,
-                color: AppColors.primary,
+                color: context.brand.accent,
               ),
             ),
             const SizedBox(height: 24),
@@ -330,7 +331,7 @@ class _SummaryChipRow extends StatelessWidget {
               _Chip(
                 label: l10n.studentNotesCount(totalNotes),
                 icon: Icons.note_alt_outlined,
-                color: AppColors.primary,
+                color: context.brand.accent,
               ),
               const SizedBox(width: 8),
               _Chip(
@@ -353,15 +354,15 @@ class _SummaryChipRow extends StatelessWidget {
               onPressed: () =>
                   context.push('/student/notes/cycle/$weekKey'),
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: AppColors.primary),
+                side: BorderSide(color: context.brand.accent),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
               child: Text(
                 viewCycleSummaryLabel,
-                style: const TextStyle(
-                  color: AppColors.primary,
+                style: TextStyle(
+                  color: context.brand.accent,
                   fontWeight: FontWeight.w600,
                 ),
               ),

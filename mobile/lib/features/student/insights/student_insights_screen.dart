@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/brand_colors.dart';
 import '../../../utils/format_utils.dart';
 import '../providers/quick_grades_provider.dart';
 import '../providers/term_results_provider.dart';
@@ -22,7 +23,7 @@ class StudentInsightsScreen extends ConsumerWidget {
     if (gradesAsync.isLoading || termsAsync.isLoading) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.insightsTitle)),
-        body: const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+        body: Center(child: CircularProgressIndicator(color: context.brand.accent)),
       );
     }
 
@@ -285,7 +286,7 @@ class _InsightsBodyState extends State<_InsightsBody> {
                       LineChartBarData(
                         spots: trendSpots,
                         isCurved: trendSpots.length > 2,
-                        color: AppColors.primary,
+                        color: context.brand.accent,
                         barWidth: 2.5,
                         dotData: FlDotData(show: trendSpots.length <= 8),
                         belowBarData: BarAreaData(
@@ -337,7 +338,7 @@ class _InsightsBodyState extends State<_InsightsBody> {
                       return BarChartGroupData(x: i, barRods: [
                         BarChartRodData(
                           toY: pts,
-                          color: isHighest ? AppColors.tierBest : AppColors.primary,
+                          color: isHighest ? AppColors.tierBest : context.brand.accent,
                           width: 18,
                           borderRadius: BorderRadius.circular(4),
                         ),
@@ -645,10 +646,10 @@ class _BigStat extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(children: [
         Text(value,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primary)),
+                color: context.brand.accent)),
         const SizedBox(height: 2),
         Text(label,
             style: TextStyle(

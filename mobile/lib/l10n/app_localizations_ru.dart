@@ -916,71 +916,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get childDetailStatus => 'Статус';
 
   @override
-  String get rewardsTitle => 'Награды';
-
-  @override
-  String get rewardsTabQuickGrades => 'Быстрые оценки';
-
-  @override
-  String get rewardsTabGrades => 'Оценки';
-
-  @override
-  String get rewardsTabSummary => 'Сводка';
-
-  @override
-  String get rewardsTabHistory => 'История';
-
-  @override
   String get rewardsHistoryEmpty => 'Расчётов пока нет';
 
   @override
-  String get rewardsBadgeTerm => 'Четверть';
-
-  @override
-  String get rewardsNoChildrenConnected => 'Дети не подключены';
-
-  @override
-  String get rewardsFailedToLoadData =>
-      'Не удалось загрузить данные о наградах';
-
-  @override
-  String get rewardsRetry => 'Повторить';
-
-  @override
-  String get rewardsNoPendingGrades => 'Ожидающих оценок нет';
-
-  @override
-  String get rewardsSettle => 'Выплатить';
-
-  @override
-  String rewardsSettleBonusFor(String childName) {
-    return 'Выплатить бонус для $childName';
-  }
-
-  @override
-  String get rewardsAmountToTransfer => 'Сумма для перевода';
-
-  @override
   String get rewardsCancel => 'Отмена';
-
-  @override
-  String get rewardsConfirmSettle => 'Подтвердить выплату';
-
-  @override
-  String get rewardsSettled => 'Выплачено!';
-
-  @override
-  String get rewardsSectionTermGrades => 'Оценки за четверть';
-
-  @override
-  String rewardsSectionNotesWeek(String weekRange) {
-    return 'Заметки — $weekRange';
-  }
-
-  @override
-  String rewardsGroupSettleBonusFor(String label, String childName) {
-    return 'Выплатить $label для $childName';
-  }
 
   @override
   String get childrenSearchPlaceholder => 'Поиск детей...';
@@ -1052,11 +991,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get insightsNotes => 'записи';
-
-  @override
-  String rewardsSettleAmount(num pts) {
-    return 'Выплатить · $pts бал.';
-  }
 
   @override
   String get navHome => 'Главная';
@@ -1195,11 +1129,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String childrenPtsPending(num pts) {
     return '$pts балл. ожидается';
-  }
-
-  @override
-  String rewardsSummarySubtitle(int count, num pts) {
-    return '$count оценок · $pts балл. всего';
   }
 
   @override

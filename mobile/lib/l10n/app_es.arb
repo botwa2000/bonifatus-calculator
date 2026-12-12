@@ -289,43 +289,8 @@
   "childDetailSettled": "Liquidado",
   "childDetailBonus": "Bonificación",
   "childDetailStatus": "Estado",
-  "rewardsTitle": "Recompensas",
-  "rewardsTabQuickGrades": "Notas rápidas",
-  "rewardsTabGrades": "Notas",
-  "rewardsTabSummary": "Resumen",
-  "rewardsTabHistory": "Historial",
   "rewardsHistoryEmpty": "Sin liquidaciones aún",
-  "rewardsBadgeTerm": "Período",
-  "rewardsNoChildrenConnected": "Sin hijos conectados",
-  "rewardsFailedToLoadData": "No se pudieron cargar los datos de recompensas",
-  "rewardsRetry": "Reintentar",
-  "rewardsNoPendingGrades": "Sin notas pendientes",
-  "rewardsSettle": "Liquidar",
-  "rewardsSettleBonusFor": "Liquidar bonificación para {childName}",
-  "rewardsAmountToTransfer": "Cantidad a transferir",
   "rewardsCancel": "Cancelar",
-  "rewardsConfirmSettle": "Confirmar liquidación",
-  "rewardsSettled": "¡Liquidado!",
-  "rewardsSectionTermGrades": "Notas trimestrales",
-  "rewardsSectionNotesWeek": "Notas — {weekRange}",
-  "@rewardsSectionNotesWeek": {
-    "placeholders": {
-      "weekRange": {
-        "type": "String"
-      }
-    }
-  },
-  "rewardsGroupSettleBonusFor": "Liquidar {label} de {childName}",
-  "@rewardsGroupSettleBonusFor": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "childName": {
-        "type": "String"
-      }
-    }
-  },
   "childrenSearchPlaceholder": "Buscar alumnos...",
   "insightsFilterAll": "Todos",
   "parentInsightsTitle": "Análisis",
@@ -353,14 +318,6 @@
   },
   "insightsNote": "nota",
   "insightsNotes": "notas",
-  "rewardsSettleAmount": "Liquidar · {pts} pts",
-  "@rewardsSettleAmount": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "navHome": "Inicio",
   "navCalculator": "Calculadora",
   "parentDashboardChildSubtitle": "{count} notas · {pts} pts pendientes",
@@ -414,7 +371,6 @@
   "childrenUnsettledCount": "{count, plural, =0{todo liquidado} =1{1 pendiente} other{{count} pendientes}}",
   "childrenView": "Ver",
   "childrenPtsPending": "{pts} pts pendientes",
-  "rewardsSummarySubtitle": "{count} notas · {pts} pts total",
   "subjectFallback": "Asignatura",
   "genericFailedError": "Error: {error}",
   "errorLoadingConfig": "No se pudo cargar la configuración",

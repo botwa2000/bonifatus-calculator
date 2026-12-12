@@ -289,43 +289,8 @@
   "childDetailSettled": "Liquidato",
   "childDetailBonus": "Bonus",
   "childDetailStatus": "Stato",
-  "rewardsTitle": "Premi",
-  "rewardsTabQuickGrades": "Voti rapidi",
-  "rewardsTabGrades": "Voti",
-  "rewardsTabSummary": "Riepilogo",
-  "rewardsTabHistory": "Cronologia",
   "rewardsHistoryEmpty": "Nessun pagamento ancora",
-  "rewardsBadgeTerm": "Periodo",
-  "rewardsNoChildrenConnected": "Nessun figlio connesso",
-  "rewardsFailedToLoadData": "Impossibile caricare i dati premi",
-  "rewardsRetry": "Riprova",
-  "rewardsNoPendingGrades": "Nessun voto in sospeso",
-  "rewardsSettle": "Liquida",
-  "rewardsSettleBonusFor": "Liquida bonus per {childName}",
-  "rewardsAmountToTransfer": "Importo da trasferire",
   "rewardsCancel": "Annulla",
-  "rewardsConfirmSettle": "Conferma liquidazione",
-  "rewardsSettled": "Liquidato!",
-  "rewardsSectionTermGrades": "Voti trimestrali",
-  "rewardsSectionNotesWeek": "Note — {weekRange}",
-  "@rewardsSectionNotesWeek": {
-    "placeholders": {
-      "weekRange": {
-        "type": "String"
-      }
-    }
-  },
-  "rewardsGroupSettleBonusFor": "Liquida {label} per {childName}",
-  "@rewardsGroupSettleBonusFor": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "childName": {
-        "type": "String"
-      }
-    }
-  },
   "childrenSearchPlaceholder": "Cerca bambini...",
   "insightsFilterAll": "Tutti",
   "parentInsightsTitle": "Analisi",
@@ -353,14 +318,6 @@
   },
   "insightsNote": "nota",
   "insightsNotes": "note",
-  "rewardsSettleAmount": "Liquida · {pts} pts",
-  "@rewardsSettleAmount": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "navHome": "Home",
   "navCalculator": "Calcolatrice",
   "parentDashboardChildSubtitle": "{count} voti · {pts} pts in sospeso",
@@ -414,7 +371,6 @@
   "childrenUnsettledCount": "{count, plural, =0{tutto saldato} =1{1 non saldato} other{{count} non saldati}}",
   "childrenView": "Visualizza",
   "childrenPtsPending": "{pts} pts in sospeso",
-  "rewardsSummarySubtitle": "{count} voti · {pts} pts totali",
   "subjectFallback": "Materia",
   "genericFailedError": "Errore: {error}",
   "errorLoadingConfig": "Impossibile caricare la configurazione",

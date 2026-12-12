@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/brand_colors.dart';
 import '../../../api/client.dart';
 import '../../../core/router/app_router.dart';
 import '../providers/auth_provider.dart';
@@ -115,7 +116,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   child: LinearProgressIndicator(
                     value: (_step + 1) / 2,
                     backgroundColor: Theme.of(context).colorScheme.outlineVariant,
-                    valueColor: const AlwaysStoppedAnimation(AppColors.primary),
+                    valueColor: AlwaysStoppedAnimation(context.brand.accent),
                     borderRadius: BorderRadius.circular(4),
                     minHeight: 6,
                   ),
@@ -233,10 +234,10 @@ class _RoleCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? AppColors.primary : Theme.of(context).colorScheme.outlineVariant,
+            color: selected ? context.brand.accent : Theme.of(context).colorScheme.outlineVariant,
             width: selected ? 2 : 1,
           ),
-          color: selected ? AppColors.primaryLight : Theme.of(context).colorScheme.surface,
+          color: selected ? context.brand.accentContainer : Theme.of(context).colorScheme.surface,
         ),
         child: Row(children: [
           Container(
@@ -249,11 +250,11 @@ class _RoleCard extends StatelessWidget {
           ),
           const SizedBox(width: 16),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: TextStyle(fontWeight: FontWeight.w600, color: selected ? AppColors.primary : Theme.of(context).colorScheme.onSurface)),
+            Text(title, style: TextStyle(fontWeight: FontWeight.w600, color: selected ? context.brand.accent : Theme.of(context).colorScheme.onSurface)),
             const SizedBox(height: 2),
             Text(subtitle, style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant)),
           ])),
-          if (selected) const Icon(Icons.check_circle, color: AppColors.primary),
+          if (selected) Icon(Icons.check_circle, color: context.brand.accent),
         ]),
       ),
     );
@@ -299,15 +300,15 @@ class _StepCredentials extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: AppColors.primaryLight,
+            color: context.brand.accentContainer,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(isStudent ? Icons.school_outlined : Icons.family_restroom, size: 16, color: AppColors.primary),
+            Icon(isStudent ? Icons.school_outlined : Icons.family_restroom, size: 16, color: context.brand.accent),
             const SizedBox(width: 6),
             Text(
               isStudent ? l10n.registerRoleStudentTitle : l10n.registerRoleParentTitle,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primary),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: context.brand.accent),
             ),
           ]),
         ),

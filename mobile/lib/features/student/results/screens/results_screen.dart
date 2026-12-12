@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../providers/term_results_provider.dart';
 import '../../../../models/term_result.dart';
 import '../../../../utils/term_type_utils.dart';
@@ -31,9 +32,9 @@ class ResultsScreen extends ConsumerWidget {
             ],
           ),
           termsAsync.when(
-            loading: () => const SliverFillRemaining(
+            loading: () => SliverFillRemaining(
               child: Center(
-                  child: CircularProgressIndicator(color: AppColors.primary)),
+                  child: CircularProgressIndicator(color: context.brand.accent)),
             ),
             error: (err, _) => SliverFillRemaining(
               child: Center(
@@ -88,11 +89,11 @@ class ResultsScreen extends ConsumerWidget {
                             width: 72,
                             height: 72,
                             decoration: BoxDecoration(
-                              color: AppColors.primaryLight,
+                              color: context.brand.accentContainer,
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            child: const Icon(Icons.assignment_outlined,
-                                color: AppColors.primary, size: 36),
+                            child: Icon(Icons.assignment_outlined,
+                                color: context.brand.accent, size: 36),
                           ),
                           const SizedBox(height: 16),
                           Text(

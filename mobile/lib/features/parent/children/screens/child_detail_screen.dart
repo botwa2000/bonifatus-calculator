@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../providers/children_provider.dart';
 import '../../../../models/child_data.dart';
 import '../../../../api/services/connection_service.dart';
@@ -69,8 +70,8 @@ class ChildDetailScreen extends ConsumerWidget {
             onPressed: () => context.pop(),
           ),
         ),
-        body: const Center(
-            child: CircularProgressIndicator(color: AppColors.primary)),
+        body: Center(
+            child: CircularProgressIndicator(color: context.brand.accent)),
       ),
       error: (_, __) => Scaffold(
         appBar: AppBar(
@@ -170,11 +171,11 @@ class ChildDetailScreen extends ConsumerWidget {
                   ),
                   const SizedBox(width: 8),
                   termResultsAsync.when(
-                    loading: () => const SizedBox(
+                    loading: () => SizedBox(
                       width: 14,
                       height: 14,
                       child: CircularProgressIndicator(
-                          color: AppColors.primary, strokeWidth: 2),
+                          color: context.brand.accent, strokeWidth: 2),
                     ),
                     error: (_, __) => const SizedBox.shrink(),
                     data: (terms) => terms.isNotEmpty
@@ -182,15 +183,15 @@ class ChildDetailScreen extends ConsumerWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: AppColors.primaryLight,
+                              color: context.brand.accentContainer,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
                               terms.length.toString(),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                color: context.brand.accent,
                               ),
                             ),
                           )
@@ -202,11 +203,11 @@ class ChildDetailScreen extends ConsumerWidget {
           ),
 
           termResultsAsync.when(
-            loading: () => const SliverToBoxAdapter(
+            loading: () => SliverToBoxAdapter(
               child: SizedBox(
                 height: 60,
                 child:
-                    Center(child: CircularProgressIndicator(color: AppColors.primary)),
+                    Center(child: CircularProgressIndicator(color: context.brand.accent)),
               ),
             ),
             error: (_, __) => SliverToBoxAdapter(
@@ -403,7 +404,7 @@ class _TermResultCard extends StatelessWidget {
           side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: AppColors.primary, width: 1.5)),
+          side: BorderSide(color: context.brand.accent, width: 1.5)),
       backgroundColor: Theme.of(context).colorScheme.surface,
       collapsedBackgroundColor: Theme.of(context).colorScheme.surface,
       // Leading: average grade box

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../models/term_result.dart';
 import '../../providers/term_results_provider.dart';
 import '../../../../utils/term_type_utils.dart';
@@ -94,10 +95,10 @@ class TermDetailScreen extends ConsumerWidget {
                     return ChoiceChip(
                       label: Text(g, style: const TextStyle(fontWeight: FontWeight.w600)),
                       selected: selectedGrade == g,
-                      selectedColor: AppColors.primaryLight,
+                      selectedColor: context.brand.accentContainer,
                       labelStyle: TextStyle(
                         color: selectedGrade == g
-                            ? AppColors.primary
+                            ? context.brand.accent
                             : Theme.of(ctx2).colorScheme.onSurface,
                       ),
                       onSelected: (_) => setSheet(() => selectedGrade = g),
@@ -187,8 +188,8 @@ class TermDetailScreen extends ConsumerWidget {
     return termsAsync.when(
       loading: () => Scaffold(
         appBar: AppBar(title: Text(l10n.termDetailTitle)),
-        body: const Center(
-            child: CircularProgressIndicator(color: AppColors.primary)),
+        body: Center(
+            child: CircularProgressIndicator(color: context.brand.accent)),
       ),
       error: (_, __) => Scaffold(
         appBar: AppBar(title: Text(l10n.termDetailTitle)),

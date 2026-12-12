@@ -913,70 +913,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get childDetailStatus => 'Status';
 
   @override
-  String get rewardsTitle => 'Rewards';
-
-  @override
-  String get rewardsTabQuickGrades => 'Quick Grades';
-
-  @override
-  String get rewardsTabGrades => 'Grades';
-
-  @override
-  String get rewardsTabSummary => 'Summary';
-
-  @override
-  String get rewardsTabHistory => 'History';
-
-  @override
   String get rewardsHistoryEmpty => 'No settlements yet';
 
   @override
-  String get rewardsBadgeTerm => 'Term';
-
-  @override
-  String get rewardsNoChildrenConnected => 'No children connected';
-
-  @override
-  String get rewardsFailedToLoadData => 'Failed to load rewards data';
-
-  @override
-  String get rewardsRetry => 'Retry';
-
-  @override
-  String get rewardsNoPendingGrades => 'No pending grades';
-
-  @override
-  String get rewardsSettle => 'Settle';
-
-  @override
-  String rewardsSettleBonusFor(String childName) {
-    return 'Settle Bonus for $childName';
-  }
-
-  @override
-  String get rewardsAmountToTransfer => 'Amount to transfer';
-
-  @override
   String get rewardsCancel => 'Cancel';
-
-  @override
-  String get rewardsConfirmSettle => 'Confirm Settle';
-
-  @override
-  String get rewardsSettled => 'Settled!';
-
-  @override
-  String get rewardsSectionTermGrades => 'Term Grades';
-
-  @override
-  String rewardsSectionNotesWeek(String weekRange) {
-    return 'Notes — $weekRange';
-  }
-
-  @override
-  String rewardsGroupSettleBonusFor(String label, String childName) {
-    return 'Settle $label for $childName';
-  }
 
   @override
   String get childrenSearchPlaceholder => 'Search children...';
@@ -1046,11 +986,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get insightsNotes => 'notes';
-
-  @override
-  String rewardsSettleAmount(num pts) {
-    return 'Settle · $pts pts';
-  }
 
   @override
   String get navHome => 'Home';
@@ -1185,11 +1120,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String childrenPtsPending(num pts) {
     return '$pts pts pending';
-  }
-
-  @override
-  String rewardsSummarySubtitle(int count, num pts) {
-    return '$count grades · $pts pts total';
   }
 
   @override

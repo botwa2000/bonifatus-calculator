@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../utils/format_utils.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/brand_colors.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../../core/trial/trial_mode.dart';
 import '../../../core/trial/trial_prompt.dart';
@@ -143,12 +144,12 @@ class StudentDashboardScreen extends ConsumerWidget {
         const SizedBox(width: 12),
         GestureDetector(
           onTap: () => context.push('/student/settings'),
-          child: const CircleAvatar(
-            backgroundColor: AppColors.primaryLight,
+          child: CircleAvatar(
+            backgroundColor: context.brand.accentContainer,
             radius: 22,
             child: Icon(
               Icons.person_rounded,
-              color: AppColors.primary,
+              color: context.brand.accent,
               size: 24,
             ),
           ),
@@ -169,10 +170,10 @@ class StudentDashboardScreen extends ConsumerWidget {
   Widget _buildRecentNotes(
       BuildContext context, AppLocalizations l10n, AsyncValue<List<QuickGrade>> gradesAsync) {
     return gradesAsync.when(
-      loading: () => const SizedBox(
+      loading: () => SizedBox(
         height: 116,
         child: Center(
-            child: CircularProgressIndicator(color: AppColors.primary)),
+            child: CircularProgressIndicator(color: context.brand.accent)),
       ),
       error: (_, __) => SizedBox(
         height: 60,
@@ -279,10 +280,10 @@ class StudentDashboardScreen extends ConsumerWidget {
   Widget _buildSavedResults(
       BuildContext context, AppLocalizations l10n, AsyncValue<List<TermResult>> termsAsync) {
     return termsAsync.when(
-      loading: () => const Padding(
+      loading: () => Padding(
         padding: EdgeInsets.all(16),
         child: Center(
-            child: CircularProgressIndicator(color: AppColors.primary)),
+            child: CircularProgressIndicator(color: context.brand.accent)),
       ),
       error: (_, __) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -530,7 +531,7 @@ class _GetStartedCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: scheme.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.primary, width: 1.5),
+        border: Border.all(color: context.brand.accent, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

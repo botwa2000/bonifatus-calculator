@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/brand_colors.dart';
 import '../providers/auth_provider.dart';
 
 class GoogleProfileScreen extends ConsumerStatefulWidget {
@@ -123,7 +124,7 @@ class _GoogleProfileScreenState extends ConsumerState<GoogleProfileScreen> {
               const SizedBox(height: 8),
               Text(l10n.googleProfileSubtitle, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               const SizedBox(height: 8),
-              Text(widget.email, style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
+              Text(widget.email, style: theme.textTheme.bodyMedium?.copyWith(color: context.brand.accent, fontWeight: FontWeight.w600)),
               const SizedBox(height: 32),
 
               if (_error != null) ...[
@@ -261,10 +262,10 @@ class _RoleCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: selected ? AppColors.primary : theme.colorScheme.onSurfaceVariant, size: 28),
+            Icon(icon, color: selected ? context.brand.accent : theme.colorScheme.onSurfaceVariant, size: 28),
             const SizedBox(height: 8),
             Text(title, style: theme.textTheme.titleSmall?.copyWith(
-              color: selected ? AppColors.primary : theme.colorScheme.onSurface,
+              color: selected ? context.brand.accent : theme.colorScheme.onSurface,
               fontWeight: FontWeight.w700,
             )),
             const SizedBox(height: 4),

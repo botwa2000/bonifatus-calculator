@@ -915,70 +915,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get childDetailStatus => 'Stato';
 
   @override
-  String get rewardsTitle => 'Premi';
-
-  @override
-  String get rewardsTabQuickGrades => 'Voti rapidi';
-
-  @override
-  String get rewardsTabGrades => 'Voti';
-
-  @override
-  String get rewardsTabSummary => 'Riepilogo';
-
-  @override
-  String get rewardsTabHistory => 'Cronologia';
-
-  @override
   String get rewardsHistoryEmpty => 'Nessun pagamento ancora';
 
   @override
-  String get rewardsBadgeTerm => 'Periodo';
-
-  @override
-  String get rewardsNoChildrenConnected => 'Nessun figlio connesso';
-
-  @override
-  String get rewardsFailedToLoadData => 'Impossibile caricare i dati premi';
-
-  @override
-  String get rewardsRetry => 'Riprova';
-
-  @override
-  String get rewardsNoPendingGrades => 'Nessun voto in sospeso';
-
-  @override
-  String get rewardsSettle => 'Liquida';
-
-  @override
-  String rewardsSettleBonusFor(String childName) {
-    return 'Liquida bonus per $childName';
-  }
-
-  @override
-  String get rewardsAmountToTransfer => 'Importo da trasferire';
-
-  @override
   String get rewardsCancel => 'Annulla';
-
-  @override
-  String get rewardsConfirmSettle => 'Conferma liquidazione';
-
-  @override
-  String get rewardsSettled => 'Liquidato!';
-
-  @override
-  String get rewardsSectionTermGrades => 'Voti trimestrali';
-
-  @override
-  String rewardsSectionNotesWeek(String weekRange) {
-    return 'Note — $weekRange';
-  }
-
-  @override
-  String rewardsGroupSettleBonusFor(String label, String childName) {
-    return 'Liquida $label per $childName';
-  }
 
   @override
   String get childrenSearchPlaceholder => 'Cerca bambini...';
@@ -1048,11 +988,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get insightsNotes => 'note';
-
-  @override
-  String rewardsSettleAmount(num pts) {
-    return 'Liquida · $pts pts';
-  }
 
   @override
   String get navHome => 'Home';
@@ -1187,11 +1122,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String childrenPtsPending(num pts) {
     return '$pts pts in sospeso';
-  }
-
-  @override
-  String rewardsSummarySubtitle(int count, num pts) {
-    return '$count voti · $pts pts totali';
   }
 
   @override

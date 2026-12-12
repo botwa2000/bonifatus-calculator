@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../providers/children_provider.dart';
 import '../children/widgets/invite_child_dialog.dart';
@@ -44,9 +45,9 @@ class ParentDashboardScreen extends ConsumerWidget {
                 ),
               SliverToBoxAdapter(
                 child: childrenAsync.when(
-                  loading: () => const Padding(
+                  loading: () => Padding(
                     padding: EdgeInsets.only(top: 60),
-                    child: Center(child: CircularProgressIndicator(color: AppColors.primary)),
+                    child: Center(child: CircularProgressIndicator(color: context.brand.accent)),
                   ),
                   error: (_, __) => Padding(
                     padding: const EdgeInsets.fromLTRB(20, 40, 20, 0),
@@ -164,8 +165,8 @@ class _Header extends StatelessWidget {
           Container(
             width: 44,
             height: 44,
-            decoration: const BoxDecoration(color: AppColors.primaryLight, shape: BoxShape.circle),
-            child: const Icon(Icons.notifications_none_rounded, color: AppColors.primary),
+            decoration: BoxDecoration(color: context.brand.accentContainer, shape: BoxShape.circle),
+            child: Icon(Icons.notifications_none_rounded, color: context.brand.accent),
           ),
         ],
       );
@@ -220,8 +221,8 @@ class _InviteChildCardState extends ConsumerState<_InviteChildCard> {
           Container(
             width: 48,
             height: 48,
-            decoration: const BoxDecoration(color: AppColors.primaryLight, shape: BoxShape.circle),
-            child: const Icon(Icons.family_restroom_rounded, color: AppColors.primary),
+            decoration: BoxDecoration(color: context.brand.accentContainer, shape: BoxShape.circle),
+            child: Icon(Icons.family_restroom_rounded, color: context.brand.accent),
           ),
           const SizedBox(height: 14),
           Text(
@@ -500,14 +501,14 @@ class _QuickSettleCard extends ConsumerWidget {
           Container(
             width: 36,
             height: 36,
-            decoration: const BoxDecoration(color: AppColors.primaryLight, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: context.brand.accentContainer, shape: BoxShape.circle),
             alignment: Alignment.center,
             child: Text(
               child.childName[0].toUpperCase(),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
-                color: AppColors.primary,
+                color: context.brand.accent,
               ),
             ),
           ),
@@ -534,7 +535,7 @@ class _QuickSettleCard extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: grade.gradeSource == 'calculator' ? AppColors.primaryLight : tierColorLight,
+              color: grade.gradeSource == 'calculator' ? context.brand.accentContainer : tierColorLight,
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
@@ -544,7 +545,7 @@ class _QuickSettleCard extends ConsumerWidget {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: grade.gradeSource == 'calculator' ? AppColors.primary : tierColor,
+                color: grade.gradeSource == 'calculator' ? context.brand.accent : tierColor,
               ),
             ),
           ),
@@ -627,13 +628,13 @@ class _ChildCardState extends State<_ChildCard> {
             children: [
               Container(
                 width: 36, height: 36,
-                decoration: const BoxDecoration(
-                    color: AppColors.primaryLight, shape: BoxShape.circle),
+                decoration: BoxDecoration(
+                    color: context.brand.accentContainer, shape: BoxShape.circle),
                 alignment: Alignment.center,
                 child: Text(
                   child.childName[0].toUpperCase(),
-                  style: const TextStyle(
-                      fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary),
+                  style: TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.w700, color: context.brand.accent),
                 ),
               ),
               const SizedBox(width: 10),
@@ -645,7 +646,7 @@ class _ChildCardState extends State<_ChildCard> {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                     color: latest.gradeSource == 'calculator'
-                        ? AppColors.primaryLight
+                        ? context.brand.accentContainer
                         : tierColorLight,
                     borderRadius: BorderRadius.circular(6)),
                 child: Text(
@@ -657,7 +658,7 @@ class _ChildCardState extends State<_ChildCard> {
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: latest.gradeSource == 'calculator'
-                          ? AppColors.primary
+                          ? context.brand.accent
                           : tierColor),
                 ),
               ),
@@ -689,12 +690,12 @@ class _ChildCardState extends State<_ChildCard> {
           ],
           Row(
             children: [
-              const Icon(Icons.school_outlined, size: 14, color: AppColors.primary),
+              Icon(Icons.school_outlined, size: 14, color: context.brand.accent),
               const SizedBox(width: 4),
               Text(
                 l10n.homeChildGrades(filteredAll.length),
-                style: const TextStyle(
-                    fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
+                style: TextStyle(
+                    fontSize: 12, fontWeight: FontWeight.w600, color: context.brand.accent),
               ),
               const SizedBox(width: 14),
               Icon(Icons.star_outline_rounded, size: 14,

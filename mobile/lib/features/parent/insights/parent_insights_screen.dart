@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/brand_colors.dart';
 import '../../../models/child_data.dart';
 import '../providers/children_provider.dart';
 import '../../../utils/format_utils.dart';
@@ -49,7 +50,7 @@ class _ParentInsightsScreenState extends ConsumerState<ParentInsightsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.parentInsightsTitle)),
       body: childrenAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator(color: AppColors.primary)),
+        loading: () => Center(child: CircularProgressIndicator(color: context.brand.accent)),
         error: (err, _) => Center(
           child: Padding(
             padding: const EdgeInsets.all(32),
@@ -131,16 +132,16 @@ class _ParentInsightsScreenState extends ConsumerState<ParentInsightsScreen> {
                               selected: activeIds.isEmpty,
                               onSelected: (_) => setState(() => _selectedChildIds.clear()),
                               selectedColor: AppColors.primary.withValues(alpha: 0.15),
-                              checkmarkColor: AppColors.primary,
+                              checkmarkColor: context.brand.accent,
                               labelStyle: TextStyle(
                                 fontWeight: FontWeight.w600,
                                 color: activeIds.isEmpty
-                                    ? AppColors.primary
+                                    ? context.brand.accent
                                     : theme.colorScheme.onSurfaceVariant,
                               ),
                               side: BorderSide(
                                 color: activeIds.isEmpty
-                                    ? AppColors.primary
+                                    ? context.brand.accent
                                     : theme.colorScheme.outlineVariant,
                               ),
                             ),
@@ -159,16 +160,16 @@ class _ParentInsightsScreenState extends ConsumerState<ParentInsightsScreen> {
                                   }
                                 }),
                                 selectedColor: AppColors.primary.withValues(alpha: 0.15),
-                                checkmarkColor: AppColors.primary,
+                                checkmarkColor: context.brand.accent,
                                 labelStyle: TextStyle(
                                   fontWeight: FontWeight.w600,
                                   color: activeIds.contains(c.childId)
-                                      ? AppColors.primary
+                                      ? context.brand.accent
                                       : theme.colorScheme.onSurfaceVariant,
                                 ),
                                 side: BorderSide(
                                   color: activeIds.contains(c.childId)
-                                      ? AppColors.primary
+                                      ? context.brand.accent
                                       : theme.colorScheme.outlineVariant,
                                 ),
                               ),
@@ -326,10 +327,10 @@ class _SettleNavigationCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: AppColors.primaryLight,
+                color: context.brand.accentContainer,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.payments_outlined, color: AppColors.primary, size: 20),
+              child: Icon(Icons.payments_outlined, color: context.brand.accent, size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -381,7 +382,7 @@ class _ActivityRow extends StatelessWidget {
     // A calculator entry is a whole report card: name it by its term and show
     // the term type, as the parent dashboard does (it has no single grade).
     final isReportCard = grade.gradeSource == 'calculator';
-    final accent = isReportCard ? AppColors.primary : tierColor;
+    final accent = isReportCard ? context.brand.accent : tierColor;
 
     return Container(
       decoration: BoxDecoration(

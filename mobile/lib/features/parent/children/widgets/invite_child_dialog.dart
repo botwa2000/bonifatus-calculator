@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../api/services/connection_service.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/usage/usage_service.dart';
 import '../../../../models/invite_code.dart';
 import '../../../../utils/invite_code.dart';
@@ -185,9 +186,9 @@ class _InviteChildDialogState extends State<_InviteChildDialog> {
                 ),
               )
             else if (_loading)
-              const SizedBox(
+              SizedBox(
                 height: 200,
-                child: Center(child: CircularProgressIndicator(color: AppColors.primary)),
+                child: Center(child: CircularProgressIndicator(color: context.brand.accent)),
               )
             else if (_failed || invite == null || url == null)
               SizedBox(
@@ -220,10 +221,10 @@ class _InviteChildDialogState extends State<_InviteChildDialog> {
                   child: SelectableText(
                     formatInviteCode(invite.code),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
-                      color: AppColors.primary,
+                      color: context.brand.accent,
                       letterSpacing: 2,
                       fontFeatures: [FontFeature.tabularFigures()],
                     ),
@@ -262,7 +263,7 @@ class _InviteChildDialogState extends State<_InviteChildDialog> {
                   icon: const Icon(Icons.link_rounded),
                   label: Text(l10n.inviteCopyLink),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.primary,
+                    foregroundColor: context.brand.accent,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   ),

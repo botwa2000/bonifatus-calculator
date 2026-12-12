@@ -3,7 +3,7 @@ import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/app_constants.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/brand_colors.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -104,7 +104,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       text: TextSpan(style: theme.textTheme.bodyMedium, children: [
                         TextSpan(text: l10n.registerAlreadyHaveAccount),
                         TextSpan(text: l10n.registerSignInLink,
-                          style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600)),
+                          style: TextStyle(color: context.brand.accent, fontWeight: FontWeight.w600)),
                       ]),
                     ),
                   ),
@@ -153,7 +153,7 @@ class _Dot extends StatelessWidget {
     margin: const EdgeInsets.symmetric(horizontal: 4),
     width: active ? 20 : 8, height: 8,
     decoration: BoxDecoration(
-      color: active ? AppColors.primary : Theme.of(context).colorScheme.outlineVariant,
+      color: active ? context.brand.accent : Theme.of(context).colorScheme.outlineVariant,
       borderRadius: BorderRadius.circular(4)),
   );
 }

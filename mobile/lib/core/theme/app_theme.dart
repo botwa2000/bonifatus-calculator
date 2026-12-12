@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app_colors.dart';
+import 'brand_colors.dart';
+
+export 'brand_colors.dart';
 
 /// The colours that differ between light and dark mode. Everything else in the theme
 /// is built once in [AppTheme._build], so both modes always define the same component
@@ -21,6 +24,7 @@ class _Palette {
     required this.shadow,
     required this.navElevation,
     required this.overlayStyle,
+    required this.brand,
   });
 
   final Brightness brightness;
@@ -36,6 +40,7 @@ class _Palette {
   final Color shadow;
   final double navElevation;
   final SystemUiOverlayStyle overlayStyle;
+  final BrandColors brand;
 }
 
 class AppTheme {
@@ -66,6 +71,7 @@ class AppTheme {
     shadow: AppColors.neutral200,
     navElevation: 8,
     overlayStyle: SystemUiOverlayStyle.dark,
+    brand: BrandColors.light,
   );
 
   static const _darkPalette = _Palette(
@@ -82,6 +88,7 @@ class AppTheme {
     shadow: Colors.black26,
     navElevation: 0,
     overlayStyle: SystemUiOverlayStyle.light,
+    brand: BrandColors.dark,
   );
 
   static ThemeData get light => _build(_lightPalette);
@@ -104,6 +111,8 @@ class AppTheme {
         error: AppColors.error,
         onError: AppColors.white,
         surface: p.surface,
+        primaryContainer: p.brand.accentContainer,
+        onPrimaryContainer: p.brand.accent,
       ),
       // Light mode keeps Material's default text colour; dark mode sets its own.
       textTheme: p.brightness == Brightness.dark
@@ -117,6 +126,7 @@ class AppTheme {
     final radius12 = BorderRadius.circular(12);
 
     return base.copyWith(
+      extensions: [p.brand],
       scaffoldBackgroundColor: p.background,
       appBarTheme: AppBarTheme(
         backgroundColor: p.surface,
@@ -129,7 +139,7 @@ class AppTheme {
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: p.surface,
-        selectedItemColor: AppColors.primary,
+        selectedItemColor: p.brand.accent,
         unselectedItemColor: p.textMuted,
         elevation: p.navElevation,
         type: BottomNavigationBarType.fixed,
@@ -152,7 +162,7 @@ class AppTheme {
             OutlineInputBorder(borderRadius: radius12, borderSide: BorderSide(color: p.border)),
         focusedBorder: OutlineInputBorder(
           borderRadius: radius12,
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+          borderSide: BorderSide(color: p.brand.accent, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: radius12,
@@ -174,16 +184,16 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: p.brand.accent,
           minimumSize: const Size(double.infinity, 48),
-          side: const BorderSide(color: AppColors.primary),
+          side: BorderSide(color: p.brand.accent),
           shape: RoundedRectangleBorder(borderRadius: radius12),
           textStyle: t.labelLarge,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.primary,
+          foregroundColor: p.brand.accent,
           textStyle: t.labelLarge,
         ),
       ),

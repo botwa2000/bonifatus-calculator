@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/review/review_prompt.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/providers/theme_mode_provider.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../auth/providers/auth_provider.dart';
@@ -239,8 +240,8 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
           trailing: Switch(
             value: _biometricEnabled,
             onChanged: _toggleBiometric,
-            activeThumbColor: AppColors.primary,
-            activeTrackColor: AppColors.primaryLight,
+            activeThumbColor: context.brand.accent,
+            activeTrackColor: context.brand.accentContainer,
           ),
           onTap: () => _toggleBiometric(!_biometricEnabled),
         ),
@@ -299,7 +300,7 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
                               decoration: BoxDecoration(color: factor.color, shape: BoxShape.circle)),
                           title: Text(label, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: cs.onSurface)),
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                            Text('${localizeDecimal(factor.multiplier.toString(), Localizations.localeOf(context).languageCode)}x', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.primary)),
+                            Text('${localizeDecimal(factor.multiplier.toString(), Localizations.localeOf(context).languageCode)}x', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: context.brand.accent)),
                             const SizedBox(width: 8),
                             InkWell(
                               onTap: () => _showMultiplierSheet(i, factor, l10n, onSaved: () => setSheetState(() {})),
@@ -346,7 +347,7 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
                 ListTile(
                   leading: const Text('🌐', style: TextStyle(fontSize: 22)),
                   title: Text(l10n.settingsLanguageAutoSystem, style: TextStyle(color: cs.onSurface)),
-                  trailing: current == null ? Icon(Icons.check_rounded, color: AppColors.primary) : null,
+                  trailing: current == null ? Icon(Icons.check_rounded, color: context.brand.accent) : null,
                   onTap: () {
                     ref.read(localeProvider.notifier).setLocale(null);
                     Navigator.of(ctx).pop();
@@ -357,7 +358,7 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
                   leading: Text(lang.flag, style: const TextStyle(fontSize: 22)),
                   title: Text(lang.name, style: TextStyle(color: cs.onSurface)),
                   trailing: current?.languageCode == lang.code
-                      ? const Icon(Icons.check_rounded, color: AppColors.primary)
+                      ? Icon(Icons.check_rounded, color: context.brand.accent)
                       : null,
                   onTap: () {
                     ref.read(localeProvider.notifier).setLocale(Locale(lang.code));
@@ -696,7 +697,7 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
                     decoration: BoxDecoration(color: cs.outlineVariant, borderRadius: BorderRadius.circular(2)))),
               Row(children: [
                 Container(width: 52, height: 52,
-                  decoration: const BoxDecoration(color: AppColors.primaryLight, shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: context.brand.accentContainer, shape: BoxShape.circle),
                   alignment: Alignment.center,
                   child: const Text('🎓', style: TextStyle(fontSize: 26))),
                 const SizedBox(width: 14),
@@ -751,9 +752,9 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
 
     return profilesAsync.when(
       loading: () => _Card(children: [
-        const Padding(
+        Padding(
           padding: EdgeInsets.all(24),
-          child: Center(child: CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2)),
+          child: Center(child: CircularProgressIndicator(color: context.brand.accent, strokeWidth: 2)),
         ),
       ]),
       error: (_, __) => _Card(children: [
@@ -830,10 +831,10 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
       collapsedShape: const Border(),
       leading: CircleAvatar(
         radius: 20,
-        backgroundColor: AppColors.primaryLight,
+        backgroundColor: context.brand.accentContainer,
         child: Text(
           profile.childName.isNotEmpty ? profile.childName[0].toUpperCase() : '?',
-          style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 16),
+          style: TextStyle(color: context.brand.accent, fontWeight: FontWeight.w700, fontSize: 16),
         ),
       ),
       title: Text(profile.childName, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: cs.onSurface)),
