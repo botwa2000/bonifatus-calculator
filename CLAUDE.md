@@ -38,7 +38,7 @@ Run all steps in order. Screenshot every state transition.
 
 1. **Fresh login**: email + password → verify home screen, correct user name
 2. **Logout**: Settings → Log Out → verify login screen appears
-3. **Kill + reopen**: `adb shell am force-stop com.bonifatus.app` then relaunch → must show login screen, NOT dashboard (proves token was cleared)
+3. **Kill + reopen**: `adb shell am force-stop com.bonifatus.app` then relaunch → after a logout it must show the trial home with no account data (B12 trial mode), NOT the login screen and NOT the signed-in dashboard (proves the token was cleared). A signed-in user who was not logged out stays signed in after kill + reopen only while the token is still valid. Confirm with a screenshot: a UIAutomator dump can be stale during startup
 4. **Inactivity**: reduce timeout to 1 min in code, wait → verify auto-logout fires
 5. **Biometric** (if changed): enroll fingerprint in emulator Extended Controls, enable in Settings, logout, reopen → biometric button must appear on login screen
 
