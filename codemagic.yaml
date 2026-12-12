@@ -18,9 +18,16 @@ workflows:
         APP_LINK: "https://bonifatus.com/de/app/zeugnis-eintragen"
         BUNDLE_ID: "dev.bonifatus.gradecalc"
       flutter: stable
+      # ML Kit ships no arm64-simulator slice, so the simulator app is x86_64 (Rosetta).
+      # Xcode 27 builds no x86_64 simulator code; Xcode 26.6 still does.
+      xcode: 26.6
     scripts:
       - name: Boot an iPhone simulator
         script: |
+          mkdir -p $FLUTTER_APP_DIR/screenshots
+          exec > >(tee $FLUTTER_APP_DIR/screenshots/simulator_boot.log) 2>&1
+          xcodebuild -version
+          /usr/bin/pgrep -q oahd && echo "Rosetta running" || echo "Rosetta not running"
           SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for r,l in d.items() if 'iOS' in r for x in l if x['name'].startswith('iPhone')];print(sorted(c,key=lambda x:x['name'])[-1]['udid'])")
           echo "SIM=$SIM" >> $CM_ENV
           xcrun simctl boot "$SIM" || true
