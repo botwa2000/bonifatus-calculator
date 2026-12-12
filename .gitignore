@@ -93,3 +93,11 @@ client_secret_*.json
 # Internal growth plan, never committed
 docs/GROWTH-PLAN.md
 docs/PROMPT-*.md
+
+# Social content: generated images/videos and their generator scripts stay local
+# (already-tracked files are unaffected until untracked with `git rm --cached`)
+/docs/social-content/
+/scripts/make-social-assets.ts
+/scripts/make-social-video.ts
+/scripts/social/
+/test-results/.last-run.json
