@@ -1,0 +1,66 @@
+name: iOS — simulator check (manual)
+
+# Runs the Codemagic ios-sim-check workflow (trial flow + report-day app link on an
+# iPhone simulator) and attaches its screenshots to this run as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch Codemagic builds'
+        required: true
+        default: 'main'
+        type: string
+
+jobs:
+  sim-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330  # the free Codemagic M2 queue alone can take 2h+
+    steps:
+      - name: Trigger Codemagic ios-sim-check
+        env:
+          CM_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
+          CM_APP_ID: ${{ secrets.BONIFATUS_CODEMAGIC_APP_ID }}
+          MOBILE_APP_SECRET: ${{ secrets.MOBILE_APP_SECRET }}
+        run: |
+          payload=$(jq -n --arg appId "$CM_APP_ID" --arg branch "${{ inputs.branch }}" \
+            --arg mobileSecret "$MOBILE_APP_SECRET" \
+            '{appId: $appId, workflowId: "ios-sim-check", branch: $branch,
+              environment: {variables: {MOBILE_APP_SECRET: $mobileSecret}}}')
+          resp=$(curl -s -w "\n%{http_code}" -X POST -H "x-auth-token: $CM_TOKEN" \
+            -H "Content-Type: application/json" -d "$payload" https://api.codemagic.io/builds)
+          code=$(echo "$resp" | tail -n1); body=$(echo "$resp" | sed '$d')
+          echo "HTTP $code -- $body"
+          [ "$code" -ge 200 ] && [ "$code" -lt 300 ] || { echo "::error::Codemagic trigger failed"; exit 1; }
+          echo "BUILD_ID=$(echo "$body" | jq -r '.buildId')" >> "$GITHUB_ENV"
+      - name: Wait for Codemagic build
+        env:
+          CM_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
+        run: |
+          while true; do
+            status=$(curl -s -H "x-auth-token: $CM_TOKEN" "https://api.codemagic.io/builds/$BUILD_ID" | jq -r '.build.status')
+            echo "$(date -u +%H:%M:%S) Codemagic build $BUILD_ID: $status"
+            case "$status" in
+              finished|failed|canceled|timeout|skipped|warning) echo "CM_STATUS=$status" >> "$GITHUB_ENV"; break ;;
+            esac
+            sleep 60
+          done
+      - name: Download screenshots
+        env:
+          CM_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
+        run: |
+          mkdir -p sim-check
+          curl -s -H "x-auth-token: $CM_TOKEN" "https://api.codemagic.io/builds/$BUILD_ID" \
+            | jq -r '.build.artefacts[]? | "\(.name)\t\(.url)"' | while IFS=$'\t' read -r name url; do
+              echo "artifact: $name"
+              curl -sL -H "x-auth-token: $CM_TOKEN" -o "sim-check/$name" "$url"
+            done
+          ls -la sim-check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-sim-check
+          path: sim-check/
+          if-no-files-found: warn
+      - name: Result
+        run: |
+          echo "Codemagic: $CM_STATUS"
+          [ "$CM_STATUS" = "finished" ]

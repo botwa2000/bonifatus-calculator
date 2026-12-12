@@ -1,4 +1,68 @@
 workflows:
+  # — iOS simulator release check — manual only ——————————————————
+  # Triggered by .github/workflows/ios-sim-check.yml. Fresh install on an iPhone
+  # simulator: integration_test/trial_flow_test.dart (trial mode, B12), then the
+  # report-day app link (B8b) opened cold and warm with simctl. All screenshots are
+  # artifacts; the build fails if the test failed (after the link screenshots).
+  ios-sim-check:
+    name: Bonifatus iOS — simulator check
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    triggering:
+      events: []
+    environment:
+      groups:
+        - bonifatus
+      vars:
+        FLUTTER_APP_DIR: "mobile"
+        APP_LINK: "https://bonifatus.com/de/app/zeugnis-eintragen"
+        BUNDLE_ID: "dev.bonifatus.gradecalc"
+      flutter: stable
+    scripts:
+      - name: Boot an iPhone simulator
+        script: |
+          SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for r,l in d.items() if 'iOS' in r for x in l if x['name'].startswith('iPhone')];print(sorted(c,key=lambda x:x['name'])[-1]['udid'])")
+          echo "SIM=$SIM" >> $CM_ENV
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl list devices | grep "$SIM"
+      - name: Trial flow (integration test)
+        script: |
+          cd $FLUTTER_APP_DIR
+          flutter pub get
+          mkdir -p screenshots
+          set +e
+          flutter drive -d "$SIM" \
+            --driver=test_driver/integration_test.dart \
+            --target=integration_test/trial_flow_test.dart \
+            --dart-define=MOBILE_APP_SECRET="${MOBILE_APP_SECRET}" 2>&1 | tee screenshots/flutter_drive.log
+          echo "${PIPESTATUS[0]}" > screenshots/drive_exit_code.txt
+          exit 0
+      - name: Restart survives, then report-day link cold and warm
+        script: |
+          cd $FLUTTER_APP_DIR/screenshots
+          snap() { sleep "$2"; xcrun simctl io "$SIM" screenshot "$1.png"; }
+          xcrun simctl listapps "$SIM" | grep -q "$BUNDLE_ID" && echo "app installed" || echo "APP NOT INSTALLED"
+          xcrun simctl terminate "$SIM" "$BUNDLE_ID" || true
+          xcrun simctl launch "$SIM" "$BUNDLE_ID"
+          snap 08_relaunch_grade_kept 12
+          xcrun simctl terminate "$SIM" "$BUNDLE_ID" || true
+          xcrun simctl openurl "$SIM" "$APP_LINK"
+          snap 09_app_link_cold 12
+          xcrun simctl launch "$SIM" "$BUNDLE_ID"
+          sleep 4
+          xcrun simctl openurl "$SIM" "$APP_LINK"
+          snap 10_app_link_warm 8
+          xcrun simctl spawn "$SIM" log show --last 3m --predicate 'process == "swcd"' > swcd.log 2>&1 || true
+          ls -la
+      - name: Fail if the trial test failed
+        script: |
+          code=$(cat $FLUTTER_APP_DIR/screenshots/drive_exit_code.txt)
+          echo "flutter drive exit code: $code"
+          [ "$code" = "0" ]
+    artifacts:
+      - mobile/screenshots/**
+
   # — Flutter iOS release — manual only ————————————————————————
   # Triggered by the GitHub Actions ios-trigger job via the Codemagic API.
   # CM_CERTIFICATE_PRIVATE_KEY is injected at trigger time from the GitHub
