@@ -2,10 +2,14 @@
 // a fresh install opens in trial mode (B12), a grade entered without an account is
 // saved on the device, and the trial home offers an account. Screenshots of every
 // step are written by test_driver/integration_test.dart.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
+import 'package:bonifatus_mobile/features/student/providers/calculator_config_provider.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import 'package:bonifatus_mobile/main.dart' as app;
 
@@ -33,6 +37,11 @@ void main() {
 
   testWidgets('fresh install: trial mode, grade saved on the device', (tester) async {
     app.main();
+    // Android renders to a texture the screenshot API cannot read; switch once.
+    if (Platform.isAndroid) {
+      await tester.pump();
+      await binding.convertFlutterSurfaceToImage();
+    }
 
     // First launch: the short walkthrough, then the trial home.
     await waitFor(tester, find.byKey(const Key('onboarding-sign-in')), timeout: const Duration(seconds: 60));
@@ -62,19 +71,32 @@ void main() {
     await tester.tap(chips.first);
     await tester.pump(const Duration(seconds: 1));
 
-    // Best grade of whichever grading system the trial uses.
-    for (final g in ['1', 'A', '15', '6', '10']) {
-      final f = find.text(g);
-      if (f.evaluate().isNotEmpty) {
-        await tester.tap(f.first);
-        break;
-      }
+    // The best grade of the grading system the capture screen uses: small systems
+    // show grade chips, large ones a text field. Chips are looked for only below
+    // the subject row (book icon), never in the class-level row above it.
+    final container = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+    final system = container.read(calculatorConfigProvider).value!.defaultGradingSystem;
+    final best = system.gradeDefinitions
+        .reduce((a, b) => (a.normalized100 ?? 0) >= (b.normalized100 ?? 0) ? a : b)
+        .grade;
+    final gradeField = find.byWidgetPredicate((w) =>
+        w is TextField && w.decoration?.labelText == l10n.captureGradeLabel);
+    if (gradeField.evaluate().isNotEmpty) {
+      await tester.enterText(gradeField, best);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+    } else {
+      final subjectY = tester.getCenter(find.byIcon(Icons.book_outlined).first).dy;
+      final chip = find.text(best).evaluate().firstWhere(
+          (e) => tester.getCenter(find.byWidget(e.widget)).dy > subjectY);
+      await tester.tap(find.byWidget(chip.widget));
     }
     await tester.pump(const Duration(milliseconds: 500));
     await shot(tester, '05_grade_entered');
 
+    // Saving returns to the trial home, whose week count now holds the grade
+    // (stored on the device: there is no account).
     await tester.tap(find.text(l10n.captureSaveAll(1)));
-    await waitFor(tester, find.byKey(const Key('trial-saved-snackbar')));
+    await waitFor(tester, find.text(l10n.studentNotesCount(1)));
     await shot(tester, '06_saved_on_device');
 
     // The trial home keeps offering an account.
