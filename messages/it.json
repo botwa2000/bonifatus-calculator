@@ -641,6 +641,7 @@
     "settled": "Saldato",
     "totalValue": "valore totale",
     "payoutCash": "Contanti / Offline",
+    "payoutMethodLabel": "Metodo di pagamento",
     "payoutCashDesc": "Salda di persona con paghetta o un premio.",
     "payoutBank": "Bonifico bancario",
     "payoutBankDesc": "Trasferisci sul conto bancario di tuo figlio.",

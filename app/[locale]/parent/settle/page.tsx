@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
 import type { SettlementPackage } from '@/lib/db/queries/settlements'
 import { settlementPackageLabel } from '@/lib/settlement-label'
+import { resolveLocalized } from '@/lib/i18n'
 
 type PeriodUnit = 'weekly' | 'monthly' | 'quarterly'
 type PackageTypeFilter = 'all' | 'report_card' | 'grade_period'
@@ -43,6 +44,11 @@ export default function SettlePage() {
   const tc = useTranslations('common')
   const tCalc = useTranslations('calculator')
   const locale = useLocale()
+  /** A stored payout method ('cash', 'bank', …) in the page language; unknown keys as-is. */
+  const methodLabel = (method: string) => {
+    const m = METHODS.find(({ key }) => key === method)
+    return m ? t(m.labelKey) : method
+  }
   const labelOf = (pkg: SettlementPackage) => settlementPackageLabel(pkg, locale, tCalc)
 
   const [activeTab, setActiveTab] = useState<'pending' | 'history'>('pending')
@@ -405,7 +411,8 @@ export default function SettlePage() {
                           >
                             <div className="min-w-0">
                               <span className="font-medium text-neutral-900 dark:text-white">
-                                {item.subjectName ?? '—'}
+                                {resolveLocalized(item.subjectNames ?? item.subjectName, locale) ||
+                                  '—'}
                               </span>
                               {item.gradeValue && (
                                 <span
@@ -481,7 +488,7 @@ export default function SettlePage() {
                               : t('packageTypeGradePeriod')}
                           </Badge>
                         )}
-                        <span className="capitalize">{s.method}</span>
+                        <span>{methodLabel(s.method)}</span>
                         <span>{formatDate(s.createdAt)}</span>
                       </div>
                     </div>
@@ -523,7 +530,7 @@ export default function SettlePage() {
             {/* Method selector */}
             <div>
               <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-2 uppercase tracking-wide">
-                {t('payoutCash').split(' ')[0]}…
+                {t('payoutMethodLabel')}
               </p>
               <div className="grid grid-cols-1 gap-2">
                 {METHODS.map(({ key, labelKey }) => (

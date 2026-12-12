@@ -641,6 +641,7 @@
     "settled": "Réglé",
     "totalValue": "valeur totale",
     "payoutCash": "Espèces / Hors ligne",
+    "payoutMethodLabel": "Mode de versement",
     "payoutCashDesc": "Régler en personne avec de l'argent de poche ou un cadeau.",
     "payoutBank": "Virement bancaire",
     "payoutBankDesc": "Virer sur le compte bancaire de votre enfant.",

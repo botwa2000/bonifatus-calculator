@@ -641,6 +641,7 @@
     "settled": "Settled",
     "totalValue": "total value",
     "payoutCash": "Cash / Offline",
+    "payoutMethodLabel": "Payout method",
     "payoutCashDesc": "Settle in person with pocket money or a treat.",
     "payoutBank": "Bank Transfer",
     "payoutBankDesc": "Transfer to your child's bank account.",

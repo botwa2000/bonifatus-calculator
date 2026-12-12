@@ -641,6 +641,7 @@
     "settled": "Abgerechnet",
     "totalValue": "Gesamtwert",
     "payoutCash": "Bargeld / Offline",
+    "payoutMethodLabel": "Auszahlungsart",
     "payoutCashDesc": "Persönlich mit Taschengeld oder einer Belohnung abrechnen.",
     "payoutBank": "Banküberweisung",
     "payoutBankDesc": "Auf das Bankkonto deines Kindes überweisen.",

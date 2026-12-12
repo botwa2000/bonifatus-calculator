@@ -641,6 +641,7 @@
     "settled": "Liquidado",
     "totalValue": "valor total",
     "payoutCash": "Efectivo / Offline",
+    "payoutMethodLabel": "Método de pago",
     "payoutCashDesc": "Liquida en persona con mesada o un premio.",
     "payoutBank": "Transferencia bancaria",
     "payoutBankDesc": "Transfiere a la cuenta bancaria de tu hijo/a.",
