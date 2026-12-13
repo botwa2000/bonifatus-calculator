@@ -11,11 +11,15 @@ class GradeDefinition {
   final String grade;
   final double? normalized100;
   final String? qualityTier;
+  /// Lowest percentage of this grade's band, on percentage scales (grade_definitions
+  /// min_percent): a typed percentage takes the tier of the grade whose band holds it.
+  final double? minPercent;
 
   const GradeDefinition({
     required this.grade,
     this.normalized100,
     this.qualityTier,
+    this.minPercent,
   });
 
   factory GradeDefinition.fromJson(Map<String, dynamic> json) {
@@ -23,6 +27,7 @@ class GradeDefinition {
       grade: (json['grade'] ?? '').toString(),
       normalized100: (json['normalized_100'] as num?)?.toDouble(),
       qualityTier: json['quality_tier'] as String?,
+      minPercent: (json['min_percent'] as num?)?.toDouble(),
     );
   }
 }
@@ -119,13 +124,50 @@ class GradingSystem {
     return values;
   }
 
+  static const _tiers = {'best', 'second', 'third', 'below'};
+
+  /// The number a percentage input stands for, or null when it is none from 0 to 100.
+  static double? percentValue(String input) {
+    final cleaned = input
+        .trim()
+        .replaceFirst(',', '.')
+        .replaceFirstMapped(RegExp(r'^0+([1-9])'), (m) => m[1]!);
+    final m = _number.firstMatch(cleaned);
+    if (m == null) return null;
+    final value = double.parse(m[1]!);
+    return value >= 0 && value <= 100 ? value : null;
+  }
+
+  /// Tier of a percentage by the system's bands; null when the system has none.
+  String? tierForPercent(double value) {
+    GradeDefinition? found;
+    for (final d in gradeDefinitions) {
+      final min = d.minPercent;
+      if (min == null || !_tiers.contains(d.qualityTier) || min > value) continue;
+      if (found == null || min > found.minPercent!) found = d;
+    }
+    return found?.qualityTier;
+  }
+
+  /// The grade's quality tier (best / second / third / below), which sets its bonus.
+  ///
+  /// Mirrors deriveTier in lib/calculator/tier.ts, which the server scores with: keep
+  /// both in step. A grade the system names has the tier of its definition. On a
+  /// percentage scale a number from 0 to 100 is scored by value bands: each grade covers
+  /// from its min_percent up to the next better grade's, and the number takes the tier of
+  /// the grade whose band holds it.
   String deriveTier(String grade) {
     if (gradeDefinitions.isNotEmpty) {
       final cleaned = grade.trim();
       final def = gradeDefinitions.where(
         (d) => d.grade.toLowerCase() == cleaned.toLowerCase(),
       ).firstOrNull;
-      return def?.qualityTier ?? 'below';
+      if (def != null) return def.qualityTier ?? 'below';
+      if (scaleType == 'percentage') {
+        final value = percentValue(grade);
+        if (value != null) return tierForPercent(value) ?? 'below';
+      }
+      return 'below';
     }
     // Numeric fallback
     final value = double.tryParse(grade);

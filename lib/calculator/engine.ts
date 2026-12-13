@@ -1,6 +1,7 @@
 import type { InferSelectModel } from 'drizzle-orm'
 import type { gradingSystems } from '@/drizzle/schema/grades'
 import type { bonusFactorDefaults, userBonusFactors } from '@/drizzle/schema/bonuses'
+import { deriveTier, type GradeTier } from './tier'
 
 type GradingSystemRow = InferSelectModel<typeof gradingSystems>
 type BonusFactor = InferSelectModel<typeof bonusFactorDefaults>
@@ -35,7 +36,7 @@ export type CalculatorSubjectResult = {
   rawGrade: string
   numericValue: number
   normalized: number
-  tier: 'best' | 'second' | 'third' | 'below'
+  tier: GradeTier
   weight: number
   bonus: number
 }
@@ -123,14 +124,6 @@ function resolveNumericValue(system: GradingSystemRow, grade: string): number {
   // Fallback: try parsing as number directly
   const num = Number(cleaned)
   return Number.isNaN(num) ? 0 : num
-}
-
-function deriveTier(system: GradingSystemRow, grade: string): CalculatorSubjectResult['tier'] {
-  const cleaned = cleanGradeInput(grade)
-  const defs = (system.gradeDefinitions || []) as Array<{ grade?: string; quality_tier?: string }>
-  const def = defs.find((g) => g.grade?.toLowerCase() === cleaned.toLowerCase())
-  if (def?.quality_tier) return def.quality_tier as CalculatorSubjectResult['tier']
-  return 'below'
 }
 
 function gradeFactorForTier(

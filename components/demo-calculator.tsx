@@ -6,12 +6,14 @@ import { resolveLocalized } from '@/lib/i18n'
 import { useRouter } from '@/i18n/navigation'
 import { Button, Select, Accordion, FormField, Tooltip, SubjectCombobox } from '@/components/ui'
 import { formatSecondaryAverage } from '@/lib/utils/grade-helpers'
+import { deriveTier } from '@/lib/calculator/tier'
 
 type GradeDefinition = {
   grade?: string
   normalized_100?: number
   numeric_value?: number
   quality_tier?: string
+  min_percent?: number
 }
 
 type GradingSystem = {
@@ -101,28 +103,21 @@ function cleanGradeInput(grade: string): string {
   return grade.trim().replace(/^0+([1-9])/, '$1')
 }
 
-function deriveTierFromDefinitions(system: GradingSystem, grade: string) {
-  const cleaned = cleanGradeInput(grade)
-  const def = system.gradeDefinitions?.find(
-    (g) => (g.grade ?? '').toLowerCase() === cleaned.toLowerCase()
-  )
-  if (def?.quality_tier) return def.quality_tier
-  return 'below'
-}
-
 function normalizeGrade(system: GradingSystem, grade: string) {
   if (!grade) return 0
   const cleaned = cleanGradeInput(grade)
+  // A named grade first, as the engine does: a letter on a percentage scale ("A") has
+  // its own value, it is not "not a number".
+  const def = system.gradeDefinitions?.find(
+    (g) => (g.grade ?? '').toLowerCase() === cleaned.toLowerCase()
+  )
+  if (def?.normalized_100 != null) return Number(def.normalized_100)
+
   if (system.scaleType === 'percentage') {
     const val = Number(cleaned)
     if (Number.isNaN(val)) return 0
     return Math.min(Math.max(val, 0), 100)
   }
-
-  const def = system.gradeDefinitions?.find(
-    (g) => (g.grade ?? '').toLowerCase() === cleaned.toLowerCase()
-  )
-  if (def?.normalized_100 != null) return Number(def.normalized_100)
 
   return 0
 }
@@ -176,7 +171,7 @@ function calculateBonus(
 
   const breakdown = graded.map((subject) => {
     const normalized = normalizeGrade(system, subject.grade)
-    const tier = deriveTierFromDefinitions(system, subject.grade)
+    const tier = deriveTier(system, subject.grade)
     const gradeFactor = getGradeFactor(tier)
     const weight = Number(subject.weight) || 1
 

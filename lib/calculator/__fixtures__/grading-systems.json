@@ -1,0 +1,1237 @@
+[
+  {
+    "code": "AT_1_5",
+    "scaleType": "numeric",
+    "bestIsHighest": false,
+    "minValue": 1,
+    "maxValue": 5,
+    "gradeDefinitions": [
+      {
+        "grade": "1",
+        "quality_tier": "best",
+        "numeric_value": 1,
+        "normalized_100": 100
+      },
+      {
+        "grade": "2",
+        "quality_tier": "second",
+        "numeric_value": 2,
+        "normalized_100": 75
+      },
+      {
+        "grade": "3",
+        "quality_tier": "third",
+        "numeric_value": 3,
+        "normalized_100": 50
+      },
+      {
+        "grade": "4",
+        "quality_tier": "below",
+        "numeric_value": 4,
+        "normalized_100": 25
+      },
+      {
+        "grade": "5",
+        "quality_tier": "below",
+        "numeric_value": 5,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "AU_A_E",
+    "scaleType": "letter",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 100,
+    "gradeDefinitions": [
+      {
+        "grade": "A",
+        "quality_tier": "best",
+        "numeric_value": 100,
+        "normalized_100": 100
+      },
+      {
+        "grade": "B",
+        "quality_tier": "second",
+        "numeric_value": 80,
+        "normalized_100": 80
+      },
+      {
+        "grade": "C",
+        "quality_tier": "third",
+        "numeric_value": 60,
+        "normalized_100": 60
+      },
+      {
+        "grade": "D",
+        "quality_tier": "below",
+        "numeric_value": 40,
+        "normalized_100": 40
+      },
+      {
+        "grade": "E",
+        "quality_tier": "below",
+        "numeric_value": 20,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "BR_0_10",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 10,
+    "gradeDefinitions": [
+      {
+        "grade": "10",
+        "quality_tier": "best",
+        "numeric_value": 10,
+        "normalized_100": 100
+      },
+      {
+        "grade": "9",
+        "quality_tier": "best",
+        "numeric_value": 9,
+        "normalized_100": 90
+      },
+      {
+        "grade": "8",
+        "quality_tier": "second",
+        "numeric_value": 8,
+        "normalized_100": 80
+      },
+      {
+        "grade": "7",
+        "quality_tier": "second",
+        "numeric_value": 7,
+        "normalized_100": 70
+      },
+      {
+        "grade": "6",
+        "quality_tier": "third",
+        "numeric_value": 6,
+        "normalized_100": 60
+      },
+      {
+        "grade": "5",
+        "quality_tier": "below",
+        "numeric_value": 5,
+        "normalized_100": 50
+      },
+      {
+        "grade": "4",
+        "quality_tier": "below",
+        "numeric_value": 4,
+        "normalized_100": 40
+      },
+      {
+        "grade": "3",
+        "quality_tier": "below",
+        "numeric_value": 3,
+        "normalized_100": 30
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 20
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 10
+      },
+      {
+        "grade": "0",
+        "quality_tier": "below",
+        "numeric_value": 0,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "CA_PERCENT",
+    "scaleType": "percentage",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 100,
+    "gradeDefinitions": [
+      {
+        "grade": "A+",
+        "quality_tier": "best",
+        "numeric_value": 95,
+        "normalized_100": 95,
+        "min_percent": 90
+      },
+      {
+        "grade": "A",
+        "quality_tier": "best",
+        "numeric_value": 87,
+        "normalized_100": 87,
+        "min_percent": 85
+      },
+      {
+        "grade": "A-",
+        "quality_tier": "best",
+        "numeric_value": 82,
+        "normalized_100": 82,
+        "min_percent": 80
+      },
+      {
+        "grade": "B+",
+        "quality_tier": "second",
+        "numeric_value": 78,
+        "normalized_100": 78,
+        "min_percent": 77
+      },
+      {
+        "grade": "B",
+        "quality_tier": "second",
+        "numeric_value": 73,
+        "normalized_100": 73,
+        "min_percent": 73
+      },
+      {
+        "grade": "B-",
+        "quality_tier": "second",
+        "numeric_value": 68,
+        "normalized_100": 68,
+        "min_percent": 70
+      },
+      {
+        "grade": "C+",
+        "quality_tier": "third",
+        "numeric_value": 63,
+        "normalized_100": 63,
+        "min_percent": 67
+      },
+      {
+        "grade": "C",
+        "quality_tier": "third",
+        "numeric_value": 58,
+        "normalized_100": 58,
+        "min_percent": 63
+      },
+      {
+        "grade": "C-",
+        "quality_tier": "third",
+        "numeric_value": 53,
+        "normalized_100": 53,
+        "min_percent": 60
+      },
+      {
+        "grade": "D",
+        "quality_tier": "below",
+        "numeric_value": 50,
+        "normalized_100": 50,
+        "min_percent": 50
+      },
+      {
+        "grade": "F",
+        "quality_tier": "below",
+        "numeric_value": 25,
+        "normalized_100": 0,
+        "min_percent": 0
+      }
+    ]
+  },
+  {
+    "code": "CH_6_1",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 1,
+    "maxValue": 6,
+    "gradeDefinitions": [
+      {
+        "grade": "6",
+        "quality_tier": "best",
+        "numeric_value": 6,
+        "normalized_100": 100
+      },
+      {
+        "grade": "5.5",
+        "quality_tier": "best",
+        "numeric_value": 5.5,
+        "normalized_100": 90
+      },
+      {
+        "grade": "5",
+        "quality_tier": "second",
+        "numeric_value": 5,
+        "normalized_100": 80
+      },
+      {
+        "grade": "4.5",
+        "quality_tier": "second",
+        "numeric_value": 4.5,
+        "normalized_100": 70
+      },
+      {
+        "grade": "4",
+        "quality_tier": "third",
+        "numeric_value": 4,
+        "normalized_100": 60
+      },
+      {
+        "grade": "3.5",
+        "quality_tier": "below",
+        "numeric_value": 3.5,
+        "normalized_100": 50
+      },
+      {
+        "grade": "3",
+        "quality_tier": "below",
+        "numeric_value": 3,
+        "normalized_100": 40
+      },
+      {
+        "grade": "2.5",
+        "quality_tier": "below",
+        "numeric_value": 2.5,
+        "normalized_100": 30
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 20
+      },
+      {
+        "grade": "1.5",
+        "quality_tier": "below",
+        "numeric_value": 1.5,
+        "normalized_100": 10
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "DE_1_6",
+    "scaleType": "numeric",
+    "bestIsHighest": false,
+    "minValue": 1,
+    "maxValue": 6,
+    "gradeDefinitions": [
+      {
+        "grade": "1",
+        "quality_tier": "best",
+        "numeric_value": 1,
+        "normalized_100": 100
+      },
+      {
+        "grade": "1-",
+        "quality_tier": "best",
+        "numeric_value": 1.3,
+        "normalized_100": 94
+      },
+      {
+        "grade": "2+",
+        "quality_tier": "second",
+        "numeric_value": 1.7,
+        "normalized_100": 88
+      },
+      {
+        "grade": "2",
+        "quality_tier": "second",
+        "numeric_value": 2,
+        "normalized_100": 83
+      },
+      {
+        "grade": "2-",
+        "quality_tier": "second",
+        "numeric_value": 2.3,
+        "normalized_100": 78
+      },
+      {
+        "grade": "3+",
+        "quality_tier": "third",
+        "numeric_value": 2.7,
+        "normalized_100": 72
+      },
+      {
+        "grade": "3",
+        "quality_tier": "third",
+        "numeric_value": 3,
+        "normalized_100": 67
+      },
+      {
+        "grade": "3-",
+        "quality_tier": "third",
+        "numeric_value": 3.3,
+        "normalized_100": 61
+      },
+      {
+        "grade": "4+",
+        "quality_tier": "below",
+        "numeric_value": 3.7,
+        "normalized_100": 55
+      },
+      {
+        "grade": "4",
+        "quality_tier": "below",
+        "numeric_value": 4,
+        "normalized_100": 50
+      },
+      {
+        "grade": "4-",
+        "quality_tier": "below",
+        "numeric_value": 4.3,
+        "normalized_100": 44
+      },
+      {
+        "grade": "5+",
+        "quality_tier": "below",
+        "numeric_value": 4.7,
+        "normalized_100": 33
+      },
+      {
+        "grade": "5",
+        "quality_tier": "below",
+        "numeric_value": 5,
+        "normalized_100": 20
+      },
+      {
+        "grade": "5-",
+        "quality_tier": "below",
+        "numeric_value": 5.3,
+        "normalized_100": 10
+      },
+      {
+        "grade": "6",
+        "quality_tier": "below",
+        "numeric_value": 6,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "DE_GYMNASIUM",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 15,
+    "gradeDefinitions": [
+      {
+        "grade": "15",
+        "quality_tier": "best",
+        "numeric_value": 15,
+        "normalized_100": 100
+      },
+      {
+        "grade": "14",
+        "quality_tier": "best",
+        "numeric_value": 14,
+        "normalized_100": 93
+      },
+      {
+        "grade": "13",
+        "quality_tier": "best",
+        "numeric_value": 13,
+        "normalized_100": 87
+      },
+      {
+        "grade": "12",
+        "quality_tier": "best",
+        "numeric_value": 12,
+        "normalized_100": 80
+      },
+      {
+        "grade": "11",
+        "quality_tier": "second",
+        "numeric_value": 11,
+        "normalized_100": 73
+      },
+      {
+        "grade": "10",
+        "quality_tier": "second",
+        "numeric_value": 10,
+        "normalized_100": 67
+      },
+      {
+        "grade": "9",
+        "quality_tier": "second",
+        "numeric_value": 9,
+        "normalized_100": 60
+      },
+      {
+        "grade": "8",
+        "quality_tier": "second",
+        "numeric_value": 8,
+        "normalized_100": 53
+      },
+      {
+        "grade": "7",
+        "quality_tier": "third",
+        "numeric_value": 7,
+        "normalized_100": 47
+      },
+      {
+        "grade": "6",
+        "quality_tier": "third",
+        "numeric_value": 6,
+        "normalized_100": 40
+      },
+      {
+        "grade": "5",
+        "quality_tier": "third",
+        "numeric_value": 5,
+        "normalized_100": 33
+      },
+      {
+        "grade": "4",
+        "quality_tier": "third",
+        "numeric_value": 4,
+        "normalized_100": 27
+      },
+      {
+        "grade": "3",
+        "quality_tier": "below",
+        "numeric_value": 3,
+        "normalized_100": 20
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 13
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 7
+      },
+      {
+        "grade": "0",
+        "quality_tier": "below",
+        "numeric_value": 0,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "ES_0_10",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 10,
+    "gradeDefinitions": [
+      {
+        "grade": "10",
+        "quality_tier": "best",
+        "numeric_value": 10,
+        "normalized_100": 100
+      },
+      {
+        "grade": "9",
+        "quality_tier": "best",
+        "numeric_value": 9,
+        "normalized_100": 90
+      },
+      {
+        "grade": "8",
+        "quality_tier": "second",
+        "numeric_value": 8,
+        "normalized_100": 80
+      },
+      {
+        "grade": "7",
+        "quality_tier": "second",
+        "numeric_value": 7,
+        "normalized_100": 70
+      },
+      {
+        "grade": "6",
+        "quality_tier": "third",
+        "numeric_value": 6,
+        "normalized_100": 60
+      },
+      {
+        "grade": "5",
+        "quality_tier": "third",
+        "numeric_value": 5,
+        "normalized_100": 50
+      },
+      {
+        "grade": "4",
+        "quality_tier": "below",
+        "numeric_value": 4,
+        "normalized_100": 40
+      },
+      {
+        "grade": "3",
+        "quality_tier": "below",
+        "numeric_value": 3,
+        "normalized_100": 30
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 20
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 10
+      },
+      {
+        "grade": "0",
+        "quality_tier": "below",
+        "numeric_value": 0,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "FR_0_20",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 20,
+    "gradeDefinitions": [
+      {
+        "grade": "20",
+        "quality_tier": "best",
+        "numeric_value": 20,
+        "normalized_100": 100
+      },
+      {
+        "grade": "19",
+        "quality_tier": "best",
+        "numeric_value": 19,
+        "normalized_100": 95
+      },
+      {
+        "grade": "18",
+        "quality_tier": "best",
+        "numeric_value": 18,
+        "normalized_100": 90
+      },
+      {
+        "grade": "17",
+        "quality_tier": "best",
+        "numeric_value": 17,
+        "normalized_100": 85
+      },
+      {
+        "grade": "16",
+        "quality_tier": "best",
+        "numeric_value": 16,
+        "normalized_100": 80
+      },
+      {
+        "grade": "15",
+        "quality_tier": "second",
+        "numeric_value": 15,
+        "normalized_100": 75
+      },
+      {
+        "grade": "14",
+        "quality_tier": "second",
+        "numeric_value": 14,
+        "normalized_100": 70
+      },
+      {
+        "grade": "13",
+        "quality_tier": "second",
+        "numeric_value": 13,
+        "normalized_100": 65
+      },
+      {
+        "grade": "12",
+        "quality_tier": "third",
+        "numeric_value": 12,
+        "normalized_100": 60
+      },
+      {
+        "grade": "11",
+        "quality_tier": "third",
+        "numeric_value": 11,
+        "normalized_100": 55
+      },
+      {
+        "grade": "10",
+        "quality_tier": "third",
+        "numeric_value": 10,
+        "normalized_100": 50
+      },
+      {
+        "grade": "9",
+        "quality_tier": "below",
+        "numeric_value": 9,
+        "normalized_100": 45
+      },
+      {
+        "grade": "8",
+        "quality_tier": "below",
+        "numeric_value": 8,
+        "normalized_100": 40
+      },
+      {
+        "grade": "7",
+        "quality_tier": "below",
+        "numeric_value": 7,
+        "normalized_100": 35
+      },
+      {
+        "grade": "6",
+        "quality_tier": "below",
+        "numeric_value": 6,
+        "normalized_100": 30
+      },
+      {
+        "grade": "5",
+        "quality_tier": "below",
+        "numeric_value": 5,
+        "normalized_100": 25
+      },
+      {
+        "grade": "4",
+        "quality_tier": "below",
+        "numeric_value": 4,
+        "normalized_100": 20
+      },
+      {
+        "grade": "3",
+        "quality_tier": "below",
+        "numeric_value": 3,
+        "normalized_100": 15
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 10
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 5
+      },
+      {
+        "grade": "0",
+        "quality_tier": "below",
+        "numeric_value": 0,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "IB_7_1",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 1,
+    "maxValue": 7,
+    "gradeDefinitions": [
+      {
+        "grade": "7",
+        "quality_tier": "best",
+        "numeric_value": 7,
+        "normalized_100": 100
+      },
+      {
+        "grade": "6",
+        "quality_tier": "best",
+        "numeric_value": 6,
+        "normalized_100": 83
+      },
+      {
+        "grade": "5",
+        "quality_tier": "second",
+        "numeric_value": 5,
+        "normalized_100": 67
+      },
+      {
+        "grade": "4",
+        "quality_tier": "third",
+        "numeric_value": 4,
+        "normalized_100": 50
+      },
+      {
+        "grade": "3",
+        "quality_tier": "below",
+        "numeric_value": 3,
+        "normalized_100": 33
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 17
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "IN_PERCENT",
+    "scaleType": "percentage",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 100,
+    "gradeDefinitions": [
+      {
+        "grade": "A1",
+        "quality_tier": "best",
+        "numeric_value": 95,
+        "normalized_100": 100,
+        "min_percent": 91
+      },
+      {
+        "grade": "A2",
+        "quality_tier": "best",
+        "numeric_value": 85,
+        "normalized_100": 85,
+        "min_percent": 81
+      },
+      {
+        "grade": "B1",
+        "quality_tier": "second",
+        "numeric_value": 75,
+        "normalized_100": 75,
+        "min_percent": 71
+      },
+      {
+        "grade": "B2",
+        "quality_tier": "second",
+        "numeric_value": 65,
+        "normalized_100": 65,
+        "min_percent": 61
+      },
+      {
+        "grade": "C1",
+        "quality_tier": "third",
+        "numeric_value": 55,
+        "normalized_100": 55,
+        "min_percent": 51
+      },
+      {
+        "grade": "C2",
+        "quality_tier": "third",
+        "numeric_value": 45,
+        "normalized_100": 45,
+        "min_percent": 41
+      },
+      {
+        "grade": "D",
+        "quality_tier": "third",
+        "numeric_value": 35,
+        "normalized_100": 35,
+        "min_percent": 33
+      },
+      {
+        "grade": "E1",
+        "quality_tier": "below",
+        "numeric_value": 25,
+        "normalized_100": 25,
+        "min_percent": 21
+      },
+      {
+        "grade": "E2",
+        "quality_tier": "below",
+        "numeric_value": 15,
+        "normalized_100": 0,
+        "min_percent": 0
+      }
+    ]
+  },
+  {
+    "code": "IT_0_10",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 10,
+    "gradeDefinitions": [
+      {
+        "grade": "10",
+        "quality_tier": "best",
+        "numeric_value": 10,
+        "normalized_100": 100
+      },
+      {
+        "grade": "9",
+        "quality_tier": "best",
+        "numeric_value": 9,
+        "normalized_100": 90
+      },
+      {
+        "grade": "8",
+        "quality_tier": "second",
+        "numeric_value": 8,
+        "normalized_100": 80
+      },
+      {
+        "grade": "7",
+        "quality_tier": "second",
+        "numeric_value": 7,
+        "normalized_100": 70
+      },
+      {
+        "grade": "6",
+        "quality_tier": "third",
+        "numeric_value": 6,
+        "normalized_100": 60
+      },
+      {
+        "grade": "5",
+        "quality_tier": "below",
+        "numeric_value": 5,
+        "normalized_100": 50
+      },
+      {
+        "grade": "4",
+        "quality_tier": "below",
+        "numeric_value": 4,
+        "normalized_100": 40
+      },
+      {
+        "grade": "3",
+        "quality_tier": "below",
+        "numeric_value": 3,
+        "normalized_100": 30
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 20
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 10
+      },
+      {
+        "grade": "0",
+        "quality_tier": "below",
+        "numeric_value": 0,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "JP_5_1",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 1,
+    "maxValue": 5,
+    "gradeDefinitions": [
+      {
+        "grade": "5",
+        "quality_tier": "best",
+        "numeric_value": 5,
+        "normalized_100": 100
+      },
+      {
+        "grade": "4",
+        "quality_tier": "second",
+        "numeric_value": 4,
+        "normalized_100": 75
+      },
+      {
+        "grade": "3",
+        "quality_tier": "third",
+        "numeric_value": 3,
+        "normalized_100": 50
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 25
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "NL_1_10",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 1,
+    "maxValue": 10,
+    "gradeDefinitions": [
+      {
+        "grade": "10",
+        "quality_tier": "best",
+        "numeric_value": 10,
+        "normalized_100": 100
+      },
+      {
+        "grade": "9",
+        "quality_tier": "best",
+        "numeric_value": 9,
+        "normalized_100": 89
+      },
+      {
+        "grade": "8",
+        "quality_tier": "second",
+        "numeric_value": 8,
+        "normalized_100": 78
+      },
+      {
+        "grade": "7",
+        "quality_tier": "second",
+        "numeric_value": 7,
+        "normalized_100": 67
+      },
+      {
+        "grade": "6",
+        "quality_tier": "third",
+        "numeric_value": 6,
+        "normalized_100": 56
+      },
+      {
+        "grade": "5",
+        "quality_tier": "below",
+        "numeric_value": 5,
+        "normalized_100": 44
+      },
+      {
+        "grade": "4",
+        "quality_tier": "below",
+        "numeric_value": 4,
+        "normalized_100": 33
+      },
+      {
+        "grade": "3",
+        "quality_tier": "below",
+        "numeric_value": 3,
+        "normalized_100": 22
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 11
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "UK_ALEVEL",
+    "scaleType": "letter",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 100,
+    "gradeDefinitions": [
+      {
+        "grade": "A*",
+        "quality_tier": "best",
+        "numeric_value": 100,
+        "normalized_100": 100
+      },
+      {
+        "grade": "A",
+        "quality_tier": "best",
+        "numeric_value": 90,
+        "normalized_100": 90
+      },
+      {
+        "grade": "B",
+        "quality_tier": "second",
+        "numeric_value": 75,
+        "normalized_100": 75
+      },
+      {
+        "grade": "C",
+        "quality_tier": "second",
+        "numeric_value": 60,
+        "normalized_100": 60
+      },
+      {
+        "grade": "D",
+        "quality_tier": "third",
+        "numeric_value": 50,
+        "normalized_100": 50
+      },
+      {
+        "grade": "E",
+        "quality_tier": "third",
+        "numeric_value": 40,
+        "normalized_100": 40
+      },
+      {
+        "grade": "U",
+        "quality_tier": "below",
+        "numeric_value": 0,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "UK_GCSE_9_1",
+    "scaleType": "numeric",
+    "bestIsHighest": true,
+    "minValue": 1,
+    "maxValue": 9,
+    "gradeDefinitions": [
+      {
+        "grade": "9",
+        "quality_tier": "best",
+        "numeric_value": 9,
+        "normalized_100": 100
+      },
+      {
+        "grade": "8",
+        "quality_tier": "best",
+        "numeric_value": 8,
+        "normalized_100": 88
+      },
+      {
+        "grade": "7",
+        "quality_tier": "second",
+        "numeric_value": 7,
+        "normalized_100": 75
+      },
+      {
+        "grade": "6",
+        "quality_tier": "second",
+        "numeric_value": 6,
+        "normalized_100": 63
+      },
+      {
+        "grade": "5",
+        "quality_tier": "third",
+        "numeric_value": 5,
+        "normalized_100": 50
+      },
+      {
+        "grade": "4",
+        "quality_tier": "third",
+        "numeric_value": 4,
+        "normalized_100": 38
+      },
+      {
+        "grade": "3",
+        "quality_tier": "below",
+        "numeric_value": 3,
+        "normalized_100": 25
+      },
+      {
+        "grade": "2",
+        "quality_tier": "below",
+        "numeric_value": 2,
+        "normalized_100": 13
+      },
+      {
+        "grade": "1",
+        "quality_tier": "below",
+        "numeric_value": 1,
+        "normalized_100": 0
+      }
+    ]
+  },
+  {
+    "code": "US_LETTER",
+    "scaleType": "letter",
+    "bestIsHighest": true,
+    "minValue": 0,
+    "maxValue": 100,
+    "gradeDefinitions": [
+      {
+        "grade": "A+",
+        "quality_tier": "best",
+        "numeric_value": 97,
+        "normalized_100": 100
+      },
+      {
+        "grade": "A",
+        "quality_tier": "best",
+        "numeric_value": 93,
+        "normalized_100": 95
+      },
+      {
+        "grade": "A-",
+        "quality_tier": "best",
+        "numeric_value": 90,
+        "normalized_100": 90
+      },
+      {
+        "grade": "B+",
+        "quality_tier": "second",
+        "numeric_value": 87,
+        "normalized_100": 85
+      },
+      {
+        "grade": "B",
+        "quality_tier": "second",
+        "numeric_value": 83,
+        "normalized_100": 80
+      },
+      {
+        "grade": "B-",
+        "quality_tier": "second",
+        "numeric_value": 80,
+        "normalized_100": 75
+      },
+      {
+        "grade": "C+",
+        "quality_tier": "third",
+        "numeric_value": 77,
+        "normalized_100": 70
+      },
+      {
+        "grade": "C",
+        "quality_tier": "third",
+        "numeric_value": 73,
+        "normalized_100": 65
+      },
+      {
+        "grade": "C-",
+        "quality_tier": "third",
+        "numeric_value": 70,
+        "normalized_100": 60
+      },
+      {
+        "grade": "D+",
+        "quality_tier": "below",
+        "numeric_value": 67,
+        "normalized_100": 55
+      },
+      {
+        "grade": "D",
+        "quality_tier": "below",
+        "numeric_value": 63,
+        "normalized_100": 50
+      },
+      {
+        "grade": "D-",
+        "quality_tier": "below",
+        "numeric_value": 60,
+        "normalized_100": 45
+      },
+      {
+        "grade": "F",
+        "quality_tier": "below",
+        "numeric_value": 50,
+        "normalized_100": 0
+      }
+    ]
+  }
+]

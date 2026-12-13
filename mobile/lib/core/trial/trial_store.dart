@@ -180,6 +180,7 @@ class TrialStore {
                 'grade': d.grade,
                 'normalized_100': d.normalized100,
                 'quality_tier': d.qualityTier,
+                'min_percent': d.minPercent,
               },
             )
             .toList(),
