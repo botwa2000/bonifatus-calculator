@@ -1,9 +1,36 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../client.dart';
 import '../../models/quick_grade.dart';
 import '../../models/term_result.dart';
 import '../../models/child_data.dart';
 import '../../models/settlement_package.dart';
+
+/// The server refused a grade that is not valid in the chosen grading system
+/// (code `invalid_grade`). It never succeeds on retry.
+class InvalidGradeException implements Exception {
+  const InvalidGradeException(this.grades);
+  final List<String> grades;
+
+  @override
+  String toString() => 'InvalidGradeException($grades)';
+}
+
+/// Posts a grade write and turns the server's invalid_grade answer into
+/// [InvalidGradeException].
+Future<Response<dynamic>> _postGrades(ApiClient client, String path, Map<String, dynamic> data) async {
+  try {
+    return await client.post(path, data: data);
+  } on DioException catch (e) {
+    final body = e.response?.data;
+    if (e.response?.statusCode == 400 && body is Map && body['code'] == 'invalid_grade') {
+      throw InvalidGradeException(
+        (body['grades'] as List?)?.map((g) => g.toString()).toList() ?? const [],
+      );
+    }
+    rethrow;
+  }
+}
 
 final gradeServiceProvider = Provider<GradeService>((ref) {
   return GradeService(ref.read(apiClientProvider));
@@ -75,7 +102,7 @@ class GradeService {
     };
     if (note != null && note.isNotEmpty) body['note'] = note;
 
-    final resp = await _client.post('/api/grades/quick/save', data: body);
+    final resp = await _postGrades(_client, '/api/grades/quick/save', body);
     final qg = resp.data['quickGrade'] as Map<String, dynamic>;
     return (
       id: qg['id'] as String,
@@ -148,7 +175,7 @@ class GradeService {
     required TermResult term,
     required List<Map<String, dynamic>> subjects,
   }) async {
-    await _client.post('/api/grades/update', data: {
+    await _postGrades(_client, '/api/grades/update', {
       'termId': term.id,
       'gradingSystemId': term.gradingSystemId,
       'classLevel': term.classLevel,
@@ -168,7 +195,7 @@ class GradeService {
     String? termName,
     required List<Map<String, dynamic>> subjects,
   }) async {
-    await _client.post('/api/grades/update', data: {
+    await _postGrades(_client, '/api/grades/update', {
       'termId': termId,
       'gradingSystemId': gradingSystemId,
       'classLevel': classLevel,
@@ -203,7 +230,7 @@ class GradeService {
     required String newName,
   }) async {
     if (term.gradingSystemId == null || term.subjects.isEmpty) return;
-    await _client.post('/api/grades/update', data: {
+    await _postGrades(_client, '/api/grades/update', {
       'termId': term.id,
       'gradingSystemId': term.gradingSystemId,
       'classLevel': term.classLevel,
@@ -238,7 +265,7 @@ class GradeService {
     };
     if (termName != null && termName.isNotEmpty) body['termName'] = termName;
 
-    final resp = await _client.post('/api/grades/save', data: body);
+    final resp = await _postGrades(_client, '/api/grades/save', body);
     return resp.data['termId'] as String;
   }
 }

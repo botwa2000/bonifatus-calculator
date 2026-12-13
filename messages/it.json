@@ -30,7 +30,8 @@
     "copyright": "© 2026 Bonifatus. Tutti i diritti riservati.",
     "hidePassword": "Nascondi password",
     "showPassword": "Mostra password",
-    "date": "Data"
+    "date": "Data",
+    "invalidGrade": "Questo voto non esiste in questo sistema di valutazione."
   },
   "nav": {
     "features": "Funzionalità",

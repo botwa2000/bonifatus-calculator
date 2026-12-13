@@ -162,6 +162,7 @@
   "calculatorWeightTooltip": "Pondération plus élevée = plus de bonus. Utilise 2× pour les examens difficiles.",
   "calculatorSelectSubjectValidator": "Veuillez sélectionner une matière",
   "calculatorSelectGradeValidator": "Veuillez sélectionner une note",
+  "gradeNotInSystem": "Cette note n’existe pas dans ce système de notation.",
   "calculatorCoreSubjects": "Matières principales",
   "calculatorOther": "Autres",
   "calculatorTotalBonus": "Bonus total",

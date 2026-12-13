@@ -1072,6 +1072,12 @@ abstract class AppLocalizations {
   /// **'Please select a grade'**
   String get calculatorSelectGradeValidator;
 
+  /// No description provided for @gradeNotInSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'This grade doesn\'t exist in this grading system.'**
+  String get gradeNotInSystem;
+
   /// No description provided for @calculatorCoreSubjects.
   ///
   /// In en, this message translates to:

@@ -6,6 +6,7 @@ import { gradingSystems, subjects } from '@/drizzle/schema/grades'
 import { requireAuthApi } from '@/lib/auth/session'
 import { getEffectiveBonusFactors } from '@/lib/db/queries/config'
 import { calculateSingleGradeBonus } from '@/lib/calculator/engine'
+import { canonicalGrade, invalidGradeBody } from '@/lib/calculator/grade-validation'
 import type { CalculatorInput } from '@/lib/calculator/engine'
 import { eq, and } from 'drizzle-orm'
 import { withActionLog } from '@/lib/stats/with-action-log'
@@ -51,6 +52,11 @@ async function handlePost(request: NextRequest) {
       )
     }
 
+    const gradeValue = canonicalGrade(gradingSystem, payload.gradeValue)
+    if (gradeValue === null) {
+      return NextResponse.json(invalidGradeBody([payload.gradeValue]), { status: 400 })
+    }
+
     const [subject] = await db
       .select({ id: subjects.id, isCoreSubject: subjects.isCoreSubject, name: subjects.name })
       .from(subjects)
@@ -73,7 +79,7 @@ async function handlePost(request: NextRequest) {
       termType: payload.termType,
       subject: {
         subjectId: payload.subjectId,
-        grade: payload.gradeValue,
+        grade: gradeValue,
         isCoreSubject: subject.isCoreSubject ?? false,
       },
     })
@@ -85,7 +91,7 @@ async function handlePost(request: NextRequest) {
       subjectId: payload.subjectId,
       gradingSystemId: payload.gradingSystemId,
       classLevel: payload.classLevel,
-      gradeValue: payload.gradeValue,
+      gradeValue,
       gradeNormalized100: result.normalized,
       gradeQualityTier: result.tier,
       bonusPoints: result.bonus,

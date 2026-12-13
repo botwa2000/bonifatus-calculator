@@ -9,6 +9,7 @@ import {
   type CalculatorInput,
   type CalculatorSubjectResult,
 } from '@/lib/calculator/engine'
+import { canonicalSubjectGrades, invalidGradeBody } from '@/lib/calculator/grade-validation'
 import { eq, and, inArray } from 'drizzle-orm'
 import { withActionLog } from '@/lib/stats/with-action-log'
 
@@ -78,6 +79,26 @@ async function handlePost(request: NextRequest) {
         { status: 404 }
       )
     }
+
+    // Grades already stored for this term stay editable around: only new or changed
+    // grades must be valid in the system.
+    const stored = await db
+      .select({ subjectId: subjectGrades.subjectId, gradeValue: subjectGrades.gradeValue })
+      .from(subjectGrades)
+      .where(eq(subjectGrades.termGradeId, payload.termId))
+    const keep =
+      existingTerm.gradingSystemId === payload.gradingSystemId
+        ? new Map(
+            stored
+              .filter((r) => r.subjectId && r.gradeValue)
+              .map((r) => [r.subjectId as string, r.gradeValue as string])
+          )
+        : undefined
+    const checked = canonicalSubjectGrades(gradingSystem, payload.subjects, keep)
+    if (checked.invalid.length > 0) {
+      return NextResponse.json(invalidGradeBody(checked.invalid), { status: 400 })
+    }
+    payload.subjects = checked.subjects
 
     const { defaults, overrides } = await getEffectiveBonusFactors(user.id, normalizedChildId)
 

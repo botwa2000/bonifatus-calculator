@@ -522,6 +522,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get calculatorSelectGradeValidator => 'Seleziona un voto';
 
   @override
+  String get gradeNotInSystem =>
+      'Questo voto non esiste in questo sistema di valutazione.';
+
+  @override
   String get calculatorCoreSubjects => 'Materie principali';
 
   @override

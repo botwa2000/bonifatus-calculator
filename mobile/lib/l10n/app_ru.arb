@@ -162,6 +162,7 @@
   "calculatorWeightTooltip": "Больший вес = больше бонус. Используйте 2× для сложных экзаменов.",
   "calculatorSelectSubjectValidator": "Выберите предмет",
   "calculatorSelectGradeValidator": "Выберите оценку",
+  "gradeNotInSystem": "Такой оценки нет в этой системе оценивания.",
   "calculatorCoreSubjects": "Основные предметы",
   "calculatorOther": "Другие",
   "calculatorTotalBonus": "Итоговый бонус",

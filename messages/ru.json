@@ -30,7 +30,8 @@
     "copyright": "© 2026 Bonifatus. Все права защищены.",
     "hidePassword": "Скрыть пароль",
     "showPassword": "Показать пароль",
-    "date": "Дата"
+    "date": "Дата",
+    "invalidGrade": "Такой оценки нет в этой системе оценивания."
   },
   "nav": {
     "features": "Возможности",

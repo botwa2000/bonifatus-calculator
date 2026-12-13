@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:bonifatus_mobile/l10n/app_localizations.dart';
+import '../../../../api/services/grade_service.dart';
 import '../../../../core/review/review_prompt.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/brand_colors.dart';
@@ -453,6 +454,10 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
       setState(() => _reviewError = l10n.captureSelectSubjectAndGrade);
       return;
     }
+    if (valid.any((e) => system.canonicalGrade(e.gradeText) == null)) {
+      setState(() => _reviewError = l10n.gradeNotInSystem);
+      return;
+    }
     setState(() { _saving = true; _reviewError = null; _savedCount = 0; });
     final review = ref.read(reviewPromptServiceProvider);
     try {
@@ -461,7 +466,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
           subjectId:       entry.subject!.id,
           gradingSystemId: system.id,
           classLevel:      _detectedClassLevel,
-          gradeValue:      entry.gradeText,
+          gradeValue:      system.canonicalGrade(entry.gradeText)!,
         );
         if (mounted) setState(() => _savedCount++);
       }
@@ -469,7 +474,12 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
       unawaited(review.recordSuccess());
     } catch (e) {
       review.recordFailure();
-      if (mounted) setState(() { _saving = false; _reviewError = e.toString(); });
+      if (mounted) {
+        setState(() {
+          _saving = false;
+          _reviewError = e is InvalidGradeException ? l10n.gradeNotInSystem : e.toString();
+        });
+      }
     }
   }
 
@@ -720,7 +730,7 @@ class _CaptureScreenState extends ConsumerState<CaptureScreen> {
               system:   system,
               subjects: config.subjects,
               saving:   _saving,
-              onChanged: () => setState(() {}),
+              onChanged: () => setState(() => _reviewError = null),
               onDelete:  _entries.length > 1
                   ? () => setState(() => _entries.removeAt(i))
                   : null,
@@ -995,18 +1005,14 @@ class _EntryRow extends StatelessWidget {
               },
             ),
 
-          // Hint when detected raw value differs from any system value
+          // The typed value is not a grade of this system: it can't be saved.
           if (entry.gradeText.isNotEmpty &&
-              !system.gradeValues.contains(entry.gradeText) &&
-              grades.isNotEmpty &&
-              grades.length > 10)
+              system.canonicalGrade(entry.gradeText) == null)
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
-                '≈ ${entry.gradeText}',
-                style: TextStyle(
-                    fontSize: 11,
-                    color: theme.colorScheme.onSurfaceVariant),
+                l10n.gradeNotInSystem,
+                style: TextStyle(fontSize: 11, color: theme.colorScheme.error),
               ),
             ),
         ],

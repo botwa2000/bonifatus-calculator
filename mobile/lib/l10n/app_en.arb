@@ -211,6 +211,7 @@
   "calculatorWeightTooltip": "Higher weight = more bonus. Use 2× for harder exams.",
   "calculatorSelectSubjectValidator": "Please select a subject",
   "calculatorSelectGradeValidator": "Please select a grade",
+  "gradeNotInSystem": "This grade doesn't exist in this grading system.",
   "calculatorCoreSubjects": "Core Subjects",
   "calculatorOther": "Other",
   "calculatorTotalBonus": "Total Bonus",

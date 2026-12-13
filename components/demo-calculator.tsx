@@ -678,7 +678,7 @@ export function DemoCalculator({
       })
       const data = await res.json()
       if (!res.ok || !data.success) {
-        setSaveError(t('saveFailed'))
+        setSaveError(data.code === 'invalid_grade' ? tc('invalidGrade') : t('saveFailed'))
         return
       }
       setSaveMessage(t('saved'))

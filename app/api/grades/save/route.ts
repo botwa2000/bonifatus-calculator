@@ -9,6 +9,7 @@ import {
   type CalculatorInput,
   type CalculatorSubjectResult,
 } from '@/lib/calculator/engine'
+import { canonicalSubjectGrades, invalidGradeBody } from '@/lib/calculator/grade-validation'
 import { eq, and, inArray } from 'drizzle-orm'
 import { parentChildRelationships } from '@/drizzle/schema/relationships'
 import { withActionLog } from '@/lib/stats/with-action-log'
@@ -82,6 +83,12 @@ async function handlePost(request: NextRequest) {
         { status: 404 }
       )
     }
+
+    const checked = canonicalSubjectGrades(gradingSystem, payload.subjects)
+    if (checked.invalid.length > 0) {
+      return NextResponse.json(invalidGradeBody(checked.invalid), { status: 400 })
+    }
+    payload.subjects = checked.subjects
 
     const { defaults, overrides } = await getEffectiveBonusFactors(user.id, normalizedChildId)
 

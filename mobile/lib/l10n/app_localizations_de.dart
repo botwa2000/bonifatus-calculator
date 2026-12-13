@@ -528,6 +528,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get calculatorSelectGradeValidator => 'Bitte eine Note auswählen';
 
   @override
+  String get gradeNotInSystem =>
+      'Diese Note gibt es in diesem Notensystem nicht.';
+
+  @override
   String get calculatorCoreSubjects => 'Kernfächer';
 
   @override

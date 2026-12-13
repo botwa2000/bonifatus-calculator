@@ -162,6 +162,7 @@
   "calculatorWeightTooltip": "Peso maggiore = più bonus. Usa 2× per esami difficili.",
   "calculatorSelectSubjectValidator": "Seleziona una materia",
   "calculatorSelectGradeValidator": "Seleziona un voto",
+  "gradeNotInSystem": "Questo voto non esiste in questo sistema di valutazione.",
   "calculatorCoreSubjects": "Materie principali",
   "calculatorOther": "Altre",
   "calculatorTotalBonus": "Bonus totale",

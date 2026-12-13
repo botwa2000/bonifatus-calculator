@@ -522,6 +522,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get calculatorSelectGradeValidator => 'Выберите оценку';
 
   @override
+  String get gradeNotInSystem => 'Такой оценки нет в этой системе оценивания.';
+
+  @override
   String get calculatorCoreSubjects => 'Основные предметы';
 
   @override

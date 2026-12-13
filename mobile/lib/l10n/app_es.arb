@@ -162,6 +162,7 @@
   "calculatorWeightTooltip": "Mayor peso = más bonificación. Usa 2× para exámenes difíciles.",
   "calculatorSelectSubjectValidator": "Selecciona una asignatura",
   "calculatorSelectGradeValidator": "Selecciona una nota",
+  "gradeNotInSystem": "Esta nota no existe en este sistema de calificación.",
   "calculatorCoreSubjects": "Asignaturas principales",
   "calculatorOther": "Otras",
   "calculatorTotalBonus": "Bonificación total",

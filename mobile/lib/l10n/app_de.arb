@@ -162,6 +162,7 @@
   "calculatorWeightTooltip": "Höhere Gewichtung = mehr Bonus. 2× für schwierigere Prüfungen verwenden.",
   "calculatorSelectSubjectValidator": "Bitte ein Fach auswählen",
   "calculatorSelectGradeValidator": "Bitte eine Note auswählen",
+  "gradeNotInSystem": "Diese Note gibt es in diesem Notensystem nicht.",
   "calculatorCoreSubjects": "Kernfächer",
   "calculatorOther": "Sonstige",
   "calculatorTotalBonus": "Gesamtbonus",

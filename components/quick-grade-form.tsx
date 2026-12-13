@@ -39,6 +39,7 @@ type QuickGrade = {
 export function QuickGradeForm() {
   const locale = useLocale()
   const t = useTranslations('quickGrade')
+  const tc = useTranslations('common')
   const [subjects, setSubjects] = useState<Subject[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [systems, setSystems] = useState<GradingSystem[]>([])
@@ -111,7 +112,9 @@ export function QuickGradeForm() {
       })
       const data = await res.json()
       if (!res.ok || !data.success) {
-        setError(data.error || 'Failed to save')
+        setError(
+          data.code === 'invalid_grade' ? tc('invalidGrade') : data.error || 'Failed to save'
+        )
         return
       }
       const bp = Number(data.quickGrade.bonusPoints)

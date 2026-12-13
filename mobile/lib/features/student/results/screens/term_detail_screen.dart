@@ -5,6 +5,8 @@ import 'package:bonifatus_mobile/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/brand_colors.dart';
 import '../../../../models/term_result.dart';
+import '../../../../api/services/grade_service.dart';
+import '../../providers/calculator_config_provider.dart';
 import '../../providers/term_results_provider.dart';
 import '../../../../utils/term_type_utils.dart';
 import '../../../../utils/format_utils.dart';
@@ -54,6 +56,14 @@ class TermDetailScreen extends ConsumerWidget {
         : term.gradingSystemDefinitions
             .whereType<Map<String, dynamic>>()
             .toList();
+    // The term's grading system, to check a typed grade before it is saved.
+    final system = ref
+        .read(calculatorConfigProvider)
+        .value
+        ?.gradingSystems
+        .where((g) => g.id == term.gradingSystemId)
+        .firstOrNull;
+    String? typedError;
 
     showModalBottomSheet<void>(
       context: context,
@@ -111,8 +121,12 @@ class TermDetailScreen extends ConsumerWidget {
                   decoration: InputDecoration(
                     labelText: l10n.termDetailEditGrade,
                     border: const OutlineInputBorder(),
+                    errorText: typedError,
                   ),
                   autofocus: true,
+                  onChanged: (_) {
+                    if (typedError != null) setSheet(() => typedError = null);
+                  },
                 ),
               const SizedBox(height: 20),
               SizedBox(
@@ -120,12 +134,23 @@ class TermDetailScreen extends ConsumerWidget {
                 child: ElevatedButton(
                   onPressed: saving ? null : () async {
                     setSheet(() => saving = true);
-                    final newGrade = defs.isNotEmpty
+                    var newGrade = defs.isNotEmpty
                         ? selectedGrade
                         : gradeCtrl.text.trim();
                     if (newGrade.isEmpty) {
                       setSheet(() => saving = false);
                       return;
+                    }
+                    if (defs.isEmpty && system != null && newGrade != subject.gradeValue) {
+                      final canonical = system.canonicalGrade(newGrade);
+                      if (canonical == null) {
+                        setSheet(() {
+                          saving = false;
+                          typedError = l10n.gradeNotInSystem;
+                        });
+                        return;
+                      }
+                      newGrade = canonical;
                     }
                     final subjects = term.subjects.map((s) => {
                       'subjectId': s.subjectId,
@@ -149,7 +174,9 @@ class TermDetailScreen extends ConsumerWidget {
                       if (ctx2.mounted) {
                         ScaffoldMessenger.of(ctx2).showSnackBar(
                           SnackBar(
-                            content: Text(l10n.genericFailedError(e.toString())),
+                            content: Text(e is InvalidGradeException
+                                ? l10n.gradeNotInSystem
+                                : l10n.genericFailedError(e.toString())),
                             backgroundColor: AppColors.error,
                           ),
                         );

@@ -16,7 +16,8 @@ final isTrialProvider = Provider<bool>((ref) {
 ///
 /// Each record is removed locally only after the server accepted it, so a failed
 /// upload loses nothing: the rest stays on the device and the next sign-in or app
-/// start tries again. Parent accounts don't take the trial data (grades belong to a
+/// start tries again. A record the server refuses as an invalid grade (saved before
+/// 2.0.8 checked grades on the device) can never move and is removed. Parent accounts don't take the trial data (grades belong to a
 /// child); it stays on the device until a child account signs in here.
 class TrialMigration {
   TrialMigration(this._store, this._grades);
@@ -29,6 +30,7 @@ class TrialMigration {
     if (_running || _store.isEmpty) return 0;
     _running = true;
     var moved = 0;
+    var dropped = 0;
     try {
       for (final t in _store.termRecords) {
         try {
@@ -42,6 +44,9 @@ class TrialMigration {
           );
           await _store.deleteTerm(t['id'] as String);
           moved++;
+        } on InvalidGradeException {
+          await _store.deleteTerm(t['id'] as String);
+          dropped++;
         } catch (e) {
           if (kDebugMode) debugPrint('[trial] term upload failed: $e');
         }
@@ -57,6 +62,9 @@ class TrialMigration {
           );
           await _store.deleteQuickGrade(q['id'] as String);
           moved++;
+        } on InvalidGradeException {
+          await _store.deleteQuickGrade(q['id'] as String);
+          dropped++;
         } catch (e) {
           if (kDebugMode) debugPrint('[trial] grade upload failed: $e');
         }
@@ -64,10 +72,14 @@ class TrialMigration {
     } finally {
       _running = false;
     }
-    if (moved > 0) {
+    if (moved > 0 || dropped > 0) {
       UsageService.instance.track(
         'trial_migrated',
-        props: {'count': moved, 'result': _store.isEmpty ? 'ok' : 'partial'},
+        props: {
+          'count': moved,
+          'dropped': dropped,
+          'result': _store.isEmpty ? 'ok' : 'partial',
+        },
       );
     }
     return moved;

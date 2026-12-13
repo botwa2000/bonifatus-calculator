@@ -30,7 +30,8 @@
     "copyright": "© 2026 Bonifatus. All rights reserved.",
     "hidePassword": "Hide password",
     "showPassword": "Show password",
-    "date": "Date"
+    "date": "Date",
+    "invalidGrade": "This grade doesn't exist in this grading system."
   },
   "nav": {
     "features": "Features",

@@ -34,6 +34,8 @@ class GradingSystem {
   final double maxGrade;
   final bool isLowerBetter;
   final List<GradeDefinition> gradeDefinitions;
+  /// 'numeric', 'letter' or 'percentage' (grading_systems.scale_type).
+  final String? scaleType;
 
   const GradingSystem({
     required this.id,
@@ -42,6 +44,7 @@ class GradingSystem {
     required this.maxGrade,
     required this.isLowerBetter,
     this.gradeDefinitions = const [],
+    this.scaleType,
   });
 
   factory GradingSystem.fromJson(Map<String, dynamic> json, {String locale = 'en'}) {
@@ -60,7 +63,42 @@ class GradingSystem {
       isLowerBetter: json['isLowerBetter'] as bool? ??
           !(json['bestIsHighest'] as bool? ?? true),
       gradeDefinitions: defs,
+      scaleType: json['scaleType'] as String?,
     );
+  }
+
+  static final _number = RegExp(r'^(\d{1,3}(?:\.\d+)?)\s*%?$');
+
+  /// The grade as this system spells it, or null when the system has no such grade.
+  ///
+  /// Mirrors canonicalGrade in lib/calculator/grade-validation.ts, which the server
+  /// applies to every saved grade: keep both in step. Case, leading zeros and a decimal
+  /// comma don't matter ("a" → "A", "03" → "3", "5,5" → "5.5"). A percentage scale also
+  /// takes a number from 0 to 100; a system without a grade list any number from its
+  /// lowest to its highest grade.
+  String? canonicalGrade(String input) {
+    final cleaned = input
+        .trim()
+        .replaceFirst(',', '.')
+        .replaceFirstMapped(RegExp(r'^0+([1-9])'), (m) => m[1]!);
+    if (cleaned.isEmpty) return null;
+    final lower = cleaned.toLowerCase();
+    for (final d in gradeDefinitions) {
+      if (d.grade.isNotEmpty && d.grade.toLowerCase() == lower) return d.grade;
+    }
+    final m = _number.firstMatch(cleaned);
+    if (m == null) return null;
+    final value = double.parse(m[1]!);
+    String fmt(double v) => v == v.truncateToDouble() ? v.toInt().toString() : v.toString();
+    if (scaleType == 'percentage') {
+      return value >= 0 && value <= 100 ? fmt(value) : null;
+    }
+    if (gradeDefinitions.isEmpty) {
+      final lo = minGrade < maxGrade ? minGrade : maxGrade;
+      final hi = minGrade < maxGrade ? maxGrade : minGrade;
+      return value >= lo && value <= hi ? fmt(value) : null;
+    }
+    return null;
   }
 
   // Ordered grade values for display (best first)

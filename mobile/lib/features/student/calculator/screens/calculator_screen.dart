@@ -243,7 +243,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
           }
 
           final gradeValues = system.gradeValues;
-          final useGradeChips = gradeValues.isNotEmpty && gradeValues.length <= 10;
+          final useGradeChips = _useGradeChips(system);
 
           return Padding(
             padding: EdgeInsets.only(
@@ -467,7 +467,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                         keyboardType: const TextInputType.numberWithOptions(
                             decimal: true),
                         inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))
+                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))
                         ],
                         onChanged: (v) => setSheet(() => pickedGrade = v),
                       ),
@@ -475,7 +475,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                     FormField<String>(
                       validator: (_) => pickedGrade.trim().isEmpty
                           ? l10n.calculatorSelectGradeValidator
-                          : null,
+                          : system.canonicalGrade(pickedGrade) == null
+                              ? l10n.gradeNotInSystem
+                              : null,
                       builder: (state) => state.hasError
                           ? Padding(
                               padding: const EdgeInsets.only(top: 4),
@@ -526,7 +528,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                               _subjects.add(_SubjectEntry(
                                 subjectId: pickedSubject!.id,
                                 subject: pickedSubject!.name.isEmpty ? l10n.nameUnknown : pickedSubject!.name,
-                                grade: pickedGrade.trim(),
+                                grade: system.canonicalGrade(pickedGrade)!,
                                 weight: pickedWeight,
                               ));
                               _serverPreview = null;
@@ -555,6 +557,13 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
         });
       },
     );
+  }
+
+  /// Chips for every system with a grade list, so grades like "2+" never need
+  /// typing; a text field only for a wide numeric range without one.
+  static bool _useGradeChips(GradingSystem system) {
+    final values = system.gradeValues;
+    return system.gradeDefinitions.isNotEmpty || (values.isNotEmpty && values.length <= 10);
   }
 
   Future<void> _saveResult(CalculatorConfig config) async {
@@ -624,7 +633,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.calculatorFailedToSave(e.toString())),
+            content: Text(e is InvalidGradeException
+                ? l10n.gradeNotInSystem
+                : l10n.calculatorFailedToSave(e.toString())),
             backgroundColor: AppColors.error,
           ),
         );
@@ -1097,7 +1108,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     double pickedWeight = existing.weight;
 
     final gradeValues = system.gradeValues;
-    final useGradeChips = gradeValues.isNotEmpty && gradeValues.length <= 10;
+    final useGradeChips = _useGradeChips(system);
 
     showModalBottomSheet<void>(
       context: context,
@@ -1155,8 +1166,12 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                 initialValue: existing.grade,
                 decoration: InputDecoration(isDense: true,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                  errorText: pickedGrade.trim().isNotEmpty && system.canonicalGrade(pickedGrade) == null
+                      ? l10n.gradeNotInSystem
+                      : null),
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
                 onChanged: (v) => setSheet(() => pickedGrade = v),
               ),
             const SizedBox(height: 16),
@@ -1169,12 +1184,12 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: pickedGrade.trim().isEmpty ? null : () {
+                onPressed: system.canonicalGrade(pickedGrade) == null ? null : () {
                   setState(() {
                     _subjects[index] = _SubjectEntry(
                       subjectId: existing.subjectId,
                       subject: existing.subject,
-                      grade: pickedGrade.trim(),
+                      grade: system.canonicalGrade(pickedGrade)!,
                       weight: pickedWeight,
                     );
                     _serverPreview = null;
