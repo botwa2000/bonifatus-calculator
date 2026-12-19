@@ -17,8 +17,10 @@
 import { autoClassify, listClassified } from '@/lib/stats/classify'
 import { behaviour } from '@/lib/stats/behaviour'
 import { funnels } from '@/lib/stats/funnel'
+import { freshness } from '@/lib/stats/freshness'
 import { searchConsole } from '@/lib/stats/search-console'
 import { searchTerms } from '@/lib/stats/search-terms'
+import { seasonScorecard } from '@/lib/stats/season'
 import { int, P, per, q, tablesFor, uid, type Row, type Tables } from '@/lib/stats/sql'
 
 // Periods: calendar (day, week = Mon–Sun, month — around the anchor date `at`,
@@ -1073,6 +1075,8 @@ export async function getStats(o: StatsQuery = {}) {
     fun,
     gsc,
     terms,
+    season,
+    fresh,
   ] = await Promise.all([
     kpis(w, platform, t),
     records(w, t, bucket),
@@ -1095,6 +1099,8 @@ export async function getStats(o: StatsQuery = {}) {
     funnels(w, platform, t, bucketList(w, bucket), bucket),
     searchConsole(w),
     searchTerms(w),
+    seasonScorecard(),
+    freshness(t),
   ])
   const day = (d: Date) => d.toISOString().slice(0, 10)
   return {
@@ -1130,6 +1136,8 @@ export async function getStats(o: StatsQuery = {}) {
     landing: fun.landing,
     searchConsole: gsc,
     searchTerms: terms,
+    season,
+    freshness: fresh,
     // Usage columns before the first tracked day are unknown, not zero.
     activity: act.map((r) => ({
       ...r,

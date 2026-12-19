@@ -259,6 +259,7 @@ svg text{fill:var(--muted);font-size:10px}
 .hit:hover{fill:var(--accent);fill-opacity:.1}
 #tip{position:fixed;z-index:9;left:0;top:0;pointer-events:none;display:none;background:var(--text);color:var(--surface);font-size:.76rem;line-height:1.4;padding:6px 9px;border-radius:8px;max-width:240px;white-space:pre-line;font-variant-numeric:tabular-nums}
 h2.sec{font-size:1.05rem;font-weight:800;margin:22px 0 4px}
+p.fresh{color:var(--muted);font-size:.72rem;margin-top:10px}
 p.secnote{color:var(--muted);font-size:.8rem;margin-bottom:10px}
 .badge{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--grid);color:var(--muted)}
 .badge.ok{background:rgba(30,158,90,.15);color:var(--good)}
@@ -354,14 +355,24 @@ const DASHBOARD_JS = String.raw`
   // Usage columns of periods before tracking started are unknown, not zero.
   function tracked(r, html) { return r.tracked ? html : '<span class="muted" title="before usage tracking started">—</span>'; }
   function wide(cardHtml) { return cardHtml.replace('<div class="card">', '<div class="card wide">'); }
-  function card(title, body, sub) { return '<div class="card"><h2>' + title + (sub ? " <small>" + sub + "</small>" : "") + "</h2>" + body + "</div>"; }
+  // Every panel ends with the newest day its source has (lib/stats/freshness.ts), whatever the
+  // period. section() names the source of its panels; a panel with another source passes it.
+  var fresh = {}, curSrc = "usage";
+  function freshLine(src) {
+    var f = fresh[src || curSrc];
+    return '<p class="fresh">Last data: ' + (f && f.last ? "<b>" + esc(f.last) + "</b>" : "none yet") + (f ? " · " + esc(f.label) : "") + "</p>";
+  }
+  function card(title, body, sub, src) {
+    return '<div class="card"><h2>' + title + (sub ? " <small>" + sub + "</small>" : "") + "</h2>" + body +
+      freshLine(src) + "</div>";
+  }
   function table(cols, rows, empty) {
     if (!rows.length) return '<p class="muted">' + (empty || "No data in this range yet.") + "</p>";
     return '<div class="tw"><table><tr>' + cols.map(function (c) { return '<th class="' + (c.n ? "n" : "") + '">' + c.h + "</th>"; }).join("") + "</tr>" +
       rows.map(function (r) { return "<tr>" + cols.map(function (c) { return '<td class="' + (c.n ? "n" : "") + '">' + c.f(r) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div>";
   }
   function legend(keys) { return '<div class="legend">' + keys.map(function (k) { return '<span><i class="dot" style="background:' + COL[k] + '"></i>' + NAME[k] + "</span>"; }).join("") + "</div>"; }
-  function section(title, note) { return '<h2 class="sec">' + title + "</h2>" + (note ? '<p class="secnote">' + note + "</p>" : '<p class="secnote"></p>'); }
+  function section(title, note, src) { curSrc = src || "usage"; return '<h2 class="sec">' + title + "</h2>" + (note ? '<p class="secnote">' + note + "</p>" : '<p class="secnote"></p>'); }
   function attr(v) { return esc(v).replace(/\n/g, "&#10;"); }
   var bucketNow = "day";
   function tick(day) { return bucketNow === "month" ? MON[+day.slice(5, 7) - 1] : day.slice(5); }
@@ -513,8 +524,8 @@ const DASHBOARD_JS = String.raw`
   function behaviourHtml(b) {
     var sm = b.summary, out = [];
     out.push(section("App behaviour", "iOS and Android. A session ends after 30 minutes without activity. People are shown by code only: <b>P-</b> parent, <b>C-</b> child, <b>G-</b> not signed in (merges into the account once that device signs in). Click a code for the person's step-by-step timeline." +
-      (b.truncated ? ' <span class="bad">Very large period: only the first 250,000 events are analysed — pick a shorter range.</span>' : "")));
-    if (!sm.people) return out.join("") + '<div class="card" style="margin-bottom:12px"><p class="muted">No app activity in this period.</p></div>';
+      (b.truncated ? ' <span class="bad">Very large period: only the first 250,000 events are analysed — pick a shorter range.</span>' : ""), "app"));
+    if (!sm.people) return out.join("") + '<div class="card" style="margin-bottom:12px"><p class="muted">No app activity in this period.</p>' + freshLine() + "</div>";
     out.push('<div class="tiles">' +
       tile("App users", fmt(sm.people), fmt(sm.newPeople) + " new in period") +
       tile("Sessions", fmt(sm.sessions), (sm.sessionsPerPerson == null ? "—" : sm.sessionsPerPerson.toFixed(1)) + " per person") +
@@ -628,7 +639,7 @@ const DASHBOARD_JS = String.raw`
   }
 
   function render(d) {
-    last = d; bucketNow = d.bucket;
+    last = d; bucketNow = d.bucket; fresh = d.freshness;
     var k = d.kpis.cur, kp = d.kpis.prev, st = d.store, rv = st.reviews, h = d.health, rec = d.records;
     var pt = d.prevTracked; // usage numbers of the comparison period exist
     var dlIos = st.downloads.ios || 0, dlAnd = st.downloads.android || 0;
@@ -690,7 +701,7 @@ const DASHBOARD_JS = String.raw`
           (t.activeDevices != null ? " · " + fmt(t.activeDevices) + " active devices" : "") + "</p>" +
           (histRows ? "<table>" + histRows + "</table>" : "") +
           (t.histogramSource ? '<p class="muted" style="font-size:.75rem;margin-top:4px">distribution: ' + esc(t.histogramSource) + "</p>" : "") + note,
-          p === "ios" ? "all App Store storefronts" : "public Play listing");
+          p === "ios" ? "all App Store storefronts" : "public Play listing", "ratings");
       }).join("");
       var trendSeries = [];
       if (rv.perPlatform.ios) trendSeries.push({ key: "ios_count", color: "var(--ios)", name: "App Store ratings" });
@@ -703,11 +714,11 @@ const DASHBOARD_JS = String.raw`
       }).join("") : '<p class="muted">' + (feedOk.asc_reviews && feedOk.play_reviews
         ? "No written reviews yet on either store."
         : "No written reviews imported yet (" + [feedOk.asc_reviews ? "" : "iOS needs the App Store Connect key", feedOk.play_reviews ? "" : "Android needs the Play service account"].filter(Boolean).join("; ") + ").") + "</p>";
-      html.push(section("App Store &amp; Google Play ratings") + '<div class="grid">' + storeCards +
+      html.push(section("App Store &amp; Google Play ratings", "", "ratings") + '<div class="grid">' + storeCards +
         card("Rating count over time", lineChart(rv.trend, trendSeries) + legend(Object.keys(rv.perPlatform)), "daily snapshot") +
         card("Average over time", lineChart(rv.trend, avgSeries, function (v) { return Number(v).toFixed(2); }) + legend(Object.keys(rv.perPlatform))) +
         (rv.iosCountries.length ? card("App Store ratings by country", hbars(rv.iosCountries, function (r) { return esc(r.country); }, function (r) { return r.n; }, "var(--star)")) : "") +
-        card("Latest written reviews", '<div class="scroll">' + recentRv + "</div>") +
+        card("Latest written reviews", '<div class="scroll">' + recentRv + "</div>", "", "reviews") +
         "</div>");
     }
 
@@ -737,7 +748,7 @@ const DASHBOARD_JS = String.raw`
       wide(card("Activity by " + per + bucketPills + csv, '<div class="stick">' + rowsHtml + "</div>")) +
       card("Active users per " + per, chartOrEmpty(d.series.activeUsers, PLAT), "accounts + app installs + web visitors who interacted") +
       card("Core actions per " + per, chartOrEmpty(d.series.actions, PLAT), fmt(fails) + " failed in range") +
-      (d.platform === "web" ? "" : card("Downloads per " + per, chartOrEmpty(d.series.downloads, ["ios", "android"], "Needs the store sales feeds (see Store imports below)."), "App Store + Google Play")) +
+      (d.platform === "web" ? "" : card("Downloads per " + per, chartOrEmpty(d.series.downloads, ["ios", "android"], "Needs the store sales feeds (see Store imports below)."), "App Store + Google Play", "downloads")) +
       "</div>");
 
     // ── Who is not counted
@@ -822,6 +833,22 @@ const DASHBOARD_JS = String.raw`
         { h: "Unsubscribed", n: 1, f: function (r) { return fmt(r.unsubscribed); } }
       ], rm.rows.length > 1 ? rm.rows : [], "No visit to a Halbjahreszeugnis page and no sign-up in this range."), "visits = devices per day on the page · requested = form accepted (opt-in mail sent) · confirmed = double opt-in completed · unsubscribed = confirmed sign-ups that left · % = of the step before · mails: " + esc(rmMails))) + "</div>");
 
+    // ── Season scorecard (also mailed on Mondays)
+    var sc = d.season;
+    html.push('<div class="grid">' + wide(card("Zeugnis season scorecard",
+      '<div class="tiles">' + sc.metrics.map(function (m) { return tile(esc(m.label), fmt(sc.total[m.key]), "season so far"); }).join("") + "</div>" +
+      table([{ h: "Week from", f: function (r) { return esc(r.week); } }].concat(sc.metrics.map(function (m) {
+        return { h: esc(m.label), n: 1, f: function (r) { return fmt(r[m.key]); } };
+      })), sc.weeks.slice().reverse()) +
+      "<h3>Land pages on Google</h3>" + '<div class="stick">' + table([
+        { h: "Page", f: function (r) { return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + "</a>"; } },
+        { h: "Impr. last 7 days", n: 1, f: function (r) { return fmt(r.recent); } },
+        { h: "Pos. last 7 days", n: 1, f: function (r) { return r.position == null ? "—" : r.position.toFixed(1); } },
+        { h: "Impr. season", n: 1, f: function (r) { return fmt(r.impressions); } },
+        { h: "Clicks season", n: 1, f: function (r) { return fmt(r.clicks); } }
+      ], sc.pages) + "</div>",
+      esc(sc.from) + " to " + esc(sc.to) + ", whatever period is selected · real users only · this week is still running · mailed to info@bonifatus.com every Monday", "season")) + "</div>");
+
     var gs = d.searchConsole;
     var gscBody;
     if (!gs.status) gscBody = '<p class="muted">Not imported yet — it runs with the nightly store import (↻ Store import runs it now).</p>';
@@ -839,7 +866,7 @@ const DASHBOARD_JS = String.raw`
             return '<span class="' + (r.verdict === "PASS" ? "ok" : "bad") + '" title="' + attr((r.coverage || "") + (r.lastCrawl ? "\nlast crawl " + r.lastCrawl.slice(0, 10) : "")) + '">' + esc(r.coverage || r.verdict) + "</span>";
           } }
       ], gs.rows, "No tracked page.") + "</div>";
-    html.push('<div class="grid">' + wide(card("Google Search", gscBody, "Search Console · Ratgeber pages and the grade calculator, every language they exist in · Google reports with 2–3 days delay · index status checked nightly")) + "</div>");
+    html.push('<div class="grid">' + wide(card("Google Search", gscBody, "Search Console · Ratgeber pages and the grade calculator, every language they exist in · Google reports with 2–3 days delay · index status checked nightly", "gscPages")) + "</div>");
 
     // ── Search terms (Search Console query × page) and the SEO work list
     var st = d.searchTerms;
@@ -864,7 +891,7 @@ const DASHBOARD_JS = String.raw`
     else stBody = (st.status.ok ? "" : '<p class="bad">Last import failed: ' + esc(st.status.detail) + "</p>") +
       "<h3>Web search</h3>" + termsTable(st.web, "web search") +
       (st.image && st.image.terms ? "<h3>Image search</h3>" + termsTable(st.image, "image search") : "");
-    html.push('<div class="grid">' + wide(card("Top search terms", stBody, "Search Console · what people searched before they saw one of our pages · impressions ▲▼ vs the previous period · page that ranks = most impressions for the term · " + hidden)) + "</div>");
+    html.push('<div class="grid">' + wide(card("Top search terms", stBody, "Search Console · what people searched before they saw one of our pages · impressions ▲▼ vs the previous period · page that ranks = most impressions for the term · " + hidden, "gscTerms")) + "</div>");
 
     var KIND = {
       almost: ["Almost there", "position 4–20, ≥ 20 impressions → strengthen this page (depth, examples, FAQ, internal links)"],
@@ -889,11 +916,11 @@ const DASHBOARD_JS = String.raw`
     ], wl.rows, st.status ? "Nothing on the list: no term meets a rule in the last " + wl.days + " days of data." : "Built after the first import.");
     html.push('<div class="grid">' + wide(card("SEO work list", '<div class="stick">' + wlBody + "</div>",
       "rebuilt nightly from the last " + wl.days + " days of Search Console data" + (wl.builtAt ? " (" + esc(wl.builtAt.slice(0, 16).replace("T", " ")) + " UTC)" : "") +
-      " · biggest first · at each checkpoint, work the top 10 and log before/after in GROWTH-PLAN.md · hover a kind for its rule · " + hidden)) + "</div>");
+      " · biggest first · at each checkpoint, work the top 10 and log before/after in GROWTH-PLAN.md · hover a kind for its rule · " + hidden, "gscWork")) + "</div>");
 
     // ── Accounts & data (records)
     var t = rec.totals, a = rec.activation;
-    html.push(section("Accounts &amp; data", "Straight from the product tables — exact for all time, all platforms (these rows carry no platform)." + (d.traffic === "real" ? " Real users only." : "")));
+    html.push(section("Accounts &amp; data", "Straight from the product tables — exact for all time, all platforms (these rows carry no platform)." + (d.traffic === "real" ? " Real users only." : ""), "records"));
     html.push('<div class="grid">' +
       card("Totals", "<table>" +
         "<tr><td>Accounts</td><td class=\"n\">" + fmt(t.accounts) + ' <span class="muted">' + fmt(t.parents) + " parents · " + fmt(t.children) + " children</span></td></tr>" +
@@ -913,7 +940,7 @@ const DASHBOARD_JS = String.raw`
     // ── Website traffic: Cloudflare edge, everyone including bots
     if (d.edge) {
       var tr = d.edge;
-      html.push(section("Website traffic", "Every request Cloudflare saw, bots included. The numbers above count real visitors only.") + (tr.days.length
+      html.push(section("Website traffic", "Every request Cloudflare saw, bots included. The numbers above count real visitors only.", "edge") + (tr.days.length
         ? '<div class="grid">' +
             card("Visitors &amp; page views per day", lineChart(tr.days, [
               { key: "uniques", color: "var(--web)", name: "Unique visitors" },
@@ -929,14 +956,14 @@ const DASHBOARD_JS = String.raw`
           "</div>"
         : '<div class="card" style="margin-bottom:12px"><p class="muted">' + (feedOk.cf_traffic
           ? "Cloudflare connected ✓ — no traffic imported for this period."
-          : "Not connected yet. Needs a Cloudflare API token with <b>Zone → Analytics → Read</b> for bonifatus.com as the <code>CF_ANALYTICS_TOKEN</code> secret; the last 30 days fill in on the next import.") + "</p></div>"));
+          : "Not connected yet. Needs a Cloudflare API token with <b>Zone → Analytics → Read</b> for bonifatus.com as the <code>CF_ANALYTICS_TOKEN</code> secret; the last 30 days fill in on the next import.") + "</p>" + freshLine() + "</div>"));
     }
 
     // ── App quality: Android vitals
     if (d.vitals) {
       var vt = d.vitals, lv = vt.latest, rate = function (v) { return v == null ? "—" : (v * 100).toFixed(2) + "%"; };
       var flag = function (v, lim) { return v == null ? "" : v > lim ? '<span class="bad">▲ above Play\'s bad-behaviour line (' + rate(lim) + ")</span>" : '<span class="ok">✓ under Play\'s ' + rate(lim) + " line</span>"; };
-      html.push(section("App quality", "Android vitals from Google Play: crash and ANR rates of real devices.") + (vt.days.length
+      html.push(section("App quality", "Android vitals from Google Play: crash and ANR rates of real devices.", "vitals") + (vt.days.length
         ? '<div class="tiles">' +
             tile("User-perceived crash rate", rate(lv.crash_rate_user), flag(lv.crash_rate_user, vt.thresholds.crash_rate_user)) +
             tile("User-perceived ANR rate", rate(lv.anr_rate_user), flag(lv.anr_rate_user, vt.thresholds.anr_rate_user)) +
@@ -948,7 +975,7 @@ const DASHBOARD_JS = String.raw`
               '<div class="legend"><span><i class="dot" style="background:var(--bad)"></i>Crash (user-perceived)</span><span><i class="dot" style="background:var(--star)"></i>ANR (user-perceived)</span></div>', "last 30 days") + "</div>"
         : '<div class="card" style="margin-bottom:12px"><p class="muted">' + (feedOk.play_vitals
           ? "Reporting API connected ✓ — Play publishes crash and ANR rates only once enough users are active; they appear here automatically."
-          : "No vitals yet. Needs the <b>Google Play Developer Reporting API</b> switched on for the service account\'s Cloud project (see Store imports below).") + "</p></div>"));
+          : "No vitals yet. Needs the <b>Google Play Developer Reporting API</b> switched on for the service account\'s Cloud project (see Store imports below).") + "</p>" + freshLine() + "</div>"));
     }
 
     // ── Usage
@@ -983,7 +1010,7 @@ const DASHBOARD_JS = String.raw`
       "</div>");
 
     // ── Content
-    html.push(section("What people work on"));
+    html.push(section("What people work on", "", "grades"));
     html.push('<div class="grid">' +
       card("Top subjects", '<div class="scroll">' + table([
         { h: "Subject", f: function (r) { return esc(r.subject); } },
@@ -1019,7 +1046,7 @@ const DASHBOARD_JS = String.raw`
       card("Store sources", table([
         { h: "", f: function (r) { return dot(r.platform); } },
         { h: "Source / campaign", f: function (r) { return esc(String(r.metric).replace(/^src:/, "").replace(/^cmp:/, "campaign: ").replace(/^ref:/, "referrer: ")); } },
-        { h: "Downloads", n: 1, f: function (r) { return fmt(r.n); } }], ac.store, "Needs the App Store Analytics / Play reports feeds (see Store imports below)."), "App Store Analytics · Play acquisition") +
+        { h: "Downloads", n: 1, f: function (r) { return fmt(r.n); } }], ac.store, "Needs the App Store Analytics / Play reports feeds (see Store imports below)."), "App Store Analytics · Play acquisition", "downloads") +
       "</div>");
 
     // ── Feedback
@@ -1040,7 +1067,7 @@ const DASHBOARD_JS = String.raw`
       "<tr><td>Feedback form opened</td><td class=\"n\">" + fmt(fb.reviewPrompts.feedbackOpened) + "</td></tr>" +
       '<tr><td>Scans per saved report card <span class="muted">(re-scans = OCR trouble)</span></td><td class="n">' + (rd.saves ? (rd.scans / rd.saves).toFixed(2) : "—") + ' <span class="muted">' + fmt(rd.scans) + "/" + fmt(rd.saves) + "</span></td></tr>" +
       '<tr><td>Report cards edited after saving</td><td class="n">' + (rd.saves ? pct(rd.edits / rd.saves) : "—") + ' <span class="muted">' + fmt(rd.edits) + "</span></td></tr></table>";
-    html.push(section("Feedback &amp; ratings") + '<div class="grid">' +
+    html.push(section("Feedback &amp; ratings", "", "feedback") + '<div class="grid">' +
       card("In-app rating", appBody, "parents, 1–5 ★") +
       card("Result ratings", table([
         { h: "Rated", f: function (r) { return actionName(r.action); } },
@@ -1074,7 +1101,7 @@ const DASHBOARD_JS = String.raw`
         { h: "Feed", f: function (r) { return '<span style="white-space:nowrap">' + esc(r.source) + "</span>"; } },
         { h: "", f: function (r) { return r.ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'; } },
         { h: "Last run", f: function (r) { return '<span class="muted">' + ago(r.ran_at) + "</span>"; } },
-        { h: "Detail", f: function (r) { return '<span class="muted">' + esc(r.detail) + "</span>"; } }], h.imports, "Not run yet — first run ~2 min after deploy, then nightly 04:30 UTC."), "nightly 04:30 UTC")) +
+        { h: "Detail", f: function (r) { return '<span class="muted">' + esc(r.detail) + "</span>"; } }], h.imports, "Not run yet — first run ~2 min after deploy, then nightly 04:30 UTC."), "nightly 04:30 UTC", "imports")) +
       "</div>");
 
     document.getElementById("root").innerHTML = html.join("");
