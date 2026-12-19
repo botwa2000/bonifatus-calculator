@@ -136,10 +136,10 @@ describe('store import parsers', () => {
     })
   })
 
-  it('records an unrated listing as zero', () => {
+  it('records an unrated listing as unknown, not zero', () => {
     expect(parsePlayListing(unrated)).toEqual({
       name: 'Bonifatus',
-      count: 0,
+      count: null,
       avg: null,
       histogram: {},
       installs: null,

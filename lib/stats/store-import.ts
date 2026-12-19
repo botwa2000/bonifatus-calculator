@@ -541,6 +541,105 @@ const num = (v: unknown) => {
   return Number.isFinite(n) ? n : null
 }
 
+/**
+ * Both review feeds must give a review the same key, or it is stored (and counted)
+ * twice: the API has reviewId, the monthly file only a Console link that carries it
+ * (…/review-details?reviewId=<id>&…). Star-only rows have no link.
+ */
+export function bulkReviewId(link: string | undefined, millis: number, rating: number) {
+  const m = /[?&]reviewid=([^&#]+)/i.exec(link || '')
+  return m ? decodeURIComponent(m[1]) : link || `bulk:${millis}:${rating}`
+}
+
+/**
+ * Ratings + reviews reports: every month Play has written, every run, so a missed
+ * week or a late connection loses nothing (the reviews API only reaches back 7 days;
+ * store_reviews keeps rows for good). Play creates these files only with the first
+ * rating / review, so "no file" is a fact about the app, not an error: the number of
+ * files is stored (report_files:*) and the panel says so.
+ */
+export async function importPlayRatingReports(token: string, bucket: string) {
+  const notes: string[] = []
+  const found: string[] = []
+  const reports = [
+    ['ratings', `stats/ratings/ratings_${ANDROID_PACKAGE}_`, /_\d{6}_overview\.csv$/],
+    ['reviews', `reviews/reviews_${ANDROID_PACKAGE}_`, /_\d{6}\.csv$/],
+  ] as const
+  for (const [kind, prefix, match] of reports) {
+    let names: string[]
+    try {
+      names = (await gcsList(token, bucket, prefix)).filter((n) => match.test(n)).sort()
+    } catch (e) {
+      notes.push((e as Error).message) // unknown, so nothing is stored as "none"
+      continue
+    }
+    found.push(`${kind}: ${names.length ? `${names.length} months` : 'no Play report yet'}`)
+    await putMetric(daysAgo(0), 'android', `report_files:${kind}`, names.length)
+    for (const name of names) {
+      try {
+        for (const row of parseCsv(await gcsGet(token, bucket, name))) {
+          if (kind === 'ratings') {
+            // Daily and cumulative average; Play exports no rating count.
+            if (!row.Date) continue
+            const total = num(row['Total Average Rating'])
+            const daily = num(row['Daily Average Rating'])
+            if (total) await putMetric(row.Date, 'android', 'rating_avg_total', total)
+            if (daily) await putMetric(row.Date, 'android', 'rating_avg_day', daily)
+            continue
+          }
+          const rating = num(row['Star Rating'])
+          const millis = num(row['Review Submit Millis Since Epoch'])
+          if (!rating || !millis) continue
+          await upsertReview({
+            platform: 'android',
+            id: bulkReviewId(row['Review Link'], millis, rating),
+            createdAt: new Date(millis),
+            rating,
+            lang: row['Reviewer Language'],
+            title: row['Review Title'],
+            body: row['Review Text'],
+            version: row['App Version Name'],
+            replied:
+              row['Developer Reply Text'] !== undefined ? !!row['Developer Reply Text'] : undefined,
+          })
+        }
+      } catch (e) {
+        notes.push((e as Error).message)
+      }
+    }
+  }
+  return { notes, info: found.join(', ') }
+}
+
+/**
+ * Store-listing acquisitions and visitors per traffic source / UTM campaign.
+ * stats/store_performance replaced acquisition/retained_installers, which Play no
+ * longer writes. With few installs Play reports every source as "Other".
+ */
+export async function importPlayStorePerformance(token: string, bucket: string) {
+  const names = (
+    await gcsList(token, bucket, `stats/store_performance/store_performance_${ANDROID_PACKAGE}_`)
+  ).filter((n) => /_traffic_source\.csv$/.test(n))
+  const agg: Record<string, number> = {}
+  const add = (day: string, label: string, n: number | null) => {
+    if (n) agg[`${day}|${label}`] = (agg[`${day}|${label}`] || 0) + n
+  }
+  for (const name of names) {
+    for (const row of parseCsv(await gcsGet(token, bucket, name))) {
+      if (!row.Date) continue
+      const got = num(row['Store listing acquisitions'])
+      add(row.Date, `src:${row['Traffic source'] || 'Other'}`, got)
+      const utm = [row['UTM source'], row['UTM campaign']].filter((v) => v && v !== 'Other')
+      if (utm.length) add(row.Date, `cmp:${utm.join('/')}`, got)
+      add(row.Date, 'listing_visitors', num(row['Store listing visitors']))
+    }
+  }
+  for (const [k, v] of Object.entries(agg)) {
+    const i = k.indexOf('|')
+    await putMetric(k.slice(0, i), 'android', k.slice(i + 1), v)
+  }
+}
+
 async function importPlayReports() {
   const sa = playSa()
   if (!sa) throw new Error('PLAY_SERVICE_ACCOUNT_JSON not set')
@@ -582,84 +681,22 @@ async function importPlayReports() {
     } catch (e) {
       notes.push((e as Error).message)
     }
-
-    // Ratings: daily and cumulative average (Play exports no rating count).
-    try {
-      const csv = await gcsGet(
-        token,
-        bucket,
-        `stats/ratings/ratings_${ANDROID_PACKAGE}_${ym}_overview.csv`
-      )
-      for (const row of parseCsv(csv)) {
-        if (!row.Date) continue
-        const total = num(row['Total Average Rating'])
-        const daily = num(row['Daily Average Rating'])
-        if (total) await putMetric(row.Date, 'android', 'rating_avg_total', total)
-        if (daily) await putMetric(row.Date, 'android', 'rating_avg_day', daily)
-      }
-    } catch (e) {
-      notes.push((e as Error).message)
-    }
-
-    // Written reviews (full history, unlike the 7-day reviews API).
-    try {
-      const csv = await gcsGet(token, bucket, `reviews/reviews_${ANDROID_PACKAGE}_${ym}.csv`)
-      for (const row of parseCsv(csv)) {
-        const rating = num(row['Star Rating'])
-        const millis = num(row['Review Submit Millis Since Epoch'])
-        if (!rating || !millis) continue
-        await upsertReview({
-          platform: 'android',
-          id: row['Review Link'] || `bulk:${millis}:${rating}`,
-          createdAt: new Date(millis),
-          rating,
-          lang: row['Reviewer Language'],
-          title: row['Review Title'],
-          body: row['Review Text'],
-          version: row['App Version Name'],
-          replied:
-            row['Developer Reply Text'] !== undefined ? !!row['Developer Reply Text'] : undefined,
-        })
-      }
-    } catch (e) {
-      notes.push((e as Error).message)
-    }
-
-    // Acquisition: store-listing acquisitions per channel and per UTM campaign.
-    const acq = await gcsList(
-      token,
-      bucket,
-      `acquisition/retained_installers/retained_installers_${ANDROID_PACKAGE}_${ym}_`
-    ).catch((e: Error) => {
-      notes.push(e.message)
-      return [] as string[]
-    })
-    for (const name of acq) {
-      const kind = /_channel\.csv$/.test(name)
-        ? 'channel'
-        : /_utm_tagged\.csv$/.test(name)
-          ? 'utm'
-          : null
-      if (!kind) continue
-      const agg: Record<string, number> = {}
-      for (const row of parseCsv(await gcsGet(token, bucket, name))) {
-        const n = num(row.Installers ?? row['Store listing acquisitions'])
-        if (!row.Date || !n) continue
-        const label =
-          kind === 'channel'
-            ? `src:${row['Acquisition Channel'] || 'Other'}`
-            : `cmp:${[row['UTM Source'], row['UTM Campaign']].filter(Boolean).join('/') || '(none)'}`
-        agg[`${row.Date}|${label}`] = (agg[`${row.Date}|${label}`] || 0) + n
-      }
-      for (const [k, v] of Object.entries(agg)) {
-        const i = k.indexOf('|')
-        await putMetric(k.slice(0, i), 'android', k.slice(i + 1), v)
-      }
-    }
   }
-  // A report for the current month may not exist on the 1st — only fail if nothing worked.
-  if (notes.length >= 6) throw new Error(notes.slice(0, 3).join(' | '))
-  return notes.length ? `partial: ${notes.slice(0, 2).join(' | ')}` : `months ${months.join(', ')}`
+  // The current month's installs file may not exist on the 1st.
+  const noInstalls = notes.length >= months.length
+  const ratings = await importPlayRatingReports(token, bucket)
+  notes.push(...ratings.notes)
+  let noListing = false
+  try {
+    await importPlayStorePerformance(token, bucket)
+  } catch (e) {
+    noListing = true
+    notes.push((e as Error).message)
+  }
+  // Nothing worked at all: no access.
+  if (noInstalls && noListing && !ratings.info) throw new Error(notes.slice(0, 3).join(' | '))
+  const info = [`installs ${months.join(', ')}`, ratings.info].filter(Boolean).join(', ')
+  return notes.length ? `partial: ${notes.slice(0, 2).join(' | ')} · ${info}` : info
 }
 
 /**
@@ -667,7 +704,8 @@ async function importPlayReports() {
  * histogram (the APIs expose neither the count nor the histogram). Parsed
  * strictly: the JSON-LD SoftwareApplication block must be present or the run
  * fails loudly instead of storing a wrong number. Play shows no aggregate
- * rating until an app has enough ratings — that is recorded as 0, not an error.
+ * rating until an app has enough ratings: that is "unknown" (count null, nothing
+ * stored), neither 0 nor an error.
  */
 export function parsePlayListing(html: string) {
   const blocks = [
@@ -699,7 +737,7 @@ export function parsePlayListing(html: string) {
   }
   return {
     name: blocks[0].name as string,
-    count: agg ? Number(agg.ratingCount) : 0,
+    count: agg ? Number(agg.ratingCount) : null,
     avg: agg ? Number(agg.ratingValue) : null,
     histogram,
     installs,
@@ -721,7 +759,7 @@ async function importPlayListing() {
   if (res.status !== 200) throw new Error(`Play listing HTTP ${res.status}`)
   const r = parsePlayListing(await res.text())
   const day = daysAgo(0)
-  await putMetric(day, 'android', 'rating_count_total', r.count)
+  if (r.count !== null) await putMetric(day, 'android', 'rating_count_total', r.count)
   if (r.avg !== null) await putMetric(day, 'android', 'rating_avg_total', r.avg)
   for (const [star, n] of Object.entries(r.histogram))
     await putMetric(day, 'android', `hist:${star}`, n)

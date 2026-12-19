@@ -295,6 +295,13 @@ async function records(w: Window, t: Tables, bucket: Bucket) {
 }
 
 // ── Store ratings & downloads ────────────────────────────────────────────────
+/**
+ * Until 2026-12-20 "Play shows no public rating" was stored as 0 ratings. Play never
+ * publishes a 0, so those rows mean "unknown" and are left out.
+ */
+const KNOWN_RATING = `NOT (platform = 'android' AND metric = 'rating_count_total' AND value = 0)`
+const HAS_TEXT = `COALESCE(title, '') || COALESCE(body, '') <> ''`
+
 async function store(w: Window, p: string, t: Tables) {
   const plats = p === 'all' ? ['ios', 'android'] : p === 'web' ? [] : [p]
   if (!plats.length) return { downloads: {}, prevDownloads: {}, reviews: null }
@@ -309,15 +316,16 @@ async function store(w: Window, p: string, t: Tables) {
         [w.from, w.prevFrom, w.to, plats, w.prevTo]
       ),
       q(
-        `SELECT DISTINCT ON (platform, metric) platform, metric, value
-           FROM store_daily WHERE metric IN ('rating_count_total', 'rating_avg_total', 'installs_total', 'installs_public', 'active_devices')
-            AND platform = ANY($1)
+        `SELECT DISTINCT ON (platform, metric) platform, metric, value, day::text
+           FROM store_daily WHERE metric IN ('rating_count_total', 'rating_avg_total', 'installs_total', 'installs_public', 'active_devices',
+                  'report_files:ratings', 'report_files:reviews')
+            AND platform = ANY($1) AND ${KNOWN_RATING}
           ORDER BY platform, metric, day DESC`,
         [plats]
       ),
       q(
-        `SELECT platform, COUNT(*) AS n, AVG(rating)::float AS avg,
-                COUNT(*) FILTER (WHERE created_at >= $2) AS n_period
+        `SELECT platform, COUNT(*) FILTER (WHERE ${HAS_TEXT}) AS n, COUNT(*) AS rows, AVG(rating)::float AS avg,
+                COUNT(*) FILTER (WHERE created_at >= $2 AND ${HAS_TEXT}) AS n_period
            FROM store_reviews WHERE platform = ANY($1) GROUP BY platform`,
         [plats, w.from]
       ),
@@ -343,12 +351,12 @@ async function store(w: Window, p: string, t: Tables) {
       q(
         `SELECT day::text, platform, metric, value FROM store_daily
           WHERE metric IN ('rating_count_total', 'rating_avg_total') AND platform = ANY($1)
-            AND day >= $2::date AND day < $3::date ORDER BY day`,
+            AND day >= $2::date AND day < $3::date AND ${KNOWN_RATING} ORDER BY day`,
         [plats, w.from, w.to]
       ),
       q(
         `SELECT DISTINCT ON (platform, metric) platform, metric, value FROM store_daily
-          WHERE metric IN ('rating_count_total', 'rating_avg_total') AND platform = ANY($1) AND day < $2::date
+          WHERE metric IN ('rating_count_total', 'rating_avg_total') AND platform = ANY($1) AND day < $2::date AND ${KNOWN_RATING}
           ORDER BY platform, metric, day DESC`,
         [plats, w.from]
       ),
@@ -382,6 +390,10 @@ async function store(w: Window, p: string, t: Tables) {
     ratingsAtStart: number | null
     avgAtStart: number | null
     ratingsIsWrittenOnly?: boolean
+    reviewRows: number
+    /** Monthly Play report files found: 0 = Google has none yet, missing = not read. */
+    reportFiles?: Record<string, number>
+    reportsCheckedOn?: string
   }
   const per: Record<string, PerPlatform> = {}
   for (const pl of plats)
@@ -389,6 +401,7 @@ async function store(w: Window, p: string, t: Tables) {
       ratings: null,
       avg: null,
       written: 0,
+      reviewRows: 0,
       writtenAvg: null,
       writtenPeriod: 0,
       installsTotal: null,
@@ -429,19 +442,23 @@ async function store(w: Window, p: string, t: Tables) {
     if (r.metric === 'installs_total' || r.metric === 'installs_public')
       t.installsTotal = Math.max(t.installsTotal ?? 0, int(r.value))
     if (r.metric === 'active_devices') t.activeDevices = int(r.value)
+    if ((r.metric as string).startsWith('report_files:')) {
+      ;(t.reportFiles ||= {})[(r.metric as string).slice(13)] = int(r.value)
+      t.reportsCheckedOn = r.day as string
+    }
   }
   for (const r of written)
     Object.assign(per[r.platform as string], {
       written: int(r.n),
+      reviewRows: int(r.rows),
       writtenAvg: r.avg as number,
       writtenPeriod: int(r.n_period),
     })
-  // No store total yet (feed not run) → the written-review count is the floor.
-  // Play hides its public total until an app has enough ratings, so written
-  // reviews can exceed the listing's 0 — the larger number is the honest one.
+  // No store total yet → the imported reviews are the floor. Nothing published and
+  // no review → stays null ("no ratings yet"), never a 0.
   for (const t of Object.values(per)) {
-    if (t.ratings === null || t.written > t.ratings) {
-      t.ratings = t.written
+    if (t.reviewRows > (t.ratings || 0)) {
+      t.ratings = t.reviewRows
       t.ratingsIsWrittenOnly = true
     }
     if (t.avg === null) t.avg = t.writtenAvg

@@ -350,6 +350,18 @@ const DASHBOARD_JS = String.raw`
     return '<span class="' + (d >= 0 ? "up" : "down") + '">' + (d >= 0 ? "▲" : "▼") + " " + Math.abs(d * 100).toFixed(0) + "%</span> vs prev";
   }
   function join() { return Array.prototype.filter.call(arguments, Boolean).join(" · "); }
+  // Google Play without a published rating count: say what Google has, not "0".
+  // reportFiles = how many monthly ratings / reviews files the bucket holds.
+  function playRatingState(t) {
+    var f = t.reportFiles, on = t.reportsCheckedOn ? " (checked " + String(t.reportsCheckedOn).slice(0, 10) + ")" : "";
+    if (!f || f.ratings == null) return { short: "ratings not read yet", long: "The Play ratings report has not been read yet, so the number of ratings is unknown. See Store imports." };
+    if (!f.ratings) return { short: "no ratings report yet", long: "Google has no ratings report for this app yet" + on + ". It creates one with the first rating; every month is then imported." };
+    return { short: "count not public yet", long: "Rated on Google Play, but Google publishes the number of ratings only once there are enough" + on + ". The average comes from its monthly reports (" + f.ratings + " so far)." };
+  }
+  function ratingCount(p, t) {
+    if (t.ratings == null) return p === "android" ? esc(playRatingState(t).short) : "no ratings yet";
+    return fmt(t.ratings) + (t.ratingsIsWrittenOnly ? " reviews" : " ratings");
+  }
   function stars(n) { var r = Math.round(n || 0); return '<span class="stars">' + "★★★★★".slice(0, r) + '<span class="muted">' + "★★★★★".slice(r) + "</span></span>"; }
   function tile(k, v, s) { return '<div class="tile"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + (s || "&nbsp;") + "</div></div>"; }
   // Usage columns of periods before tracking started are unknown, not zero.
@@ -665,9 +677,9 @@ const DASHBOARD_JS = String.raw`
       (rv && rv.perPlatform.android && rv.perPlatform.android.installsTotal != null ? tile("Google Play installs", fmt(rv.perPlatform.android.installsTotal), "lifetime, all countries") : "") +
       (d.edge && d.edge.days.length ? tile("Site visitors", fmt(Math.round(d.edge.totals.uniquesPerDay)) + "/day", fmt(d.edge.totals.pageviews) + " page views · Cloudflare") : "") +
       (rv ? Object.keys(rv.perPlatform).map(function (p) {
-        var t = rv.perPlatform[p], gained = t.ratingsAtStart == null ? null : t.ratings - t.ratingsAtStart;
+        var t = rv.perPlatform[p], gained = t.ratingsAtStart == null || t.ratings == null ? null : t.ratings - t.ratingsAtStart;
         return tile(p === "ios" ? "App Store rating" : "Google Play rating", t.avg ? t.avg.toFixed(2) + " ★" : "—",
-          fmt(t.ratings) + (t.ratingsIsWrittenOnly ? " written reviews" : " ratings") + (gained ? ' · <span class="up">+' + fmt(gained) + "</span> in range" : ""));
+          ratingCount(p, t) + (gained ? ' · <span class="up">+' + fmt(gained) + "</span> in range" : ""));
       }).join("") + (Object.keys(rv.perPlatform).length > 1 ? tile("Store ratings total", fmt(rv.total), rv.avg ? stars(rv.avg) + " " + rv.avg.toFixed(2) + " weighted" : "no ratings yet") : "") : "") +
       tile("In-app rating", d.feedback.app.avg ? d.feedback.app.avg.toFixed(2) + " ★" : "—", fmt(d.feedback.app.n) + " ratings in range") +
       tile("Retention", pct(d.retention.d1) + " / " + pct(d.retention.d7), "D1 / D7 · D30 " + pct(d.retention.d30) + " · cohorts " + fmt(d.retention.d1Base) + " / " + fmt(d.retention.d7Base) + " / " + fmt(d.retention.d30Base)) +
@@ -683,18 +695,18 @@ const DASHBOARD_JS = String.raw`
       Object.keys(rv.perPlatform).forEach(function (p) { var hh = rv.perPlatform[p].histogram || {}; Object.keys(hh).forEach(function (x) { if (hh[x] > maxH) maxH = hh[x]; }); });
       var storeCards = Object.keys(rv.perPlatform).map(function (p) {
         var t = rv.perPlatform[p], hh = t.histogram || {};
-        var gained = t.ratingsAtStart == null ? null : t.ratings - t.ratingsAtStart;
+        var gained = t.ratingsAtStart == null || t.ratings == null ? null : t.ratings - t.ratingsAtStart;
         var avgMove = t.avgAtStart != null && t.avg != null ? t.avg - t.avgAtStart : null;
         var histRows = t.histogramSource ? [5, 4, 3, 2, 1].map(function (s) {
           var v = hh[s] || 0;
           return '<tr><td class="nw">' + s + ' <span class="stars">★</span></td><td style="width:70%"><div class="bar" style="width:' + (100 * v / maxH).toFixed(1) + '%;background:var(--star)"></div></td><td class="n">' + fmt(v) + "</td></tr>";
         }).join("") : "";
         var note = t.histogramSource ? "" : p === "android"
-          ? '<p class="muted" style="margin-top:6px">Google Play shows no public rating yet — it appears once enough people have rated the app.</p>'
+          ? '<p class="muted" style="margin-top:6px">' + esc(playRatingState(t).long) + "</p>"
           : '<p class="muted" style="margin-top:6px">Apple publishes only the count and average; the star split comes from written reviews' + (feedOk.asc_reviews ? "" : " (needs the App Store Connect key)") + ".</p>";
         return card(p === "ios" ? "App Store" : "Google Play",
           '<p><span class="big">' + (t.avg ? t.avg.toFixed(2) : "—") + "</span> " + (t.avg ? stars(t.avg) : "") + "</p>" +
-          '<p class="muted" style="margin-bottom:8px">' + fmt(t.ratings) + (t.ratingsIsWrittenOnly ? " written reviews" : " ratings") +
+          '<p class="muted" style="margin-bottom:8px">' + ratingCount(p, t) +
           (gained != null ? " · " + (gained > 0 ? '<span class="up">+' + fmt(gained) + "</span>" : "±0") + " in range" : "") +
           (avgMove ? " · avg " + (avgMove > 0 ? '<span class="up">▲' : '<span class="down">▼') + Math.abs(avgMove).toFixed(2) + "</span>" : "") +
           " · " + fmt(t.written) + " written (" + fmt(t.writtenPeriod) + " new)" +
