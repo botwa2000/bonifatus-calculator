@@ -448,7 +448,10 @@ export default function ParentChildrenPage() {
                                 <span
                                   className={`rounded-full px-2 py-1 ${(pendingPoints[connection.childId] ?? 0) > 0 ? 'bg-green-50 text-green-700 dark:bg-green-900/40 dark:text-green-200' : 'bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200'}`}
                                 >
-                                  {t('pendingBonus', { value: pendingBonus })}
+                                  {t('pendingBonus', {
+                                    value: pendingBonus,
+                                    count: pendingPoints[connection.childId] ?? 0,
+                                  })}
                                 </span>
                                 <span className="rounded-full bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 px-2 py-1">
                                   {t('updated', { date: lastUpdated })}
@@ -569,6 +572,7 @@ export default function ParentChildrenPage() {
                                                       {t('totalLabel')}:{' '}
                                                       {t('totalPts', {
                                                         pts: term.total_bonus_points.toFixed(2),
+                                                        count: term.total_bonus_points,
                                                       })}
                                                     </span>
                                                   </div>

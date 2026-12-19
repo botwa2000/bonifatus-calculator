@@ -1,24 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../core/theme/app_colors.dart';
+import '../l10n/app_localizations.dart';
 
 /// Format bonus points: show integer when whole number, one decimal otherwise.
 /// e.g. 58.5 → "58.5", 60.0 → "60", 4.5 → "4.5"
 String fmtPts(double pts) =>
     pts % 1 == 0 ? pts.toInt().toString() : pts.toStringAsFixed(1);
 
-/// Return pts as num — int for whole numbers, double for decimals.
-/// Pass to l10n methods typed as `num` so "4" prints not "4.0".
-num ptsPrecise(double pts) => pts % 1 == 0 ? pts.toInt() : pts;
+/// Points in the app language: the number with its unit in the right plural form.
+extension PointsText on AppLocalizations {
+  /// The number alone with the locale's decimal separator: "58,5".
+  String pointsNumber(double pts) => localizeDecimal(fmtPts(pts), localeName);
+
+  /// The unit alone, matching [pts]: "балл", "балла", "баллов".
+  String pointsUnit(double pts) => ptsUnit(_pluralCount(pts));
+
+  /// "56 pts", "1 pt", "56 баллов".
+  String points(double pts) => '${pointsNumber(pts)} ${pointsUnit(pts)}';
+
+  /// gen-l10n picks plural forms for whole numbers only, so a fraction borrows the count
+  /// whose form it shares: 2 ("1.5 pts", "5,5 балла"), or in French its whole part ("1,5 pt").
+  int _pluralCount(double pts) {
+    final shown = double.parse(fmtPts(pts)).abs();
+    if (shown % 1 == 0) return shown.toInt();
+    return localeName.startsWith('fr') ? shown.truncate() : 2;
+  }
+}
 
 /// Format bonus with correct sign: "+3 pts", "0 pts", "-1.5 pts"
-String fmtBonusText(double bonus, String ptsAbbr) {
-  final abs = bonus.abs();
-  final str = abs % 1 == 0 ? abs.toInt().toString() : abs.toStringAsFixed(1);
-  if (bonus > 0) return '+$str $ptsAbbr';
-  if (bonus < 0) return '-$str $ptsAbbr';
-  return '0 $ptsAbbr';
-}
+String fmtBonusText(double bonus, AppLocalizations l10n) =>
+    bonus > 0 ? '+${l10n.points(bonus)}' : l10n.points(bonus);
 
 /// Color for a bonus value: green for positive, amber for zero, red for negative.
 Color bonusColor(double bonus) {

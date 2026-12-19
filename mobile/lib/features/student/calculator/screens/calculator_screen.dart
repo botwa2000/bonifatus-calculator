@@ -1071,7 +1071,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
 
               // Bonus
               Text(
-                fmtBonusText(bonus, l10n.ptsAbbr),
+                fmtBonusText(bonus, l10n),
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -1263,7 +1263,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${localizeDecimal(fmtPts(total), Localizations.localeOf(context).languageCode)} ${l10n.ptsAbbr}',
+                        l10n.points(total),
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.w800,

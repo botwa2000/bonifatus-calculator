@@ -269,11 +269,11 @@ class _ActionCenter extends ConsumerWidget {
 
     final allUnsettled = children
         .expand((c) => c.grades
-            .where((g) => g.settlementStatus == 'unsettled')
+            .pending
             .map<_Entry>((g) => (child: c, grade: g)))
         .toList();
 
-    final totalUnsettledPts = allUnsettled.fold<double>(0.0, (s, e) => s + e.grade.bonusPoints);
+    final totalUnsettledPts = allUnsettled.map((e) => e.grade).pendingPoints;
 
     _Entry? topPending;
     if (allUnsettled.isNotEmpty) {
@@ -400,7 +400,7 @@ class _UnsettledBanner extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n.homeUnsettledBannerTitle(ptsPrecise(pts)),
+                      l10n.homeUnsettledBannerTitle(l10n.points(pts)),
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w800,
@@ -702,7 +702,7 @@ class _ChildCardState extends State<_ChildCard> {
                   color: totalPts > 0 ? AppColors.success : AppColors.warning),
               const SizedBox(width: 4),
               Text(
-                l10n.homeChildPts(ptsPrecise(totalPts)),
+                l10n.points(totalPts),
                 style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,

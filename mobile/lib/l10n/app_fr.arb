@@ -305,7 +305,7 @@
   "parentInsightsChildren": "Enfants",
   "insightsReadyToSettle": "À régler",
   "insightsRecentActivity": "Activité récente",
-  "insightsPendingPts": "Points en attente",
+  "insightsPendingPts": "En attente",
   "insightsUnsettledGrades": "Non réglé",
   "insightsToday": "Aujourd'hui",
   "insightsYesterday": "Hier",
@@ -321,26 +321,8 @@
   "insightsNotes": "notes",
   "navHome": "Accueil",
   "navCalculator": "Calculatrice",
-  "parentDashboardChildSubtitle": "{count} notes · {pts} pts en attente",
-  "@parentDashboardChildSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeActionCenterSubtitle": "Voici ce qui nécessite votre attention",
-  "homeUnsettledBannerTitle": "{pts} pts prêts à régler",
-  "@homeUnsettledBannerTitle": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
+  "homeUnsettledBannerTitle": "{points} à régler",
   "homeUnsettledBannerSub": "{count} éléments en attente",
   "@homeUnsettledBannerSub": {
     "placeholders": {
@@ -371,15 +353,14 @@
   "childrenGradesCount": "{count, plural, =1{{count} note} other{{count} notes}}",
   "childrenUnsettledCount": "{count, plural, =0{tout réglé} =1{1 en attente} other{{count} en attente}}",
   "childrenView": "Voir",
-  "childrenPtsPending": "{pts} pts en attente",
+  "childrenPtsPending": "{points} en attente",
   "subjectFallback": "Matière",
   "genericFailedError": "Erreur : {error}",
   "errorLoadingConfig": "Impossible de charger la configuration",
   "forgotPasswordCooldownMessage": "Veuillez attendre {seconds} secondes avant de demander un autre code.",
-  "notesNetPointsLabel": "Net : {pts} pts",
+  "notesNetPointsLabel": "Net : {points}",
   "childrenInviteCode": "Code : {code}",
-  "ptsAbbr": "pts",
-  "bonusPtsLabel": "pts bonus",
+  "ptsUnit": "{count, plural, one{pt} other{pts}}",
   "totalGradesLabel": "notes au total",
   "classLabel": "Classe",
   "genericRequestFailed": "Échec de la requête",
@@ -431,7 +412,7 @@
   "settingsChildBirthday": "Date de naissance",
   "settingsChildSchool": "École",
   "settingsChildNotSpecified": "Non renseigné",
-  "settingsChildStats": "{grades} notes · {pts} pts au total · {pending} en attente",
+  "settingsChildStats": "{grades} · {points} au total · {pending} en attente",
   "settleTitle": "Régler",
   "settleTabPending": "En attente",
   "settleTabHistory": "Historique",
@@ -447,7 +428,7 @@
   "settlePackageItems": "{count, plural, =1{1 élément} other{{count} éléments}}",
   "settlePackageButton": "Régler le paquet",
   "settleConfirmTitle": "Confirmer le règlement",
-  "settleConfirmBody": "Transférer {pts} pts à {childName}",
+  "settleConfirmBody": "Transférer {points} à {childName}",
   "settleConfirmButton": "Confirmer",
   "settleSuccess": "Paquet réglé !",
   "settlePeriodLabel": "Regroupement des périodes",
@@ -475,14 +456,6 @@
   "insightsBestGrade": "Meilleure note",
   "insightsWorstGrade": "Note la plus basse",
   "insightsNoStreak": "Commencez votre série !",
-  "homeChildPts": "{pts} pts",
-  "@homeChildPts": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeChildGrades": "{count, plural, =1{1 note} other{{count} notes}}",
   "@homeChildGrades": {
     "placeholders": {

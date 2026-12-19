@@ -104,13 +104,9 @@ class _ParentInsightsScreenState extends ConsumerState<ParentInsightsScreen> {
               .toList()
             ..sort((a, b) => b.grade.gradedAt.compareTo(a.grade.gradedAt));
 
-          final unsettledGrades = allGrades
-              .where((e) => e.grade.settlementStatus == 'unsettled')
-              .toList();
-
-          final totalUnsettledPts =
-              unsettledGrades.fold<double>(0.0, (s, e) => s + e.grade.bonusPoints);
-          final totalUnsettledItems = unsettledGrades.length;
+          final visibleGrades = allGrades.map((e) => e.grade);
+          final totalUnsettledPts = visibleGrades.pendingPoints;
+          final totalUnsettledItems = visibleGrades.pending.length;
 
           return RefreshIndicator(
             onRefresh: () async => ref.invalidate(childrenQuickGradesProvider),
@@ -264,7 +260,7 @@ class _SummaryBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Expanded(child: _BannerStat(value: fmtPts(unsettledPts), unit: l10n.ptsAbbr, label: l10n.insightsPendingPts)),
+          Expanded(child: _BannerStat(value: l10n.pointsNumber(unsettledPts), unit: l10n.pointsUnit(unsettledPts), label: l10n.insightsPendingPts)),
           Container(width: 1, height: 36, color: Colors.white24),
           Expanded(child: _BannerStat(value: '$unsettledCount', label: l10n.insightsUnsettledGrades)),
           Container(width: 1, height: 36, color: Colors.white24),
@@ -342,7 +338,7 @@ class _SettleNavigationCard extends StatelessWidget {
                     style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: cs.onSurface),
                   ),
                   Text(
-                    '+${fmtPts(pts)} ${l10n.ptsAbbr} ${l10n.parentInsightsPending.toLowerCase()}',
+                    '${fmtBonusText(pts, l10n)} ${l10n.parentInsightsPending.toLowerCase()}',
                     style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                   ),
                 ],
@@ -431,7 +427,7 @@ class _ActivityRow extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(fmtBonusText(grade.bonusPoints, l10n.ptsAbbr),
+              Text(fmtBonusText(grade.bonusPoints, l10n),
                   style: TextStyle(
                       fontSize: 13, fontWeight: FontWeight.w700, color: bonusColor(grade.bonusPoints))),
               if (isSettled)

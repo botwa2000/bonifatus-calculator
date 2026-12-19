@@ -819,7 +819,7 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
 
     final totalGrades = grades?.grades.length ?? 0;
     final totalPts = grades?.grades.fold<double>(0.0, (s, g) => s + g.bonusPoints) ?? 0.0;
-    final pendingPts = grades?.totalPendingPoints ?? 0.0;
+    final pendingPts = grades?.grades.pendingPoints ?? 0.0;
 
     return ExpansionTile(
       tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -854,7 +854,8 @@ class _ParentSettingsScreenState extends ConsumerState<ParentSettingsScreen> {
         Divider(height: 1, color: cs.outlineVariant),
         const SizedBox(height: 10),
         Text(
-          l10n.settingsChildStats(totalGrades, ptsPrecise(totalPts), ptsPrecise(pendingPts)),
+          l10n.settingsChildStats(
+              l10n.childrenGradesCount(totalGrades), l10n.points(totalPts), l10n.pointsNumber(pendingPts)),
           style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
         ),
       ],

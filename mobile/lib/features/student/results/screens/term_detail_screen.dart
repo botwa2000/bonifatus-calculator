@@ -323,7 +323,7 @@ class TermDetailScreen extends ConsumerWidget {
                             const SizedBox(width: 24),
                             _Stat(
                               label: l10n.termDetailBonus,
-                              value: fmtBonusText(term.totalBonusPoints, l10n.ptsAbbr),
+                              value: fmtBonusText(term.totalBonusPoints, l10n),
                               color: bonusColor(term.totalBonusPoints),
                             ),
                             const SizedBox(width: 24),
@@ -380,7 +380,7 @@ class TermDetailScreen extends ConsumerWidget {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  fmtBonusText(subject.bonusPoints, l10n.ptsAbbr),
+                                  fmtBonusText(subject.bonusPoints, l10n),
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: bonusColor(subject.bonusPoints),

@@ -1933,7 +1933,7 @@ abstract class AppLocalizations {
   /// No description provided for @insightsPendingPts.
   ///
   /// In en, this message translates to:
-  /// **'Pending pts'**
+  /// **'Pending'**
   String get insightsPendingPts;
 
   /// No description provided for @insightsUnsettledGrades.
@@ -1984,12 +1984,6 @@ abstract class AppLocalizations {
   /// **'Calculator'**
   String get navCalculator;
 
-  /// No description provided for @parentDashboardChildSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} grades · {pts} pts pending'**
-  String parentDashboardChildSubtitle(int count, num pts);
-
   /// No description provided for @homeActionCenterSubtitle.
   ///
   /// In en, this message translates to:
@@ -1999,8 +1993,8 @@ abstract class AppLocalizations {
   /// No description provided for @homeUnsettledBannerTitle.
   ///
   /// In en, this message translates to:
-  /// **'{pts} pts ready to settle'**
-  String homeUnsettledBannerTitle(num pts);
+  /// **'{points} ready to settle'**
+  String homeUnsettledBannerTitle(String points);
 
   /// No description provided for @homeUnsettledBannerSub.
   ///
@@ -2143,8 +2137,8 @@ abstract class AppLocalizations {
   /// No description provided for @childrenPtsPending.
   ///
   /// In en, this message translates to:
-  /// **'{pts} pts pending'**
-  String childrenPtsPending(num pts);
+  /// **'{points} pending'**
+  String childrenPtsPending(String points);
 
   /// No description provided for @subjectFallback.
   ///
@@ -2173,8 +2167,8 @@ abstract class AppLocalizations {
   /// No description provided for @notesNetPointsLabel.
   ///
   /// In en, this message translates to:
-  /// **'Net: {pts} pts'**
-  String notesNetPointsLabel(String pts);
+  /// **'Net: {points}'**
+  String notesNetPointsLabel(String points);
 
   /// No description provided for @childrenInviteCode.
   ///
@@ -2182,17 +2176,11 @@ abstract class AppLocalizations {
   /// **'Code: {code}'**
   String childrenInviteCode(String code);
 
-  /// No description provided for @ptsAbbr.
+  /// Unit after a number of points. Use l10n.points(value), which also formats the number.
   ///
   /// In en, this message translates to:
-  /// **'pts'**
-  String get ptsAbbr;
-
-  /// No description provided for @bonusPtsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'bonus pts'**
-  String get bonusPtsLabel;
+  /// **'{count, plural, one{pt} other{pts}}'**
+  String ptsUnit(int count);
 
   /// No description provided for @totalGradesLabel.
   ///
@@ -2419,8 +2407,8 @@ abstract class AppLocalizations {
   /// No description provided for @settingsChildStats.
   ///
   /// In en, this message translates to:
-  /// **'{grades} grades · {pts} pts total · {pending} pending'**
-  String settingsChildStats(int grades, num pts, num pending);
+  /// **'{grades} · {points} total · {pending} pending'**
+  String settingsChildStats(String grades, String points, String pending);
 
   /// No description provided for @settleTitle.
   ///
@@ -2515,8 +2503,8 @@ abstract class AppLocalizations {
   /// No description provided for @settleConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Transfer {pts} pts to {childName}'**
-  String settleConfirmBody(num pts, String childName);
+  /// **'Transfer {points} to {childName}'**
+  String settleConfirmBody(String points, String childName);
 
   /// No description provided for @settleConfirmButton.
   ///
@@ -2637,12 +2625,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start your streak!'**
   String get insightsNoStreak;
-
-  /// No description provided for @homeChildPts.
-  ///
-  /// In en, this message translates to:
-  /// **'{pts} pts'**
-  String homeChildPts(num pts);
 
   /// No description provided for @homeChildGrades.
   ///

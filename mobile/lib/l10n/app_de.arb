@@ -305,7 +305,7 @@
   "parentInsightsChildren": "Kinder",
   "insightsReadyToSettle": "Abzurechnen",
   "insightsRecentActivity": "Aktuelle Aktivität",
-  "insightsPendingPts": "Ausstehende Pkt.",
+  "insightsPendingPts": "Ausstehend",
   "insightsUnsettledGrades": "Offen",
   "insightsToday": "Heute",
   "insightsYesterday": "Gestern",
@@ -321,26 +321,8 @@
   "insightsNotes": "Noten",
   "navHome": "Start",
   "navCalculator": "Rechner",
-  "parentDashboardChildSubtitle": "{count} Noten · {pts} Pkt. ausstehend",
-  "@parentDashboardChildSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeActionCenterSubtitle": "Das braucht deine Aufmerksamkeit",
-  "homeUnsettledBannerTitle": "{pts} Pkt. zum Auszahlen bereit",
-  "@homeUnsettledBannerTitle": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
+  "homeUnsettledBannerTitle": "{points} zum Auszahlen bereit",
   "homeUnsettledBannerSub": "{count} offene Posten",
   "@homeUnsettledBannerSub": {
     "placeholders": {
@@ -371,15 +353,14 @@
   "childrenGradesCount": "{count, plural, =1{{count} Note} other{{count} Noten}}",
   "childrenUnsettledCount": "{count, plural, =0{alles bezahlt} =1{1 offen} other{{count} offen}}",
   "childrenView": "Ansehen",
-  "childrenPtsPending": "{pts} Pkt. ausstehend",
+  "childrenPtsPending": "{points} ausstehend",
   "subjectFallback": "Fach",
   "genericFailedError": "Fehler: {error}",
   "errorLoadingConfig": "Konfiguration konnte nicht geladen werden",
   "forgotPasswordCooldownMessage": "Bitte warte {seconds} Sekunden, bevor du einen neuen Code anforderst.",
-  "notesNetPointsLabel": "Netto: {pts} Pkt.",
+  "notesNetPointsLabel": "Netto: {points}",
   "childrenInviteCode": "Code: {code}",
-  "ptsAbbr": "Pkt",
-  "bonusPtsLabel": "Bonuspkt",
+  "ptsUnit": "{count, plural, one{Pkt.} other{Pkt.}}",
   "totalGradesLabel": "Noten gesamt",
   "classLabel": "Klasse",
   "genericRequestFailed": "Anfrage fehlgeschlagen",
@@ -431,7 +412,7 @@
   "settingsChildBirthday": "Geburtstag",
   "settingsChildSchool": "Schule",
   "settingsChildNotSpecified": "Nicht angegeben",
-  "settingsChildStats": "{grades} Noten · {pts} Pkt. gesamt · {pending} ausstehend",
+  "settingsChildStats": "{grades} · {points} gesamt · {pending} ausstehend",
   "settleTitle": "Abrechnen",
   "settleTabPending": "Ausstehend",
   "settleTabHistory": "Verlauf",
@@ -447,7 +428,7 @@
   "settlePackageItems": "{count, plural, =1{1 Eintrag} other{{count} Einträge}}",
   "settlePackageButton": "Paket abrechnen",
   "settleConfirmTitle": "Abrechnung bestätigen",
-  "settleConfirmBody": "{pts} Pkt. an {childName} übertragen",
+  "settleConfirmBody": "{points} an {childName} übertragen",
   "settleConfirmButton": "Bestätigen",
   "settleSuccess": "Paket abgerechnet!",
   "settlePeriodLabel": "Notenzeitraum-Gruppierung",
@@ -475,14 +456,6 @@
   "insightsBestGrade": "Beste Note",
   "insightsWorstGrade": "Niedrigste Note",
   "insightsNoStreak": "Starte deine Serie!",
-  "homeChildPts": "{pts} Pkt.",
-  "@homeChildPts": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeChildGrades": "{count, plural, =1{1 Note} other{{count} Noten}}",
   "@homeChildGrades": {
     "placeholders": {

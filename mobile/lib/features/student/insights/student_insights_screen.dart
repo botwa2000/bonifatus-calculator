@@ -191,8 +191,6 @@ class _InsightsBodyState extends State<_InsightsBody> {
     final pPending = pGrades
         .where((g) => g.settlementStatus == 'pending')
         .fold(0.0, (s, g) => s + g.bonusPoints);
-    String fmtPts(double v) =>
-        '+${v % 1 == 0 ? v.toInt() : v.toStringAsFixed(1)} ${l10n.ptsAbbr}';
 
     // ── Subject Rankings (from term subjects) ─────────────────────────────
     final subjectData = <String, ({String name, double sum, int count})>{};
@@ -489,7 +487,7 @@ class _InsightsBodyState extends State<_InsightsBody> {
                             overflow: TextOverflow.ellipsis,
                           ),
                           Text(
-                            '${bestGrade.gradeValue}  ${fmtBonusText(bestGrade.bonusPoints, l10n.ptsAbbr)}',
+                            '${bestGrade.gradeValue}  ${fmtBonusText(bestGrade.bonusPoints, l10n)}',
                             style: const TextStyle(
                                 fontSize: 12,
                                 color: AppColors.tierBest,
@@ -515,7 +513,7 @@ class _InsightsBodyState extends State<_InsightsBody> {
                             overflow: TextOverflow.ellipsis,
                           ),
                           Text(
-                            '${worstGrade.gradeValue}  ${fmtBonusText(worstGrade.bonusPoints, l10n.ptsAbbr)}',
+                            '${worstGrade.gradeValue}  ${fmtBonusText(worstGrade.bonusPoints, l10n)}',
                             style: TextStyle(
                                 fontSize: 12,
                                 color: AppColors.tierColor(worstGrade.gradeQualityTier),
@@ -609,8 +607,8 @@ class _InsightsBodyState extends State<_InsightsBody> {
               padding: const EdgeInsets.all(16),
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
                 _BigStat(label: l10n.insightsGrades, value: pGrades.length.toString()),
-                _BigStat(label: l10n.insightsEarned, value: fmtPts(pPts)),
-                _BigStat(label: l10n.insightsPending, value: fmtPts(pPending)),
+                _BigStat(label: l10n.insightsEarned, value: fmtBonusText(pPts, l10n)),
+                _BigStat(label: l10n.insightsPending, value: fmtBonusText(pPending, l10n)),
               ]),
             ),
           ),

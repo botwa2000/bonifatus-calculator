@@ -43,7 +43,7 @@ export function InvestmentPreviewCard({ totalPts, childCount }: Props) {
             : t('investPreviewEarned')}
         </p>
         <p className="text-2xl font-bold text-violet-700 dark:text-violet-300">
-          {Math.round(totalPts).toLocaleString()} pts
+          {t('totalPts', { pts: annualAmount.toLocaleString(), count: annualAmount })}
         </p>
         <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
           {t('investPreviewRate')} →{' '}

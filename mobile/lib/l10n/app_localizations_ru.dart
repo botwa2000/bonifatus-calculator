@@ -965,7 +965,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get insightsRecentActivity => 'Последние оценки';
 
   @override
-  String get insightsPendingPts => 'Ожидает (балл)';
+  String get insightsPendingPts => 'Ожидает';
 
   @override
   String get insightsUnsettledGrades => 'Не выплачено';
@@ -1002,16 +1002,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navCalculator => 'Калькулятор';
 
   @override
-  String parentDashboardChildSubtitle(int count, num pts) {
-    return '$count оценок · $pts Б ожидает';
-  }
-
-  @override
   String get homeActionCenterSubtitle => 'Вот что требует вашего внимания';
 
   @override
-  String homeUnsettledBannerTitle(num pts) {
-    return '$pts Б готовы к выплате';
+  String homeUnsettledBannerTitle(String points) {
+    return '$points к выплате';
   }
 
   @override
@@ -1130,8 +1125,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get childrenView => 'Просмотр';
 
   @override
-  String childrenPtsPending(num pts) {
-    return '$pts балл. ожидается';
+  String childrenPtsPending(String points) {
+    return '$points ожидается';
   }
 
   @override
@@ -1151,8 +1146,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String notesNetPointsLabel(String pts) {
-    return 'Нетто: $pts балл.';
+  String notesNetPointsLabel(String points) {
+    return 'Нетто: $points';
   }
 
   @override
@@ -1161,10 +1156,17 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get ptsAbbr => 'балл';
-
-  @override
-  String get bonusPtsLabel => 'бонусных балл.';
+  String ptsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'балла',
+      many: 'баллов',
+      few: 'балла',
+      one: 'балл',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get totalGradesLabel => 'оценок всего';
@@ -1293,8 +1295,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsChildNotSpecified => 'Не указано';
 
   @override
-  String settingsChildStats(int grades, num pts, num pending) {
-    return '$grades оценок · $pts баллов · $pending ожидает';
+  String settingsChildStats(String grades, String points, String pending) {
+    return '$grades · всего $points · ожидает $pending';
   }
 
   @override
@@ -1353,8 +1355,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settleConfirmTitle => 'Подтвердить расчёт';
 
   @override
-  String settleConfirmBody(num pts, String childName) {
-    return 'Перевести $pts пт. $childName';
+  String settleConfirmBody(String points, String childName) {
+    return 'Перевести $points · $childName';
   }
 
   @override
@@ -1422,11 +1424,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get insightsNoStreak => 'Начни серию!';
-
-  @override
-  String homeChildPts(num pts) {
-    return '$pts бал.';
-  }
 
   @override
   String homeChildGrades(int count) {

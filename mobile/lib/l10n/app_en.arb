@@ -361,7 +361,7 @@
   "parentInsightsChildren": "Children",
   "insightsReadyToSettle": "Ready to Settle",
   "insightsRecentActivity": "Recent Activity",
-  "insightsPendingPts": "Pending pts",
+  "insightsPendingPts": "Pending",
   "insightsUnsettledGrades": "Unsettled",
   "insightsToday": "Today",
   "insightsYesterday": "Yesterday",
@@ -377,23 +377,12 @@
   "insightsNotes": "notes",
   "navHome": "Home",
   "navCalculator": "Calculator",
-  "parentDashboardChildSubtitle": "{count} grades · {pts} pts pending",
-  "@parentDashboardChildSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeActionCenterSubtitle": "Here's what needs your attention",
-  "homeUnsettledBannerTitle": "{pts} pts ready to settle",
+  "homeUnsettledBannerTitle": "{points} ready to settle",
   "@homeUnsettledBannerTitle": {
     "placeholders": {
-      "pts": {
-        "type": "num"
+      "points": {
+        "type": "String"
       }
     }
   },
@@ -476,11 +465,11 @@
     }
   },
   "childrenView": "View",
-  "childrenPtsPending": "{pts} pts pending",
+  "childrenPtsPending": "{points} pending",
   "@childrenPtsPending": {
     "placeholders": {
-      "pts": {
-        "type": "num"
+      "points": {
+        "type": "String"
       }
     }
   },
@@ -502,10 +491,10 @@
       }
     }
   },
-  "notesNetPointsLabel": "Net: {pts} pts",
+  "notesNetPointsLabel": "Net: {points}",
   "@notesNetPointsLabel": {
     "placeholders": {
-      "pts": {
+      "points": {
         "type": "String"
       }
     }
@@ -518,8 +507,15 @@
       }
     }
   },
-  "ptsAbbr": "pts",
-  "bonusPtsLabel": "bonus pts",
+  "ptsUnit": "{count, plural, one{pt} other{pts}}",
+  "@ptsUnit": {
+    "description": "Unit after a number of points. Use l10n.points(value), which also formats the number.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "totalGradesLabel": "total grades",
   "classLabel": "Class",
   "genericRequestFailed": "Request failed",
@@ -571,17 +567,17 @@
   "settingsChildBirthday": "Birthday",
   "settingsChildSchool": "School",
   "settingsChildNotSpecified": "Not specified",
-  "settingsChildStats": "{grades} grades · {pts} pts total · {pending} pending",
+  "settingsChildStats": "{grades} · {points} total · {pending} pending",
   "@settingsChildStats": {
     "placeholders": {
       "grades": {
-        "type": "int"
+        "type": "String"
       },
-      "pts": {
-        "type": "num"
+      "points": {
+        "type": "String"
       },
       "pending": {
-        "type": "num"
+        "type": "String"
       }
     }
   },
@@ -607,11 +603,11 @@
   },
   "settlePackageButton": "Settle Package",
   "settleConfirmTitle": "Confirm Settlement",
-  "settleConfirmBody": "Transfer {pts} pts to {childName}",
+  "settleConfirmBody": "Transfer {points} to {childName}",
   "@settleConfirmBody": {
     "placeholders": {
-      "pts": {
-        "type": "num"
+      "points": {
+        "type": "String"
       },
       "childName": {
         "type": "String"
@@ -659,14 +655,6 @@
   "insightsBestGrade": "Best Grade",
   "insightsWorstGrade": "Lowest Grade",
   "insightsNoStreak": "Start your streak!",
-  "homeChildPts": "{pts} pts",
-  "@homeChildPts": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeChildGrades": "{count, plural, =1{1 grade} other{{count} grades}}",
   "@homeChildGrades": {
     "placeholders": {

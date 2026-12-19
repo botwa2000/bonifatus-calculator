@@ -244,15 +244,19 @@ class _ChildCard extends StatelessWidget {
     var grades = child.grades.toList();
     if (typeFilter == _TypeFilter.notes) grades = grades.where((g) => g.gradeSource == 'notes').toList();
     if (typeFilter == _TypeFilter.reports) grades = grades.where((g) => g.gradeSource == 'calculator').toList();
-    if (statusFilter == _StatusFilter.unsettled) grades = grades.where((g) => g.settlementStatus == 'unsettled').toList();
+    if (statusFilter == _StatusFilter.unsettled) grades = grades.pending.toList();
     if (statusFilter == _StatusFilter.settled) grades = grades.where((g) => g.settlementStatus == 'settled').toList();
 
-    final filteredPts = grades.fold(0.0, (s, g) => s + g.bonusPoints);
+    // "Pending" is the same sum as on home and Insights; only the settled view shows what
+    // was already paid out, and then without the word.
+    final ptsText = statusFilter == _StatusFilter.settled
+        ? l10n.points(grades.fold(0.0, (s, g) => s + g.bonusPoints))
+        : l10n.childrenPtsPending(l10n.points(grades.pendingPoints));
 
     final String badgeText;
     final Color badgeBg, badgeFg;
     if (typeFilter == _TypeFilter.all && statusFilter == _StatusFilter.all) {
-      final unsettled = child.grades.where((g) => g.settlementStatus == 'unsettled').length;
+      final unsettled = child.grades.pending.length;
       badgeText = l10n.childrenUnsettledCount(unsettled);
       badgeBg = unsettled == 0 ? AppColors.tierBestLight : AppColors.tierThirdLight;
       badgeFg = unsettled == 0 ? AppColors.tierBest : AppColors.tierThird;
@@ -328,7 +332,10 @@ class _ChildCard extends StatelessWidget {
                       ),
                     ],
                     const SizedBox(height: 6),
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -341,9 +348,8 @@ class _ChildCard extends StatelessWidget {
                             style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: badgeFg),
                           ),
                         ),
-                        const SizedBox(width: 8),
                         Text(
-                          l10n.childrenPtsPending(ptsPrecise(filteredPts)),
+                          ptsText,
                           style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                         ),
                       ],

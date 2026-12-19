@@ -204,7 +204,6 @@ class _TermCard extends StatelessWidget {
     final secondary = term.averageSecondary == null ? null : localizeDecimal(term.averageSecondary!, Localizations.localeOf(context).languageCode);
     final settled = term.settlementStatus == 'settled';
     final pts = term.totalBonusPoints;
-    final ptsStr = pts % 1 == 0 ? pts.toInt().toString() : pts.toStringAsFixed(1);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -237,7 +236,7 @@ class _TermCard extends StatelessWidget {
                         style: theme.textTheme.titleMedium),
                     const SizedBox(height: 2),
                     Text(
-                      '$ptsStr ${l10n.ptsAbbr} · ${l10n.calculatorSubjectsLabel(term.subjects.length)}',
+                      '${l10n.points(pts)} · ${l10n.calculatorSubjectsLabel(term.subjects.length)}',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: pts >= 0 ? AppColors.success : AppColors.error,
                       ),

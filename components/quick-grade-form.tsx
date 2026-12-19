@@ -118,7 +118,7 @@ export function QuickGradeForm() {
         return
       }
       const bp = Number(data.quickGrade.bonusPoints)
-      setMessage(`${bp >= 0 ? '+' : ''}${bp.toFixed(2)} pts`)
+      setMessage(`${bp >= 0 ? '+' : ''}${bp.toFixed(2)} ${tc('pts')}`)
       setGradeValue('')
       setNote('')
       setTestDate('')

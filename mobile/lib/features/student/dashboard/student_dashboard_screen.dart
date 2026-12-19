@@ -255,7 +255,7 @@ class StudentDashboardScreen extends ConsumerWidget {
                           ),
                         ),
                         Text(
-                          fmtBonusText(grade.bonusPoints, l10n.ptsAbbr),
+                          fmtBonusText(grade.bonusPoints, l10n),
                           style: Theme.of(context)
                               .textTheme
                               .labelSmall
@@ -370,7 +370,7 @@ class StudentDashboardScreen extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        '${term.totalBonusPoints % 1 == 0 ? term.totalBonusPoints.toInt() : term.totalBonusPoints.toStringAsFixed(1)} ${l10n.ptsAbbr}',
+                        l10n.points(term.totalBonusPoints),
                         style:
                             Theme.of(context).textTheme.labelSmall?.copyWith(
                                   color: color,
@@ -469,7 +469,7 @@ class _HeroCardState extends State<_HeroCard> {
           ),
           const SizedBox(height: 16),
           Text(
-            '${pts % 1 == 0 ? pts.toInt() : pts.toStringAsFixed(1)} ${l10n.ptsAbbr}',
+            l10n.points(pts),
             style: Theme.of(context).textTheme.displayLarge?.copyWith(
               color: AppColors.white,
               fontWeight: FontWeight.w700,

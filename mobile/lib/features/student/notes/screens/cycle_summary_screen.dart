@@ -203,7 +203,7 @@ class CycleSummaryScreen extends ConsumerWidget {
               Expanded(
                 child: _StatBox(
                   label: positiveLabel,
-                  value: '+${totalPositive % 1 == 0 ? totalPositive.toInt() : totalPositive.toStringAsFixed(1)} ${l10n.ptsAbbr}',
+                  value: fmtBonusText(totalPositive, l10n),
                   valueColor: Colors.white,
                   bgColor: Colors.white.withValues(alpha: 0.15),
                 ),
@@ -212,7 +212,7 @@ class CycleSummaryScreen extends ConsumerWidget {
               Expanded(
                 child: _StatBox(
                   label: netLabel,
-                  value: '${netPts % 1 == 0 ? netPts.toInt() : netPts.toStringAsFixed(1)} ${l10n.ptsAbbr}',
+                  value: l10n.points(netPts),
                   valueColor: netColor,
                   bgColor: netBg,
                 ),
@@ -340,7 +340,7 @@ class _CycleNoteCard extends StatelessWidget {
             ),
           ),
           Text(
-            fmtBonusText(grade.bonusPoints, AppLocalizations.of(context)!.ptsAbbr),
+            fmtBonusText(grade.bonusPoints, AppLocalizations.of(context)!),
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,

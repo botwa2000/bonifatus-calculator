@@ -305,7 +305,7 @@
   "parentInsightsChildren": "Дети",
   "insightsReadyToSettle": "К выплате",
   "insightsRecentActivity": "Последние оценки",
-  "insightsPendingPts": "Ожидает (балл)",
+  "insightsPendingPts": "Ожидает",
   "insightsUnsettledGrades": "Не выплачено",
   "insightsToday": "Сегодня",
   "insightsYesterday": "Вчера",
@@ -321,26 +321,8 @@
   "insightsNotes": "записи",
   "navHome": "Главная",
   "navCalculator": "Калькулятор",
-  "parentDashboardChildSubtitle": "{count} оценок · {pts} Б ожидает",
-  "@parentDashboardChildSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeActionCenterSubtitle": "Вот что требует вашего внимания",
-  "homeUnsettledBannerTitle": "{pts} Б готовы к выплате",
-  "@homeUnsettledBannerTitle": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
+  "homeUnsettledBannerTitle": "{points} к выплате",
   "homeUnsettledBannerSub": "{count} неоплаченных позиций",
   "@homeUnsettledBannerSub": {
     "placeholders": {
@@ -371,15 +353,14 @@
   "childrenGradesCount": "{count, plural, =1{{count} оценка} few{{count} оценки} other{{count} оценок}}",
   "childrenUnsettledCount": "{count, plural, =0{всё оплачено} =1{1 не оплачен} few{{count} не оплачено} other{{count} не оплачено}}",
   "childrenView": "Просмотр",
-  "childrenPtsPending": "{pts} балл. ожидается",
+  "childrenPtsPending": "{points} ожидается",
   "subjectFallback": "Предмет",
   "genericFailedError": "Ошибка: {error}",
   "errorLoadingConfig": "Не удалось загрузить конфигурацию",
   "forgotPasswordCooldownMessage": "Пожалуйста, подождите {seconds} секунд перед повторным запросом кода.",
-  "notesNetPointsLabel": "Нетто: {pts} балл.",
+  "notesNetPointsLabel": "Нетто: {points}",
   "childrenInviteCode": "Код: {code}",
-  "ptsAbbr": "балл",
-  "bonusPtsLabel": "бонусных балл.",
+  "ptsUnit": "{count, plural, one{балл} few{балла} many{баллов} other{балла}}",
   "totalGradesLabel": "оценок всего",
   "classLabel": "Класс",
   "genericRequestFailed": "Запрос не выполнен",
@@ -431,7 +412,7 @@
   "settingsChildBirthday": "Дата рождения",
   "settingsChildSchool": "Школа",
   "settingsChildNotSpecified": "Не указано",
-  "settingsChildStats": "{grades} оценок · {pts} баллов · {pending} ожидает",
+  "settingsChildStats": "{grades} · всего {points} · ожидает {pending}",
   "settleTitle": "Расчёт",
   "settleTabPending": "Ожидает",
   "settleTabHistory": "История",
@@ -447,7 +428,7 @@
   "settlePackageItems": "{count, plural, one{{count} элемент} few{{count} элемента} many{{count} элементов} other{{count} элемента}}",
   "settlePackageButton": "Рассчитать пакет",
   "settleConfirmTitle": "Подтвердить расчёт",
-  "settleConfirmBody": "Перевести {pts} пт. {childName}",
+  "settleConfirmBody": "Перевести {points} · {childName}",
   "settleConfirmButton": "Подтвердить",
   "settleSuccess": "Пакет рассчитан!",
   "settlePeriodLabel": "Группировка периодов оценок",
@@ -475,14 +456,6 @@
   "insightsBestGrade": "Лучшая оценка",
   "insightsWorstGrade": "Низшая оценка",
   "insightsNoStreak": "Начни серию!",
-  "homeChildPts": "{pts} бал.",
-  "@homeChildPts": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeChildGrades": "{count, plural, one{{count} оценка} few{{count} оценки} many{{count} оценок} other{{count} оценки}}",
   "@homeChildGrades": {
     "placeholders": {

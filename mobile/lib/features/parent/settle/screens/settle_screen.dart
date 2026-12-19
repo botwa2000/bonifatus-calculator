@@ -456,7 +456,7 @@ class _PackageCardState extends ConsumerState<_PackageCard> {
                       ],
                       const Spacer(),
                       Text(
-                        fmtBonusText(pkg.totalPoints, l10n.ptsAbbr),
+                        fmtBonusText(pkg.totalPoints, l10n),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
@@ -621,13 +621,16 @@ class _PackageCardState extends ConsumerState<_PackageCard> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        l10n.settleConfirmBody(ptsPrecise(pkg.totalPoints), pkg.childName),
-                        style: TextStyle(
-                            color: cs.onSurface, fontWeight: FontWeight.w500),
+                      Expanded(
+                        child: Text(
+                          l10n.settleConfirmBody(l10n.points(pkg.totalPoints), pkg.childName),
+                          style: TextStyle(
+                              color: cs.onSurface, fontWeight: FontWeight.w500),
+                        ),
                       ),
+                      const SizedBox(width: 12),
                       Text(
-                        fmtBonusText(pkg.totalPoints, l10n.ptsAbbr),
+                        fmtBonusText(pkg.totalPoints, l10n),
                         style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
@@ -778,7 +781,7 @@ class _ItemRow extends StatelessWidget {
             const SizedBox(width: 8),
           ],
           Text(
-            fmtBonusText(item.bonusPoints, l10n.ptsAbbr),
+            fmtBonusText(item.bonusPoints, l10n),
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
@@ -907,7 +910,7 @@ class _HistoryTab extends ConsumerWidget {
                           color: AppColors.tierBestLight,
                           borderRadius: BorderRadius.circular(20)),
                       child: Text(
-                        '+${fmtPts(s.amount)} ${l10n.ptsAbbr}',
+                        fmtBonusText(s.amount, l10n),
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,

@@ -375,7 +375,7 @@ export default function SettlePage() {
                           <span
                             className={`font-semibold ${pkg.totalPoints > 0 ? 'text-green-600 dark:text-green-400' : 'text-amber-600 dark:text-amber-400'}`}
                           >
-                            {t('totalPts', { pts: pkg.totalPoints })}
+                            {t('totalPts', { pts: pkg.totalPoints, count: pkg.totalPoints })}
                           </span>
                           {pkg.periodStart && (
                             <span>
@@ -431,7 +431,8 @@ export default function SettlePage() {
                           </div>
                         ))}
                         <div className="flex justify-end pt-1 text-sm font-bold text-neutral-900 dark:text-white">
-                          {t('totalLabel')}: {t('totalPts', { pts: pkg.totalPoints })}
+                          {t('totalLabel')}:{' '}
+                          {t('totalPts', { pts: pkg.totalPoints, count: pkg.totalPoints })}
                         </div>
                       </div>
                     )}
@@ -522,6 +523,7 @@ export default function SettlePage() {
               <p className="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
                 {t('confirmSettlementBody', {
                   pts: confirm.pkg.totalPoints,
+                  count: confirm.pkg.totalPoints,
                   childName: confirm.pkg.childName,
                 })}
               </p>

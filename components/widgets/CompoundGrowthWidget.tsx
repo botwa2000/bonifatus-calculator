@@ -107,7 +107,7 @@ export function CompoundGrowthWidget() {
                   {t('growthAnnualPoints')}
                 </label>
                 <span className="text-sm font-bold text-primary-600 dark:text-primary-300">
-                  {annualPoints} {t('growthPtsPerYear')}
+                  {annualPoints} {t('growthPtsPerYear', { count: annualPoints })}
                 </span>
               </div>
               <input

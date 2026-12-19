@@ -127,7 +127,7 @@ class ChildDetailScreen extends ConsumerWidget {
     final totalPts = notesPts + termPts;
     final termCount = termResultsAsync.value?.length ?? 0;
     final totalGradeCount = notesGrades.length + termCount;
-    final pendingPts = child.totalPendingPoints;
+    final pendingPts = child.grades.pendingPoints;
 
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
@@ -321,7 +321,7 @@ class ChildDetailScreen extends ConsumerWidget {
             child: _Stat(
               icon: Icons.star_outline_rounded,
               label: l10n.childDetailTotalPts,
-              value: fmtPts(totalPts),
+              value: l10n.pointsNumber(totalPts),
             ),
           ),
           Container(
@@ -330,7 +330,7 @@ class ChildDetailScreen extends ConsumerWidget {
             child: _Stat(
               icon: Icons.pending_outlined,
               label: l10n.childDetailPending,
-              value: '${fmtPts(pendingPts)} ${l10n.ptsAbbr}',
+              value: l10n.points(pendingPts),
             ),
           ),
         ],
@@ -446,7 +446,7 @@ class _TermResultCard extends StatelessWidget {
         style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant),
       ),
       trailing: Text(
-        fmtBonusText(pts, l10n.ptsAbbr),
+        fmtBonusText(pts, l10n),
         style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: bonusColor(pts)),
       ),
       children: [
@@ -473,7 +473,7 @@ class _TermResultCard extends StatelessWidget {
                     style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                 ),
-                Text(fmtBonusText(s.bonusPoints, l10n.ptsAbbr),
+                Text(fmtBonusText(s.bonusPoints, l10n),
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: bonusColor(s.bonusPoints))),
               ],
             ),
@@ -487,7 +487,7 @@ class _TermResultCard extends StatelessWidget {
             children: [
               Text('${l10n.calculatorSubjectsLabel(term.subjects.length)}  ·  ${l10n.termDetailAverage}: $primary${secondary != null ? ' ($secondary)' : ''}',
                   style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
-              Text(fmtBonusText(pts, l10n.ptsAbbr),
+              Text(fmtBonusText(pts, l10n),
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: bonusColor(pts))),
             ],
           ),
@@ -534,7 +534,7 @@ class _GradeCard extends StatelessWidget {
           ]),
           const SizedBox(height: 20),
           Row(children: [
-            Expanded(child: _DetailChip(label: l10n.childDetailBonus, value: fmtBonusText(grade.bonusPoints, l10n.ptsAbbr), color: bonusColor(grade.bonusPoints), bg: AppColors.tierBestLight)),
+            Expanded(child: _DetailChip(label: l10n.childDetailBonus, value: fmtBonusText(grade.bonusPoints, l10n), color: bonusColor(grade.bonusPoints), bg: AppColors.tierBestLight)),
             const SizedBox(width: 10),
             Expanded(child: _DetailChip(label: l10n.childDetailStatus,
               value: grade.settlementStatus == 'settled' ? l10n.childDetailSettled : l10n.childDetailPending,
@@ -618,7 +618,7 @@ class _GradeCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                fmtBonusText(grade.bonusPoints, AppLocalizations.of(context)!.ptsAbbr),
+                fmtBonusText(grade.bonusPoints, AppLocalizations.of(context)!),
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,

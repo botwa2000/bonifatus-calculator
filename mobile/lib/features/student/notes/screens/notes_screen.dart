@@ -335,13 +335,13 @@ class _SummaryChipRow extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               _Chip(
-                label: fmtBonusText(totalBonusPts, l10n.ptsAbbr),
+                label: fmtBonusText(totalBonusPts, l10n),
                 icon: Icons.star_outline_rounded,
                 color: AppColors.tierBest,
               ),
               const SizedBox(width: 8),
               _Chip(
-                label: l10n.notesNetPointsLabel(netPts % 1 == 0 ? netPts.toInt().toString() : netPts.toStringAsFixed(1)),
+                label: l10n.notesNetPointsLabel(l10n.points(netPts)),
                 icon: Icons.account_balance_wallet_outlined,
                 color: netPts >= 0 ? AppColors.tierBest : AppColors.tierBelow,
               ),
@@ -503,7 +503,7 @@ class _NoteCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          fmtBonusText(grade.bonusPoints, l10n.ptsAbbr),
+                          fmtBonusText(grade.bonusPoints, l10n),
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,

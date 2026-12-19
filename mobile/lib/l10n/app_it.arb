@@ -305,7 +305,7 @@
   "parentInsightsChildren": "Figli",
   "insightsReadyToSettle": "Da liquidare",
   "insightsRecentActivity": "Attività recente",
-  "insightsPendingPts": "Punti in sospeso",
+  "insightsPendingPts": "In sospeso",
   "insightsUnsettledGrades": "In sospeso",
   "insightsToday": "Oggi",
   "insightsYesterday": "Ieri",
@@ -321,26 +321,8 @@
   "insightsNotes": "note",
   "navHome": "Home",
   "navCalculator": "Calcolatrice",
-  "parentDashboardChildSubtitle": "{count} voti · {pts} pts in sospeso",
-  "@parentDashboardChildSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeActionCenterSubtitle": "Ecco cosa richiede la tua attenzione",
-  "homeUnsettledBannerTitle": "{pts} pts pronti per il saldo",
-  "@homeUnsettledBannerTitle": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
+  "homeUnsettledBannerTitle": "{points} da saldare",
   "homeUnsettledBannerSub": "{count} elementi in sospeso",
   "@homeUnsettledBannerSub": {
     "placeholders": {
@@ -371,15 +353,14 @@
   "childrenGradesCount": "{count, plural, =1{{count} voto} other{{count} voti}}",
   "childrenUnsettledCount": "{count, plural, =0{tutto saldato} =1{1 non saldato} other{{count} non saldati}}",
   "childrenView": "Visualizza",
-  "childrenPtsPending": "{pts} pts in sospeso",
+  "childrenPtsPending": "{points} in sospeso",
   "subjectFallback": "Materia",
   "genericFailedError": "Errore: {error}",
   "errorLoadingConfig": "Impossibile caricare la configurazione",
   "forgotPasswordCooldownMessage": "Attendere {seconds} secondi prima di richiedere un altro codice.",
-  "notesNetPointsLabel": "Netto: {pts} pts",
+  "notesNetPointsLabel": "Netto: {points}",
   "childrenInviteCode": "Codice: {code}",
-  "ptsAbbr": "pts",
-  "bonusPtsLabel": "pts bonus",
+  "ptsUnit": "{count, plural, one{pt} other{pts}}",
   "totalGradesLabel": "voti totali",
   "classLabel": "Classe",
   "genericRequestFailed": "Richiesta fallita",
@@ -431,7 +412,7 @@
   "settingsChildBirthday": "Data di nascita",
   "settingsChildSchool": "Scuola",
   "settingsChildNotSpecified": "Non specificato",
-  "settingsChildStats": "{grades} voti · {pts} pts totali · {pending} in sospeso",
+  "settingsChildStats": "{grades} · {points} in totale · {pending} in sospeso",
   "settleTitle": "Regolare",
   "settleTabPending": "In sospeso",
   "settleTabHistory": "Cronologia",
@@ -447,7 +428,7 @@
   "settlePackageItems": "{count, plural, =1{1 voce} other{{count} voci}}",
   "settlePackageButton": "Regola pacchetto",
   "settleConfirmTitle": "Conferma regolazione",
-  "settleConfirmBody": "Trasferisci {pts} pts a {childName}",
+  "settleConfirmBody": "Trasferisci {points} a {childName}",
   "settleConfirmButton": "Conferma",
   "settleSuccess": "Pacchetto regolato!",
   "settlePeriodLabel": "Raggruppamento periodi voti",
@@ -475,14 +456,6 @@
   "insightsBestGrade": "Voto migliore",
   "insightsWorstGrade": "Voto più basso",
   "insightsNoStreak": "Inizia la tua serie!",
-  "homeChildPts": "{pts} pts",
-  "@homeChildPts": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeChildGrades": "{count, plural, =1{1 voto} other{{count} voti}}",
   "@homeChildGrades": {
     "placeholders": {

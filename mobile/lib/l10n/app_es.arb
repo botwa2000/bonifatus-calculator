@@ -305,7 +305,7 @@
   "parentInsightsChildren": "Hijos",
   "insightsReadyToSettle": "Listo para liquidar",
   "insightsRecentActivity": "Actividad reciente",
-  "insightsPendingPts": "Puntos pendientes",
+  "insightsPendingPts": "Pendientes",
   "insightsUnsettledGrades": "Pendiente",
   "insightsToday": "Hoy",
   "insightsYesterday": "Ayer",
@@ -321,26 +321,8 @@
   "insightsNotes": "notas",
   "navHome": "Inicio",
   "navCalculator": "Calculadora",
-  "parentDashboardChildSubtitle": "{count} notas · {pts} pts pendientes",
-  "@parentDashboardChildSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeActionCenterSubtitle": "Esto necesita tu atención",
-  "homeUnsettledBannerTitle": "{pts} pts listos para liquidar",
-  "@homeUnsettledBannerTitle": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
+  "homeUnsettledBannerTitle": "{points} por liquidar",
   "homeUnsettledBannerSub": "{count} elementos pendientes",
   "@homeUnsettledBannerSub": {
     "placeholders": {
@@ -371,15 +353,14 @@
   "childrenGradesCount": "{count, plural, =1{{count} nota} other{{count} notas}}",
   "childrenUnsettledCount": "{count, plural, =0{todo liquidado} =1{1 pendiente} other{{count} pendientes}}",
   "childrenView": "Ver",
-  "childrenPtsPending": "{pts} pts pendientes",
+  "childrenPtsPending": "{points} pendientes",
   "subjectFallback": "Asignatura",
   "genericFailedError": "Error: {error}",
   "errorLoadingConfig": "No se pudo cargar la configuración",
   "forgotPasswordCooldownMessage": "Por favor espera {seconds} segundos antes de solicitar otro código.",
-  "notesNetPointsLabel": "Neto: {pts} pts",
+  "notesNetPointsLabel": "Neto: {points}",
   "childrenInviteCode": "Código: {code}",
-  "ptsAbbr": "pts",
-  "bonusPtsLabel": "pts bonus",
+  "ptsUnit": "{count, plural, one{pt} other{pts}}",
   "totalGradesLabel": "notas en total",
   "classLabel": "Clase",
   "genericRequestFailed": "Solicitud fallida",
@@ -431,7 +412,7 @@
   "settingsChildBirthday": "Fecha de nacimiento",
   "settingsChildSchool": "Escuela",
   "settingsChildNotSpecified": "No especificado",
-  "settingsChildStats": "{grades} notas · {pts} pts totales · {pending} pendientes",
+  "settingsChildStats": "{grades} · {points} en total · {pending} pendientes",
   "settleTitle": "Liquidar",
   "settleTabPending": "Pendiente",
   "settleTabHistory": "Historial",
@@ -447,7 +428,7 @@
   "settlePackageItems": "{count, plural, =1{1 elemento} other{{count} elementos}}",
   "settlePackageButton": "Liquidar paquete",
   "settleConfirmTitle": "Confirmar liquidación",
-  "settleConfirmBody": "Transferir {pts} pts a {childName}",
+  "settleConfirmBody": "Transferir {points} a {childName}",
   "settleConfirmButton": "Confirmar",
   "settleSuccess": "¡Paquete liquidado!",
   "settlePeriodLabel": "Agrupación de períodos de notas",
@@ -475,14 +456,6 @@
   "insightsBestGrade": "Mejor nota",
   "insightsWorstGrade": "Nota más baja",
   "insightsNoStreak": "¡Empieza tu racha!",
-  "homeChildPts": "{pts} pts",
-  "@homeChildPts": {
-    "placeholders": {
-      "pts": {
-        "type": "num"
-      }
-    }
-  },
   "homeChildGrades": "{count, plural, =1{1 nota} other{{count} notas}}",
   "@homeChildGrades": {
     "placeholders": {

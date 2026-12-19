@@ -161,7 +161,7 @@ class NoteDetailScreen extends ConsumerWidget {
                                         BorderRadius.circular(20),
                                   ),
                                   child: Text(
-                                    fmtBonusText(grade.bonusPoints, l10n.ptsAbbr),
+                                    fmtBonusText(grade.bonusPoints, l10n),
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,

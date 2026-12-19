@@ -65,6 +65,14 @@ class ChildQuickGrade {
   }
 }
 
+/// What a parent still owes. Home, Children, Insights, child detail and Settings all use this,
+/// so they cannot disagree: settled notes and settled report cards never count.
+extension PendingGrades on Iterable<ChildQuickGrade> {
+  Iterable<ChildQuickGrade> get pending => where((g) => g.settlementStatus == 'unsettled');
+
+  double get pendingPoints => pending.fold(0.0, (sum, g) => sum + g.bonusPoints);
+}
+
 class ChildSubjectGrade {
   final String id;
   final String? subjectId;
@@ -299,10 +307,6 @@ class ChildWithGrades {
           .toList(),
     );
   }
-
-  double get totalPendingPoints => grades
-      .where((g) => g.settlementStatus == 'unsettled')
-      .fold(0.0, (sum, g) => sum + g.bonusPoints);
 
   String get latestTier {
     if (grades.isEmpty) return 'below';
