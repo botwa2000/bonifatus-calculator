@@ -891,11 +891,11 @@
   "privacy": {
     "title": "Privacy Policy",
     "lastUpdated": "Last Updated:",
-    "lastUpdatedDate": "December 19, 2026",
+    "lastUpdatedDate": "December 20, 2026",
     "introTitle": "Introduction",
     "introDesc": "Bonifatus (\"we\", \"us\", \"our\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal information when you use our platform at bonifatus.com.",
     "controllerTitle": "Data Controller",
-    "controllerDesc": "The data controller for your personal information is the Bonifatus team, based in Germany. For any privacy inquiries, contact us at privacy@bonifatus.com.",
+    "controllerDesc": "The data controller for your personal information is the Bonifatus team, based in Germany. For any privacy inquiries, contact us at {email}.",
     "collectTitle": "Data We Collect",
     "collectDesc": "We collect only the data necessary to provide our service:",
     "collectL1": "Account information: Full name, email address, date of birth, and user role (parent or student)",
@@ -1033,7 +1033,7 @@
   "cookiePolicy": {
     "title": "Cookie Policy",
     "lastUpdated": "Last Updated:",
-    "lastUpdatedDate": "October 31, 2026",
+    "lastUpdatedDate": "December 20, 2026",
     "whatAreCookiesTitle": "What Are Cookies?",
     "whatAreCookiesDesc": "Cookies are small text files stored on your device when you visit a website. They help websites remember your preferences and keep you signed in. Bonifatus uses essential cookies to function and, only with your consent, analytics cookies.",
     "cookiesWeUseTitle": "Cookies We Use",

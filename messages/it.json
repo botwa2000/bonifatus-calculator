@@ -891,11 +891,11 @@
   "privacy": {
     "title": "Informativa sulla privacy",
     "lastUpdated": "Ultimo aggiornamento:",
-    "lastUpdatedDate": "19 dicembre 2026",
+    "lastUpdatedDate": "20 dicembre 2026",
     "introTitle": "Introduzione",
     "introDesc": "Bonifatus (\"noi\", \"ci\", \"nostro\") si impegna a proteggere la Sua privacy. La presente Informativa sulla privacy spiega come raccogliamo, utilizziamo, conserviamo e proteggiamo le Sue informazioni personali quando utilizza la nostra piattaforma su bonifatus.com.",
     "controllerTitle": "Titolare del trattamento",
-    "controllerDesc": "Il titolare del trattamento dei Suoi dati personali è il team di Bonifatus, con sede in Germania. Per qualsiasi richiesta relativa alla privacy, ci contatti all'indirizzo privacy@bonifatus.com.",
+    "controllerDesc": "Il titolare del trattamento dei Suoi dati personali è il team di Bonifatus, con sede in Germania. Per qualsiasi richiesta relativa alla privacy, ci contatti all'indirizzo {email}.",
     "collectTitle": "Dati che raccogliamo",
     "collectDesc": "Raccogliamo esclusivamente i dati necessari per fornire il nostro servizio:",
     "collectL1": "Informazioni sull'account: nome completo, indirizzo email, data di nascita e ruolo utente (genitore o studente)",
@@ -1033,7 +1033,7 @@
   "cookiePolicy": {
     "title": "Politica sui cookie",
     "lastUpdated": "Ultimo aggiornamento:",
-    "lastUpdatedDate": "31 ottobre 2026",
+    "lastUpdatedDate": "20 dicembre 2026",
     "whatAreCookiesTitle": "Cosa sono i cookie?",
     "whatAreCookiesDesc": "I cookie sono piccoli file di testo salvati sul tuo dispositivo quando visiti un sito web. Aiutano a ricordare le tue preferenze e a mantenerti connesso. Bonifatus usa cookie essenziali per funzionare e, solo con il tuo consenso, cookie di analisi.",
     "cookiesWeUseTitle": "Cookie che utilizziamo",

@@ -8,6 +8,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { Link } from '@/i18n/navigation'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 type Phase = 'ready' | 'working' | 'confirmed' | 'already' | 'removed' | 'invalid' | 'error'
 
@@ -151,8 +152,8 @@ export function Unsubscribe({ id, token }: { id: string; token: string }) {
           <h1 className={h1}>Dieser Abmeldelink ist ungültig</h1>
           <p className={p}>
             Bitte nutzen Sie den vollständigen Link aus der E-Mail. Oder schreiben Sie an{' '}
-            <a href="mailto:privacy@bonifatus.com" className={linkClass}>
-              privacy@bonifatus.com
+            <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+              {CONTACT_EMAIL}
             </a>
             , dann löschen wir Ihre Adresse.
           </p>

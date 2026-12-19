@@ -5,6 +5,7 @@ import { auth } from '@/auth'
 import type { Metadata } from 'next'
 import { buildAlternates } from '@/lib/seo/alternates'
 import { Footer } from '@/components/layout/Footer'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 export async function generateMetadata({
   params,
@@ -43,7 +44,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
     },
     {
       title: t('controllerTitle'),
-      paragraphs: [t('controllerDesc')],
+      paragraphs: [t('controllerDesc', { email: CONTACT_EMAIL })],
     },
     {
       title: t('collectTitle'),
@@ -189,10 +190,10 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
               <p className="text-neutral-600 dark:text-neutral-300">
                 {t('contactDesc')}{' '}
                 <a
-                  href="mailto:privacy@bonifatus.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
                 >
-                  privacy@bonifatus.com
+                  {CONTACT_EMAIL}
                 </a>
               </p>
             </section>
