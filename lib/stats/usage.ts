@@ -13,6 +13,8 @@
  *     every statistics row of that person.
  *   • Country comes from Cloudflare's CF-IPCountry header (2 letters).
  *   • Free text (feedback comments, contact messages) is nulled after 30 days.
+ *   • Contact messages and feedback are also kept with name and reply address in
+ *     team_messages until 30 days after their mail went out (lib/team-messages.ts).
  *   • Store review and test devices are recognised by their network at request
  *     time (the IP is checked, never stored) and tagged in `traffic`, so the
  *     dashboard can show real users only. Crawlers are recognised the same way
@@ -625,7 +627,7 @@ export async function forgetUser(userId: string): Promise<void> {
     [userId]
   )
   const installs = rows.map((r) => r.install_id)
-  for (const table of ['usage_events', 'action_log', 'feedback']) {
+  for (const table of ['usage_events', 'action_log', 'feedback', 'team_messages']) {
     await pool.query(`DELETE FROM ${table} WHERE user_id = $1 OR install_id = ANY($2::text[])`, [
       userId,
       installs,
@@ -650,6 +652,10 @@ export async function purgeUsage(): Promise<void> {
         days(EVENT_RETENTION_DAYS),
       ])
     }
+    // Unsent messages stay until they are out.
+    await pool.query(`DELETE FROM team_messages WHERE sent_at < NOW() - $1::interval`, [
+      days(RAW_TEXT_DAYS),
+    ])
     await pool.query(`DELETE FROM usage_installs WHERE last_seen < NOW() - $1::interval`, [
       days(EVENT_RETENTION_DAYS),
     ])

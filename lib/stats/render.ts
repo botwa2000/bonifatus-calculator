@@ -651,7 +651,9 @@ const DASHBOARD_JS = String.raw`
     (h.imports || []).forEach(function (r) { feedOk[r.source] = r.ok; });
 
     // ── Headline tiles
+    var tm = d.teamMessages;
     html.push('<div class="tiles">' +
+      tile("Unsent messages", tm.unsent ? '<a class="bad" href="#unsent">' + fmt(tm.unsent) + "</a>" : "0", tm.unsent ? "contact form and feedback, mail not out yet" : "contact form and feedback, all mailed") +
       tile("Active users", fmt(k.activeUsers), join("≈ " + (k.avgDailyUsers < 10 ? k.avgDailyUsers.toFixed(1) : fmt(Math.round(k.avgDailyUsers))) + "/day", delta(k.activeUsers, kp.activeUsers, pt))) +
       tile("New accounts", fmt(k.newAccounts), join(fmt(k.newParents) + " parents", fmt(k.newChildren) + " children", delta(k.newAccounts, kp.newAccounts))) +
       tile("Grades entered", fmt(k.quickGrades + k.termGrades), join(fmt(k.quickGrades) + " single", fmt(k.termGrades) + " report cards", delta(k.quickGrades + k.termGrades, kp.quickGrades + kp.termGrades))) +
@@ -1074,6 +1076,14 @@ const DASHBOARD_JS = String.raw`
         { h: "Ratings", n: 1, f: function (r) { return fmt(r.n); } },
         { h: "Avg", n: 1, f: function (r) { return r.avg == null ? "—" : r.avg.toFixed(2) + " ★"; } }], fb.results, "No result ratings in this range yet."), "one tap after a scan / calculation") +
       card("Other signals", signals) +
+      wide(card("Unsent messages", table([
+        { h: "Received", f: function (r) { return ago(r.created_at); } },
+        { h: "From", f: function (r) { return r.kind === "contact" ? esc(r.name) + '<br><span class="muted">' + esc(r.reply_to) + "</span>" : "App feedback " + stars(r.rating); } },
+        { h: "Message", f: function (r) { return (r.subject ? "<b>" + esc(r.subject) + "</b><br>" : "") + '<span style="white-space:pre-wrap">' + esc(r.body || "(no comment)") + "</span>"; } },
+        { h: "Attempts", n: 1, f: function (r) { return fmt(r.attempts); } },
+        { h: "Next attempt", f: function (r) { return esc(new Date(r.next_attempt_at).toLocaleString("en-GB", { dateStyle: "short", timeStyle: "short" })); } },
+        { h: "Last error", f: function (r) { return '<span class="bad">' + esc(r.last_error || "") + "</span>"; } }], tm.messages, "Nothing waiting: every stored message was mailed."),
+        fmt(tm.sent) + " mailed in the last 30 days · whatever period is selected", "messages")).replace("<div ", '<div id="unsent" ') +
       "</div>");
 
     // ── Health

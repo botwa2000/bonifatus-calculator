@@ -905,6 +905,7 @@
     "collectL5": "Registros de seguridad: intentos de inicio de sesión, direcciones IP y agentes de usuario para la prevención de fraudes",
     "collectL6": "Preferencias: idioma, tema, configuración de notificaciones y consentimiento de cookies",
     "collectL7": "Estadísticas de uso (en nuestros propios servidores): qué páginas y pantallas de la app se abren, qué funciones se usan y si funcionan, versión de la app, plataforma, idioma y país (según la red, nunca tu dirección IP). Para estas estadísticas nunca guardamos direcciones IP ni huellas del dispositivo. Sin tu consentimiento, el sitio web cuenta las visitas con un código anónimo que cambia cada día; con consentimiento guarda un ID aleatorio en tu navegador. Las apps usan un ID de instalación aleatorio. Los textos de opinión se eliminan a los 30 días, las estadísticas a los 13 meses y todo de inmediato cuando eliminas tu cuenta.",
+    "collectL8": "Mensajes de contacto y opiniones: nombre, correo electrónico, asunto y texto del formulario de contacto, y valoración y comentario de la app. Los guardamos en nuestros propios servidores para que no se pierda ningún mensaje y los enviamos por correo electrónico a nuestro buzón. La copia guardada se elimina 30 días después de enviar ese correo o de inmediato cuando eliminas tu cuenta.",
     "useTitle": "Cómo utilizamos sus datos",
     "useDesc": "Utilizamos sus datos personales para los siguientes fines:",
     "useL1": "Proporcionar la calculadora de bonificación, el seguimiento de calificaciones y los servicios de liquidación de recompensas",

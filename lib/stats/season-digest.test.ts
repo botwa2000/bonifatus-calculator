@@ -32,7 +32,7 @@ describe('runSeasonDigest', () => {
     h.sendEmail.mockReset().mockResolvedValue(true)
   })
 
-  it('mails info@ once per Monday', async () => {
+  it('mails the contact address once per Monday', async () => {
     expect(await runSeasonDigest(monday)).toBe('sent')
     expect(await runSeasonDigest(monday)).toBe('nothing')
     expect(h.sendEmail).toHaveBeenCalledTimes(1)

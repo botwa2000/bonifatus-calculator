@@ -17,6 +17,7 @@
 import { autoClassify, listClassified } from '@/lib/stats/classify'
 import { behaviour } from '@/lib/stats/behaviour'
 import { funnels } from '@/lib/stats/funnel'
+import { teamMessageStatus } from '@/lib/team-messages'
 import { freshness } from '@/lib/stats/freshness'
 import { searchConsole } from '@/lib/stats/search-console'
 import { searchTerms } from '@/lib/stats/search-terms'
@@ -1077,6 +1078,7 @@ export async function getStats(o: StatsQuery = {}) {
     terms,
     season,
     fresh,
+    team,
   ] = await Promise.all([
     kpis(w, platform, t),
     records(w, t, bucket),
@@ -1101,6 +1103,7 @@ export async function getStats(o: StatsQuery = {}) {
     searchTerms(w),
     seasonScorecard(),
     freshness(t),
+    teamMessageStatus(),
   ])
   const day = (d: Date) => d.toISOString().slice(0, 10)
   return {
@@ -1138,6 +1141,7 @@ export async function getStats(o: StatsQuery = {}) {
     searchTerms: terms,
     season,
     freshness: fresh,
+    teamMessages: team,
     // Usage columns before the first tracked day are unknown, not zero.
     activity: act.map((r) => ({
       ...r,

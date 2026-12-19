@@ -905,6 +905,7 @@
     "collectL5": "Security logs: Login attempts, IP addresses, and user agents for fraud prevention",
     "collectL6": "Preferences: Language, theme, notification settings, and cookie consent",
     "collectL7": "Usage statistics (on our own servers): which pages and app screens are opened, which features are used and whether they succeed, app version, platform, language and country (from the network, never your IP address). For these statistics we never store IP addresses or device fingerprints. Without your consent the website counts visits with an anonymous code that changes every day; with consent it stores a random ID in your browser. The apps use a random installation ID. Feedback texts are deleted after 30 days, statistics after 13 months, and all of it immediately when you delete your account.",
+    "collectL8": "Contact and feedback messages: name, email address, subject and text from the contact form, and rating and comment from the app. We store them on our own servers so that no message is lost, and send them to our mailbox by email. The stored copy is deleted 30 days after that email was sent, or immediately when you delete your account.",
     "useTitle": "How We Use Your Data",
     "useDesc": "We use your personal data for the following purposes:",
     "useL1": "Providing the bonus calculator, grade tracking, and reward settlement services",

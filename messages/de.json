@@ -905,6 +905,7 @@
     "collectL5": "Sicherheitsprotokolle: Anmeldeversuche, IP-Adressen und User Agents zur Betrugsprävention",
     "collectL6": "Einstellungen: Sprache, Design, Benachrichtigungseinstellungen und Cookie-Einwilligung",
     "collectL7": "Nutzungsstatistik (auf unseren eigenen Servern): welche Seiten und App-Bildschirme geöffnet und welche Funktionen genutzt werden und ob sie gelingen, App-Version, Plattform, Sprache und Land (aus dem Netzwerk, nie Ihre IP-Adresse). Für diese Statistik speichern wir niemals IP-Adressen oder Geräte-Fingerabdrücke. Ohne Ihre Einwilligung zählt die Website Besuche mit einem anonymen Code, der sich täglich ändert; mit Einwilligung speichert sie eine zufällige ID in Ihrem Browser. Die Apps verwenden eine zufällige Installations-ID. Feedback-Texte werden nach 30 Tagen gelöscht, Statistiken nach 13 Monaten und alles sofort, wenn Sie Ihr Konto löschen.",
+    "collectL8": "Kontakt- und Feedback-Nachrichten: Name, E-Mail-Adresse, Betreff und Text aus dem Kontaktformular sowie Bewertung und Kommentar aus der App. Wir speichern sie auf unseren eigenen Servern, damit keine Nachricht verloren geht, und senden sie per E-Mail an unser Postfach. Die gespeicherte Kopie wird 30 Tage nach dem Versand dieser E-Mail gelöscht oder sofort, wenn Sie Ihr Konto löschen.",
     "useTitle": "Wie wir Ihre Daten verwenden",
     "useDesc": "Wir verwenden Ihre personenbezogenen Daten für folgende Zwecke:",
     "useL1": "Bereitstellung des Bonusrechners, der Notenverfolgung und der Belohnungsabrechnungsdienste",

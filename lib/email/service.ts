@@ -60,6 +60,25 @@ export interface EmailOptions {
   replyTo?: string
   /** Extra headers, e.g. List-Unsubscribe for mails sent to a list. */
   headers?: Record<string, string>
+  /** Fixed Message-ID, for mails that are retried. */
+  messageId?: string
+}
+
+/**
+ * Sends one email and throws when the SMTP server does not take it, for callers that keep the
+ * reason and retry (lib/team-messages.ts).
+ */
+export async function sendEmailOrThrow(options: EmailOptions): Promise<void> {
+  await getTransporter().sendMail({
+    from: `"Bonifatus" <${EMAIL_FROM}>`,
+    to: options.to,
+    subject: options.subject,
+    text: options.text,
+    html: options.html,
+    replyTo: options.replyTo,
+    headers: options.headers,
+    messageId: options.messageId,
+  })
 }
 
 /**
@@ -84,6 +103,7 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
       html: options.html, // HTML version
       replyTo: options.replyTo,
       headers: options.headers,
+      messageId: options.messageId,
     })
 
     console.log('[Email Service] ✓ Email sent successfully:', info.messageId)

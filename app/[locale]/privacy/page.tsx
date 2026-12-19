@@ -56,6 +56,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         t('collectL5'),
         t('collectL6'),
         t('collectL7'),
+        t('collectL8'),
       ],
     },
     {

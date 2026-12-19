@@ -905,6 +905,7 @@
     "collectL5": "Log di sicurezza: tentativi di accesso, indirizzi IP e user agent per la prevenzione delle frodi",
     "collectL6": "Preferenze: lingua, tema, impostazioni di notifica e consenso ai cookie",
     "collectL7": "Statistiche di utilizzo (sui nostri server): quali pagine e schermate dell'app vengono aperte, quali funzioni vengono usate e se vanno a buon fine, versione dell'app, piattaforma, lingua e paese (dalla rete, mai il tuo indirizzo IP). Per queste statistiche non memorizziamo mai indirizzi IP né impronte del dispositivo. Senza il tuo consenso il sito conta le visite con un codice anonimo che cambia ogni giorno; con il consenso salva un ID casuale nel tuo browser. Le app usano un ID di installazione casuale. I testi di feedback vengono eliminati dopo 30 giorni, le statistiche dopo 13 mesi e tutto subito quando elimini il tuo account.",
+    "collectL8": "Messaggi di contatto e feedback: nome, indirizzo e-mail, oggetto e testo del modulo di contatto, e valutazione e commento dall'app. Li salviamo sui nostri server affinché nessun messaggio vada perso e li inviamo via e-mail alla nostra casella. La copia salvata viene eliminata 30 giorni dopo l'invio di questa e-mail, o subito quando elimini il tuo account.",
     "useTitle": "Come utilizziamo i Suoi dati",
     "useDesc": "Utilizziamo i Suoi dati personali per le seguenti finalità:",
     "useL1": "Fornire il calcolatore di bonus, il monitoraggio dei voti e i servizi di riscatto delle ricompense",
