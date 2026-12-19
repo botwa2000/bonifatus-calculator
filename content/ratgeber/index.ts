@@ -47,7 +47,7 @@ export const RATGEBER_INDEX: readonly RatgeberMeta[] = [
     description:
       'Geld für gute Noten: Was Studien zu Belohnungen und Motivation zeigen, warum die Einwände ernst zu nehmen sind – und wann ein transparentes System trotzdem hilft.',
     publishedAt: '2026-10-09',
-    updatedAt: '2026-10-10',
+    updatedAt: '2026-12-19',
     readingTimeMinutes: 7,
   },
   {

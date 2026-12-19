@@ -5,6 +5,7 @@ import { buildAlternates, buildLanguages, localizedUrl } from '@/lib/seo/alterna
 import { PUBLIC_PAGES, isAuthPage, isProtectedPath, pageLocales } from '@/lib/seo/routes'
 import sitemap from '@/app/sitemap'
 import robots from '@/app/robots'
+import nextConfig from '@/next.config'
 
 describe('localizedUrl', () => {
   it('always carries the locale prefix and never a trailing slash', () => {
@@ -97,6 +98,16 @@ describe('sitemap', () => {
     const blogUrls = (await sitemap()).filter((e) => e.url.includes('/blog/')).map((e) => e.url)
     expect(blogUrls.length).toBeGreaterThan(0)
     expect(blogUrls.some((u) => u.includes('/fr/blog/'))).toBe(false)
+  })
+
+  it('redirects the retired German blog to the Ratgeber and lists no URL that redirects', async () => {
+    const redirects = await nextConfig.redirects!()
+    const paths = (await sitemap()).map((e) => e.url.slice(SITE_URL.length))
+    expect(redirects.map((r) => r.source)).toContain('/de/blog/should-you-pay-kids-for-good-grades')
+    for (const r of redirects) {
+      expect(paths).not.toContain(r.source)
+      expect(paths).toContain(r.destination)
+    }
   })
 })
 

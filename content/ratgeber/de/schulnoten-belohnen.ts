@@ -155,6 +155,16 @@ const body: RatgeberBody = {
       answer:
         'Hier gibt es einen echten Zielkonflikt. Unerwartete Belohnungen schwächten die Motivation in Studien nicht, vorher zugesagte schon eher. Eine vorher vereinbarte Regel ist dafür fairer und vermeidet Streit am Zeugnistag. Wer sich für eine Regel entscheidet, sollte sie klein halten, Verbesserungen einbeziehen und mit Lob verbinden.',
     },
+    {
+      question: 'Wie viel Geld für gute Noten ist angemessen?',
+      answer:
+        'Eine offizielle Norm gibt es nicht. Ein praktischer Maßstab ist das monatliche Taschengeld: Ein Bonus weit darüber rückt das Geld in den Mittelpunkt. Halten Sie den Bonus getrennt vom Taschengeld selbst.',
+    },
+    {
+      question: 'Soll es für schlechte Noten Abzüge geben?',
+      answer:
+        'Wir raten davon ab. Abzüge machen aus einem Bonus ein Druckmittel; schlechte Noten sind ein Anlass für ein Gespräch und für Unterstützung.',
+    },
   ],
   sources: [
     {

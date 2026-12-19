@@ -4,6 +4,7 @@ import { AppStoreBadges } from '@/components/app-store-badges'
 import { useLocale, useTranslations } from 'next-intl'
 import { getRatgeberIndex, getRatgeberMeta, ratgeberLocales } from '@/content/ratgeber/index'
 import { getLocalTools } from '@/content/tools/index'
+import { getPublicPage, pageLocales } from '@/lib/seo/routes'
 
 // Articles linked from every page's footer in the Ratgeber locale.
 const FOOTER_RATGEBER = [
@@ -21,6 +22,7 @@ export function Footer() {
   const tCommon = useTranslations('common')
   const tRatgeber = useTranslations('ratgeber')
   const locale = useLocale()
+  const hasBlog = pageLocales(getPublicPage('/blog')!).some((l) => l === locale)
   const hasRatgeber = getRatgeberIndex(locale).length > 0
   const ratgeberHubLocale = ratgeberLocales()[0]
   const footerArticles = FOOTER_RATGEBER.map((s) => getRatgeberMeta(locale, s)).filter(
@@ -99,14 +101,13 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/blog"
-                  className="hover:text-primary-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  {tBlog('indexTitle')}
-                </Link>
-              </li>
+              {hasBlog && (
+                <li>
+                  <Link href="/blog" className={linkClass}>
+                    {tBlog('indexTitle')}
+                  </Link>
+                </li>
+              )}
               {hasRatgeber ? (
                 <>
                   <li>

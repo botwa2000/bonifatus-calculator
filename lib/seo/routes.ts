@@ -98,7 +98,14 @@ const STATIC_PAGES: readonly PublicPage[] = [
     changeFrequency: 'monthly',
     priority: 0.7,
   },
-  { path: '/blog', lastModified: '2026-08-01', changeFrequency: 'weekly', priority: 0.8 },
+  {
+    path: '/blog',
+    lastModified: '2026-08-01',
+    changeFrequency: 'weekly',
+    priority: 0.8,
+    // German articles live in the Ratgeber; /de/blog redirects there (next.config.ts).
+    locales: routing.locales.filter((l) => l !== 'de'),
+  },
   { path: '/compare', lastModified: '2026-08-01', changeFrequency: 'monthly', priority: 0.7 },
   {
     path: '/compare/apps-that-reward-good-grades',
