@@ -5,9 +5,9 @@ import { auth } from '@/auth'
 import type { Metadata } from 'next'
 import { buildAlternates } from '@/lib/seo/alternates'
 import { Footer } from '@/components/layout/Footer'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 /** Support address for deletion requests from people who can no longer sign in. */
-const SUPPORT_EMAIL = 'info@bonifatus.com'
 
 /**
  * How to delete an account and what happens to the data. Linked from the Google Play
@@ -89,10 +89,10 @@ export default async function DeleteAccountPage({
               <p className={body}>
                 {emailBefore}
                 <a
-                  href={`mailto:${SUPPORT_EMAIL}`}
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
                 >
-                  {SUPPORT_EMAIL}
+                  {CONTACT_EMAIL}
                 </a>
                 {emailAfter}
               </p>

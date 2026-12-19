@@ -11,6 +11,7 @@ import { getClientIp } from '@/lib/auth/turnstile'
 import { sendEmail } from '@/lib/email/service'
 import { takeToken } from '@/lib/stats/admin-auth'
 import { cleanShort, recordFeedback, requestContext } from '@/lib/stats/usage'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 const RATED_ACTIONS = new Set([
   'report_scan',
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
   if (kind === 'app') {
     const meta = `${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} · ${ctx.platform}${ctx.version ? ` ${ctx.version}` : ''} · ${ctx.lang ?? '?'} · ${ctx.country ?? '?'}`
     const sent = await sendEmail({
-      to: 'info@bonifatus.com',
+      to: CONTACT_EMAIL,
       subject: `[Bonifatus feedback] ${rating}/5${comment ? `: ${comment.slice(0, 60)}` : ''}`,
       text: `${meta}\n\n${comment || '(no comment)'}`,
       html: `<div style="font-family:sans-serif;max-width:600px">

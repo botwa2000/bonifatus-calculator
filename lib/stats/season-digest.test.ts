@@ -36,7 +36,7 @@ describe('runSeasonDigest', () => {
     expect(await runSeasonDigest(monday)).toBe('sent')
     expect(await runSeasonDigest(monday)).toBe('nothing')
     expect(h.sendEmail).toHaveBeenCalledTimes(1)
-    expect(h.sendEmail.mock.calls[0][0].to).toBe('info@bonifatus.com')
+    expect(h.sendEmail.mock.calls[0][0].to).toBe('contact@bonifatus.com')
   })
 
   it('gives up after three failed sends', async () => {

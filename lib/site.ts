@@ -9,3 +9,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL || PRODUCTION_URL).repl
 // Only the production host may be indexed. Every other deployment (dev, local, previews)
 // tells crawlers to stay out so it never competes with production as duplicate content.
 export const IS_INDEXABLE_DEPLOYMENT = SITE_URL === PRODUCTION_URL
+
+// The public contact address. Contact form, feedback and the season digest are mailed here too.
+export const CONTACT_EMAIL = 'contact@bonifatus.com'

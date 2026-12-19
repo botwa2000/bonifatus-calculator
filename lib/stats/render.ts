@@ -847,7 +847,7 @@ const DASHBOARD_JS = String.raw`
         { h: "Impr. season", n: 1, f: function (r) { return fmt(r.impressions); } },
         { h: "Clicks season", n: 1, f: function (r) { return fmt(r.clicks); } }
       ], sc.pages) + "</div>",
-      esc(sc.from) + " to " + esc(sc.to) + ", whatever period is selected · real users only · this week is still running · mailed to info@bonifatus.com every Monday", "season")) + "</div>");
+      esc(sc.from) + " to " + esc(sc.to) + ", whatever period is selected · real users only · this week is still running · mailed to contact@bonifatus.com every Monday", "season")) + "</div>");
 
     var gs = d.searchConsole;
     var gscBody;

@@ -1,12 +1,12 @@
 /**
- * Monday mail with the season scorecard (lib/stats/season.ts) to info@bonifatus.com. It goes
+ * Monday mail with the season scorecard (lib/stats/season.ts) to CONTACT_EMAIL. It goes
  * out from 06:00 UTC, after the nightly Search Console import, on every Monday of the season;
  * the last one is the Monday after the season ends. Production only. Totals only, no personal
  * data and no tracking.
  */
 import { pool } from '@/lib/db/client'
 import { sendEmail } from '@/lib/email/service'
-import { IS_INDEXABLE_DEPLOYMENT, SITE_URL } from '@/lib/site'
+import { CONTACT_EMAIL, IS_INDEXABLE_DEPLOYMENT, SITE_URL } from '@/lib/site'
 import {
   SEASON_END,
   SEASON_METRICS,
@@ -17,7 +17,6 @@ import {
   type SeasonScorecard,
 } from '@/lib/stats/season'
 
-const DIGEST_TO = 'info@bonifatus.com'
 const SEND_HOUR_UTC = 6
 /** The SMTP server can time out after accepting a mail, so failures are retried only twice. */
 const MAX_ATTEMPTS = 3
@@ -132,7 +131,7 @@ export async function runSeasonDigest(now = new Date()): Promise<'sent' | 'faile
       const state = rows[0]?.value ?? '0'
       if (state === 'sent' || Number(state) >= MAX_ATTEMPTS) return 'nothing'
       const mail = digestMail(await seasonScorecard(now), monday)
-      const sent = await sendEmail({ to: DIGEST_TO, ...mail })
+      const sent = await sendEmail({ to: CONTACT_EMAIL, ...mail })
       await client.query(
         `INSERT INTO stats_config (key, value) VALUES ($1, $2)
          ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,

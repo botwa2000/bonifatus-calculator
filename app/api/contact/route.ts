@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { sendEmail } from '@/lib/email/service'
 import { requireAuthApi } from '@/lib/auth/session'
 import { recordFeedback, requestContext } from '@/lib/stats/usage'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 export async function POST(request: Request) {
   try {
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
     }
 
     const sent = await sendEmail({
-      to: 'info@bonifatus.com',
+      to: CONTACT_EMAIL,
       subject: `[Bonifatus Contact] ${subject}`,
       replyTo: email,
       text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}`,

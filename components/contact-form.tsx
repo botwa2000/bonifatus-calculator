@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Link } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
+import { CONTACT_EMAIL } from '@/lib/site'
 
 export function ContactForm() {
   const t = useTranslations('contact')
@@ -163,10 +164,10 @@ export function ContactForm() {
                 {t('emailDirect')}
               </p>
               <a
-                href="mailto:info@bonifatus.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="text-primary-600 hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300 font-semibold"
               >
-                info@bonifatus.com
+                {CONTACT_EMAIL}
               </a>
             </div>
 

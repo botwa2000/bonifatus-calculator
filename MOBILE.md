@@ -144,7 +144,7 @@ Go to **Grow > Store presence > Main store listing** and fill in:
 | Feature graphic    | 1024x500 PNG (create a banner with logo + tagline)                                               |
 | Screenshots        | Min 2 phone screenshots (from `public/images/screenshots/`)                                      |
 | App category       | Education                                                                                        |
-| Contact email      | info@bonifatus.com                                                                               |
+| Contact email      | contact@bonifatus.com                                                                            |
 | Privacy policy URL | https://bonifatus.com/en/privacy                                                                 |
 
 ### Step 4: Content Rating
