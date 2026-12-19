@@ -168,7 +168,8 @@ async function checkRouting() {
 }
 
 // A page that exists only in some locales (e.g. German-only Ratgeber) must be a real 404
-// in the others — never a soft 404 or a page in the wrong language.
+// in the others — never a soft 404 or a page in the wrong language. A page that moved may
+// instead redirect permanently to a sitemap page of the same locale (next.config.ts).
 async function checkMissingLocales(entries) {
   const checked = new Set()
   for (const entry of entries) {
@@ -179,6 +180,9 @@ async function checkMissingLocales(entries) {
     if (!missing) continue
     const url = `/${missing}${path === '/' ? '' : path}`
     const { res } = await get(url)
+    const moved = res.status === 308 && new URL(res.headers.get('location'), base).pathname
+    if (moved && moved.startsWith(`/${missing}/`) && entries.some((e) => e.loc === site + moved))
+      continue
     if (res.status !== 404) fail(`${url} → ${res.status}, expected 404 (page not in ${missing})`)
   }
 }
