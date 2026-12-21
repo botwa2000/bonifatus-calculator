@@ -1,3 +1,5 @@
+import { noteFromAveragePoints } from '@/lib/tools/abitur'
+
 export function formatDate(input: string) {
   try {
     return new Intl.DateTimeFormat(undefined, {
@@ -48,19 +50,19 @@ export function convertNormalizedToScale(
 }
 
 /**
- * KMK formula: converts a DE_GYMNASIUM average (0-15 Punkte) to the 1-6 university scale.
- * Note = (17 - P) / 3, clamped to [1.0, 6.0]. P = 0 → 6.0 by convention.
+ * DE_GYMNASIUM average (0–15 Punkte) → grade 1–6, as the KMK table does it (Anlage 4 of the
+ * Oberstufenvereinbarung): (17 − P) / 3, cut off after one decimal, never rounded
+ * (11,4 → 1,8), at best 1,0. 0 points is a 6 (Ziff. 9.2). Same function as the
+ * Abi-Schnitt-Rechner, so the two can never disagree.
  */
 export function convertPoints15ToGrade6(avgPoints: number): number {
-  if (avgPoints <= 0) return 6.0
-  const grade = (17 - avgPoints) / 3
-  return Math.round(Math.max(1.0, Math.min(6.0, grade)) * 10) / 10
+  return noteFromAveragePoints(Math.min(15, Math.max(0, avgPoints))) ?? 6.0
 }
 
 /**
  * Returns a bracketed secondary-scale label for grading systems that have a standard
  * university translation (e.g. DE_GYMNASIUM → 1-6), or null for all other systems.
- * Example: formatSecondaryAverage('DE_GYMNASIUM', 10.5) → "(≈ 2.2)"
+ * Example: formatSecondaryAverage('DE_GYMNASIUM', 10.5) → "(≈ 2.1)"
  */
 export function formatSecondaryAverage(
   systemCode: string | null | undefined,

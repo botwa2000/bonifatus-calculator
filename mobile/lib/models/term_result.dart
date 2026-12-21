@@ -1,3 +1,5 @@
+import '../utils/kmk_grade.dart';
+
 class SubjectResult {
   final String subjectId;
   final Map<String, dynamic> subjectNameMap;
@@ -21,24 +23,44 @@ class SubjectResult {
 
   String localizedName(String locale, {String fallback = ''}) {
     final map = subjectNameMap;
-    return (map[locale] ?? map['en'] ?? map['de'] ?? map.values.firstOrNull ?? fallback)
+    return (map[locale] ??
+            map['en'] ??
+            map['de'] ??
+            map.values.firstOrNull ??
+            fallback)
         .toString();
   }
 
   // Kept for code that hasn't migrated to localizedName yet.
   String? get subjectName {
-    final v = subjectNameMap['en'] ?? subjectNameMap['de'] ?? subjectNameMap.values.firstOrNull;
+    final v =
+        subjectNameMap['en'] ??
+        subjectNameMap['de'] ??
+        subjectNameMap.values.firstOrNull;
     return v?.toString();
   }
 
   factory SubjectResult.fromJson(Map<String, dynamic> json) {
     final subjectId = (json['subjectId'] ?? json['subject_id']) as String;
-    final gradeValue = (json['gradeValue'] ?? json['grade_value'] ?? json['grade']) as String? ?? '';
-    final bonusPoints = ((json['bonusPoints'] ?? json['bonus_points']) as num?)?.toDouble() ?? 0.0;
-    final tier = (json['gradeQualityTier'] ?? json['grade_quality_tier']) as String?;
-    final norm = ((json['gradeNormalized100'] ?? json['grade_normalized_100']) as num?)?.toDouble();
-    final settlementStatus = (json['settlementStatus'] ?? json['settlement_status']) as String? ?? 'unsettled';
-    final weight = ((json['subjectWeight'] ?? json['subject_weight']) as num?)?.toDouble() ?? 1.0;
+    final gradeValue =
+        (json['gradeValue'] ?? json['grade_value'] ?? json['grade'])
+            as String? ??
+        '';
+    final bonusPoints =
+        ((json['bonusPoints'] ?? json['bonus_points']) as num?)?.toDouble() ??
+        0.0;
+    final tier =
+        (json['gradeQualityTier'] ?? json['grade_quality_tier']) as String?;
+    final norm =
+        ((json['gradeNormalized100'] ?? json['grade_normalized_100']) as num?)
+            ?.toDouble();
+    final settlementStatus =
+        (json['settlementStatus'] ?? json['settlement_status']) as String? ??
+        'unsettled';
+    final weight =
+        ((json['subjectWeight'] ?? json['subject_weight']) as num?)
+            ?.toDouble() ??
+        1.0;
 
     Map<String, dynamic> nameMap = {};
     final directName = json['subjectName'] ?? json['subject_name'];
@@ -109,7 +131,8 @@ class TermResult {
   });
 
   factory TermResult.fromJson(Map<String, dynamic> json) {
-    final subjectsRaw = (json['subjects'] ?? json['subject_grades']) as List<dynamic>? ?? [];
+    final subjectsRaw =
+        (json['subjects'] ?? json['subject_grades']) as List<dynamic>? ?? [];
     final createdRaw = (json['createdAt'] ?? json['created_at']) as String?;
 
     // Parse grading system from nested object
@@ -127,19 +150,28 @@ class TermResult {
       termType: (json['termType'] ?? json['term_type']) as String,
       classLevel: (json['classLevel'] ?? json['class_level']) as int? ?? 1,
       totalBonusPoints:
-          ((json['totalBonusPoints'] ?? json['total_bonus_points']) as num?)?.toDouble() ?? 0.0,
+          ((json['totalBonusPoints'] ?? json['total_bonus_points']) as num?)
+              ?.toDouble() ??
+          0.0,
       status: json['status'] as String? ?? 'active',
-      settlementStatus: (json['settlementStatus'] ?? json['settlement_status']) as String? ?? 'open',
+      settlementStatus:
+          (json['settlementStatus'] ?? json['settlement_status']) as String? ??
+          'open',
       termName: (json['termName'] ?? json['term_name']) as String?,
-      gradingSystemId: (json['gradingSystemId'] ?? json['grading_system_id']) as String?,
+      gradingSystemId:
+          (json['gradingSystemId'] ?? json['grading_system_id']) as String?,
       gradingSystemCode: gsCode,
       gradingSystemBestIsHighest: gsBestIsHighest,
       gradingSystemScaleType: gsScaleType,
       gradingSystemMinValue: gsMin,
       gradingSystemMaxValue: gsMax,
       gradingSystemDefinitions: gsDefs,
-      createdAt: createdRaw != null ? DateTime.parse(createdRaw) : DateTime.now(),
-      subjects: subjectsRaw.map((s) => SubjectResult.fromJson(s as Map<String, dynamic>)).toList(),
+      createdAt: createdRaw != null
+          ? DateTime.parse(createdRaw)
+          : DateTime.now(),
+      subjects: subjectsRaw
+          .map((s) => SubjectResult.fromJson(s as Map<String, dynamic>))
+          .toList(),
     );
   }
 
@@ -149,7 +181,10 @@ class TermResult {
     if (valid.isEmpty) return null;
     final totalWeight = valid.fold<double>(0, (sum, s) => sum + s.weight);
     if (totalWeight == 0) return null;
-    final weightedSum = valid.fold<double>(0, (sum, s) => sum + s.gradeNormalized100! * s.weight);
+    final weightedSum = valid.fold<double>(
+      0,
+      (sum, s) => sum + s.gradeNormalized100! * s.weight,
+    );
     return weightedSum / totalWeight;
   }
 
@@ -158,18 +193,33 @@ class TermResult {
     final avg = averageNormalized100;
     if (avg == null) {
       // Fallback: DE_1_6 style arithmetic mean (legacy)
-      final grades = subjects.map((s) => double.tryParse(s.gradeValue)).whereType<double>().toList();
+      final grades = subjects
+          .map((s) => double.tryParse(s.gradeValue))
+          .whereType<double>()
+          .toList();
       if (grades.isEmpty) return 'below';
       final mean = grades.reduce((a, b) => a + b) / grades.length;
       if (gradingSystemBestIsHighest) {
         final max = gradingSystemMaxValue ?? 15.0;
         final norm = (mean / max) * 100;
-        return norm >= 80 ? 'best' : norm >= 60 ? 'second' : norm >= 40 ? 'third' : 'below';
+        return norm >= 80
+            ? 'best'
+            : norm >= 60
+            ? 'second'
+            : norm >= 40
+            ? 'third'
+            : 'below';
       } else {
         final min = gradingSystemMinValue ?? 1.0;
         final max = gradingSystemMaxValue ?? 6.0;
         final norm = ((max - mean) / (max - min)) * 100;
-        return norm >= 80 ? 'best' : norm >= 60 ? 'second' : norm >= 40 ? 'third' : 'below';
+        return norm >= 80
+            ? 'best'
+            : norm >= 60
+            ? 'second'
+            : norm >= 40
+            ? 'third'
+            : 'below';
       }
     }
     if (avg >= 80) return 'best';
@@ -204,12 +254,14 @@ class TermResult {
     final max = gradingSystemMaxValue ?? 15.0;
     final min = gradingSystemMinValue ?? 0.0;
     final points = min + (avg / 100) * (max - min);
-    final de16 = ((17.0 - points) / 3.0).clamp(1.0, 6.0);
-    return '≈ ${de16.toStringAsFixed(1)}';
+    return kmkGradeLabel(points);
   }
 
   String get _fallbackAveragePrimary {
-    final grades = subjects.map((s) => double.tryParse(s.gradeValue)).whereType<double>().toList();
+    final grades = subjects
+        .map((s) => double.tryParse(s.gradeValue))
+        .whereType<double>()
+        .toList();
     if (grades.isEmpty) return '—';
     final mean = grades.reduce((a, b) => a + b) / grades.length;
     return mean.toStringAsFixed(1);
@@ -219,10 +271,16 @@ class TermResult {
     if (gradingSystemDefinitions.isEmpty) return '—';
     final defs = gradingSystemDefinitions.cast<Map<String, dynamic>>();
     return defs.reduce((closest, def) {
-      final defNorm = (def['normalized_100'] as num?)?.toDouble() ?? 0.0;
-      final closestNorm = (closest['normalized_100'] as num?)?.toDouble() ?? 0.0;
-      return (defNorm - normalizedAvg).abs() < (closestNorm - normalizedAvg).abs() ? def : closest;
-    })['grade'] as String? ?? '—';
+              final defNorm =
+                  (def['normalized_100'] as num?)?.toDouble() ?? 0.0;
+              final closestNorm =
+                  (closest['normalized_100'] as num?)?.toDouble() ?? 0.0;
+              return (defNorm - normalizedAvg).abs() <
+                      (closestNorm - normalizedAvg).abs()
+                  ? def
+                  : closest;
+            })['grade']
+            as String? ??
+        '—';
   }
-
 }

@@ -121,7 +121,8 @@ describe('points average → grade', () => {
     expect(noteFromAveragePoints(11)).toBe(2.0)
     expect(noteFromAveragePoints(11.4)).toBe(1.8)
     expect(noteFromAveragePoints(5)).toBe(4.0)
-    expect(noteFromAveragePoints(0)).toBe(5.6)
+    expect(noteFromAveragePoints(0)).toBe(6.0)
+    expect(noteFromAveragePoints(11.6)).toBe(1.8)
     for (let p = 5; p <= 15; p += 0.1) {
       expect(noteFromAveragePoints(p)).toBe(abiturNote(Math.round(p * 60 * 1e6) / 1e6))
     }

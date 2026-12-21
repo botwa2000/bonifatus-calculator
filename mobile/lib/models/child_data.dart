@@ -1,3 +1,5 @@
+import '../utils/kmk_grade.dart';
+
 class ChildQuickGrade {
   final String id;
   final String subjectId;
@@ -30,13 +32,19 @@ class ChildQuickGrade {
   });
 
   String localizedName(String locale, {String fallback = ''}) {
-    return (subjectNameMap[locale] ?? subjectNameMap['en'] ?? subjectNameMap['de'] ??
-            subjectNameMap.values.firstOrNull ?? fallback)
+    return (subjectNameMap[locale] ??
+            subjectNameMap['en'] ??
+            subjectNameMap['de'] ??
+            subjectNameMap.values.firstOrNull ??
+            fallback)
         .toString();
   }
 
   String? get subjectName {
-    final v = subjectNameMap['en'] ?? subjectNameMap['de'] ?? subjectNameMap.values.firstOrNull;
+    final v =
+        subjectNameMap['en'] ??
+        subjectNameMap['de'] ??
+        subjectNameMap.values.firstOrNull;
     return v?.toString();
   }
 
@@ -68,9 +76,11 @@ class ChildQuickGrade {
 /// What a parent still owes. Home, Children, Insights, child detail and Settings all use this,
 /// so they cannot disagree: settled notes and settled report cards never count.
 extension PendingGrades on Iterable<ChildQuickGrade> {
-  Iterable<ChildQuickGrade> get pending => where((g) => g.settlementStatus == 'unsettled');
+  Iterable<ChildQuickGrade> get pending =>
+      where((g) => g.settlementStatus == 'unsettled');
 
-  double get pendingPoints => pending.fold(0.0, (sum, g) => sum + g.bonusPoints);
+  double get pendingPoints =>
+      pending.fold(0.0, (sum, g) => sum + g.bonusPoints);
 }
 
 class ChildSubjectGrade {
@@ -100,13 +110,19 @@ class ChildSubjectGrade {
   });
 
   String localizedName(String locale, {String fallback = ''}) {
-    return (subjectNameMap[locale] ?? subjectNameMap['en'] ?? subjectNameMap['de'] ??
-            subjectNameMap.values.firstOrNull ?? fallback)
+    return (subjectNameMap[locale] ??
+            subjectNameMap['en'] ??
+            subjectNameMap['de'] ??
+            subjectNameMap.values.firstOrNull ??
+            fallback)
         .toString();
   }
 
   String? get subjectName {
-    final v = subjectNameMap['en'] ?? subjectNameMap['de'] ?? subjectNameMap.values.firstOrNull;
+    final v =
+        subjectNameMap['en'] ??
+        subjectNameMap['de'] ??
+        subjectNameMap.values.firstOrNull;
     return v?.toString();
   }
 
@@ -124,13 +140,23 @@ class ChildSubjectGrade {
       subjectId: (json['subject_id'] ?? json['subjectId']) as String?,
       subjectNameMap: nameMap,
       gradeValue: (json['grade_value'] ?? json['gradeValue']) as String?,
-      gradeQualityTier: (json['grade_quality_tier'] ?? json['gradeQualityTier']) as String?,
-      bonusPoints: ((json['bonus_points'] ?? json['bonusPoints']) as num?)?.toDouble() ?? 0.0,
-      weight: ((json['subject_weight'] ?? json['subjectWeight']) as num?)?.toDouble() ?? 1.0,
+      gradeQualityTier:
+          (json['grade_quality_tier'] ?? json['gradeQualityTier']) as String?,
+      bonusPoints:
+          ((json['bonus_points'] ?? json['bonusPoints']) as num?)?.toDouble() ??
+          0.0,
+      weight:
+          ((json['subject_weight'] ?? json['subjectWeight']) as num?)
+              ?.toDouble() ??
+          1.0,
       gradeNormalized100:
-          ((json['grade_normalized_100'] ?? json['gradeNormalized100']) as num?)?.toDouble(),
-      gradeNumeric: ((json['grade_numeric'] ?? json['gradeNumeric']) as num?)?.toDouble(),
-      settlementStatus: (json['settlement_status'] ?? json['settlementStatus']) as String? ?? 'unsettled',
+          ((json['grade_normalized_100'] ?? json['gradeNormalized100']) as num?)
+              ?.toDouble(),
+      gradeNumeric: ((json['grade_numeric'] ?? json['gradeNumeric']) as num?)
+          ?.toDouble(),
+      settlementStatus:
+          (json['settlement_status'] ?? json['settlementStatus']) as String? ??
+          'unsettled',
     );
   }
 }
@@ -173,7 +199,8 @@ class ChildTermResult {
   });
 
   factory ChildTermResult.fromJson(Map<String, dynamic> json) {
-    final subjectsRaw = (json['subject_grades'] ?? json['subjects']) as List<dynamic>? ?? [];
+    final subjectsRaw =
+        (json['subject_grades'] ?? json['subjects']) as List<dynamic>? ?? [];
     final createdRaw = (json['created_at'] ?? json['createdAt']) as String?;
 
     final gs = json['grading_systems'] as Map<String, dynamic>?;
@@ -189,12 +216,21 @@ class ChildTermResult {
       schoolYear: (json['school_year'] ?? json['schoolYear']) as String,
       termType: (json['term_type'] ?? json['termType']) as String,
       termName: (json['term_name'] ?? json['termName']) as String?,
-      classLevel: ((json['class_level'] ?? json['classLevel']) as num?)?.toInt() ?? 1,
+      classLevel:
+          ((json['class_level'] ?? json['classLevel']) as num?)?.toInt() ?? 1,
       totalBonusPoints:
-          ((json['total_bonus_points'] ?? json['totalBonusPoints']) as num?)?.toDouble() ?? 0.0,
-      settlementStatus: (json['settlement_status'] ?? json['settlementStatus']) as String? ?? 'open',
-      createdAt: createdRaw != null ? DateTime.parse(createdRaw) : DateTime.now(),
-      subjects: subjectsRaw.map((s) => ChildSubjectGrade.fromJson(s as Map<String, dynamic>)).toList(),
+          ((json['total_bonus_points'] ?? json['totalBonusPoints']) as num?)
+              ?.toDouble() ??
+          0.0,
+      settlementStatus:
+          (json['settlement_status'] ?? json['settlementStatus']) as String? ??
+          'open',
+      createdAt: createdRaw != null
+          ? DateTime.parse(createdRaw)
+          : DateTime.now(),
+      subjects: subjectsRaw
+          .map((s) => ChildSubjectGrade.fromJson(s as Map<String, dynamic>))
+          .toList(),
       gradingSystemCode: gsCode,
       gradingSystemBestIsHighest: gsBestIsHighest,
       gradingSystemScaleType: gsScaleType,
@@ -266,18 +302,24 @@ class ChildTermResult {
     final max = gradingSystemMaxValue ?? 15.0;
     final min = gradingSystemMinValue ?? 0.0;
     final points = min + (avg / 100) * (max - min);
-    final de16 = ((17.0 - points) / 3.0).clamp(1.0, 6.0);
-    return '≈ ${de16.toStringAsFixed(1)}';
+    return kmkGradeLabel(points);
   }
 
   String _nearestLetter(double normalizedAvg) {
     if (gradingSystemDefinitions.isEmpty) return '—';
     final defs = gradingSystemDefinitions.cast<Map<String, dynamic>>();
     return defs.reduce((closest, def) {
-      final defNorm = (def['normalized_100'] as num?)?.toDouble() ?? 0.0;
-      final closestNorm = (closest['normalized_100'] as num?)?.toDouble() ?? 0.0;
-      return (defNorm - normalizedAvg).abs() < (closestNorm - normalizedAvg).abs() ? def : closest;
-    })['grade'] as String? ?? '—';
+              final defNorm =
+                  (def['normalized_100'] as num?)?.toDouble() ?? 0.0;
+              final closestNorm =
+                  (closest['normalized_100'] as num?)?.toDouble() ?? 0.0;
+              return (defNorm - normalizedAvg).abs() <
+                      (closestNorm - normalizedAvg).abs()
+                  ? def
+                  : closest;
+            })['grade']
+            as String? ??
+        '—';
   }
 }
 
@@ -310,7 +352,8 @@ class ChildWithGrades {
 
   String get latestTier {
     if (grades.isEmpty) return 'below';
-    final sorted = [...grades]..sort((a, b) => b.gradedAt.compareTo(a.gradedAt));
+    final sorted = [...grades]
+      ..sort((a, b) => b.gradedAt.compareTo(a.gradedAt));
     return sorted.first.gradeQualityTier;
   }
 }

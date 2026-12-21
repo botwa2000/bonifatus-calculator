@@ -95,9 +95,12 @@ export function noteTable(): { note: number; from: number; to: number }[] {
 /**
  * Grade for an average number of points, consistent with Anlage 4 (a points average p
  * corresponds to E = 60·p): (17 − p) / 3, cut off after one decimal, at best 1,0.
+ * 0 points is a 6 (Ziff. 9.2: "Note 6 entspricht 0 Punkten"), not the formula's 5,6.
+ * The tolerance keeps float noise from an exact boundary (11,6 → 1,8, not 1,7).
  */
 export function noteFromAveragePoints(avg: number): number | null {
   if (!isPoints(avg)) return null
+  if (avg === 0) return 6
   const tenths = Math.floor(((17 - avg) * 10) / 3 + 1e-9)
   return Math.min(60, Math.max(10, tenths)) / 10
 }
