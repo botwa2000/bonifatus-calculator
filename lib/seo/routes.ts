@@ -65,7 +65,7 @@ const STATIC_PAGES: readonly PublicPage[] = [
   { path: '/delete-account', lastModified: '2026-11-29', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/terms', lastModified: '2026-08-01', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/cookies', lastModified: '2026-08-01', changeFrequency: 'yearly', priority: 0.3 },
-  { path: '/tools', lastModified: '2026-08-01', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/tools', lastModified: '2026-12-21', changeFrequency: 'monthly', priority: 0.9 },
   {
     path: '/tools/grade-reward-calculator',
     lastModified: '2026-08-01',
@@ -81,7 +81,21 @@ const STATIC_PAGES: readonly PublicPage[] = [
   },
   {
     path: '/tools/notendurchschnitt-rechner',
-    lastModified: '2026-11-27',
+    lastModified: '2026-12-21',
+    changeFrequency: 'monthly',
+    priority: 0.9,
+    locales: ['de'],
+  },
+  {
+    path: '/tools/abi-schnitt-rechner',
+    lastModified: '2026-12-21',
+    changeFrequency: 'monthly',
+    priority: 0.8,
+    locales: ['de'],
+  },
+  {
+    path: '/tools/prozent-in-note-rechner',
+    lastModified: '2026-12-21',
     changeFrequency: 'monthly',
     priority: 0.8,
     locales: ['de'],

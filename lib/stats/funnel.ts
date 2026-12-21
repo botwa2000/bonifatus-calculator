@@ -399,6 +399,7 @@ async function articlePath(w: { from: Date; to: Date }, p: string, t: Tables) {
        SELECT c.dev, c.d, MIN(e.ts) AS ts FROM calc c
          JOIN ${t.usage_events} e ON COALESCE(e.install_id, e.visitor_hash) = c.dev
                 AND e.platform = 'web' AND e.event = 'calculator_result' AND e.ts >= c.ts
+                AND e.props->>'source' = 'zeugnisgeld'
                 AND (e.ts AT TIME ZONE 'UTC')::date = c.d
         GROUP BY 1, 2
      ), act AS (

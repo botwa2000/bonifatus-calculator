@@ -429,7 +429,8 @@ export const EVENTS = new Set([
   'engage', // web: first tap, scroll or key of a visit; marks the visitor as a person
   'page_view', // web page (path)
   'screen_view', // app screen (route template)
-  'calculator_result', // a bonus was calculated (web calculator / app)
+  'calculator_result', // a calculator showed a result (web calculators: props source, mode; app: bonus)
+  'store_click', // web: an App Store / Google Play badge was clicked (props: source = page, mode = store)
   'scan_open', // report-card scanner opened
   'scan_result', // on-device scan finished (props: count, result ok|empty|error)
   'invite_open', // the /invite page or an invite deep link was opened

@@ -6,11 +6,13 @@ import { PRODUCTION_URL } from '@/lib/site'
 import { PUBLIC_PAGES, pageLocales } from '@/lib/seo/routes'
 import { int, q } from '@/lib/stats/sql'
 
-/** The calculators that the Ratgeber links to (growth plan B3/B4). */
+/** The calculators that the Ratgeber links to (growth plan B3/B4) and the evergreen grade tools. */
 const TRACKED_TOOLS = new Set([
   '/tools/grade-reward-calculator',
   '/tools/zeugnisgeld-rechner',
   '/tools/notendurchschnitt-rechner',
+  '/tools/abi-schnitt-rechner',
+  '/tools/prozent-in-note-rechner',
 ])
 
 /** Paths whose index status is checked every night: every Ratgeber page and its calculators. */

@@ -89,15 +89,18 @@ function GooglePlayBadge({ className }: { className?: string }) {
 interface AppStoreBadgesProps {
   label?: string
   className?: string
+  /** Called when a badge is clicked (only from client components, e.g. for usage events). */
+  onStoreClick?: (store: 'app_store' | 'google_play') => void
 }
 
-export function AppStoreBadges({ label, className = '' }: AppStoreBadgesProps) {
+export function AppStoreBadges({ label, className = '', onStoreClick }: AppStoreBadgesProps) {
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
       {label && <p className="text-sm text-neutral-500 dark:text-neutral-400">{label}</p>}
       <div className="flex flex-wrap gap-3 items-center">
         <a
           href={APPLE_STORE_URL}
+          onClick={onStoreClick && (() => onStoreClick('app_store'))}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Download Bonifatus on the App Store"
@@ -107,6 +110,7 @@ export function AppStoreBadges({ label, className = '' }: AppStoreBadgesProps) {
         </a>
         <a
           href={GOOGLE_PLAY_URL}
+          onClick={onStoreClick && (() => onStoreClick('google_play'))}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Get Bonifatus on Google Play"
