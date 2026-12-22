@@ -9,6 +9,7 @@ import { JsonLd, articleJsonLd, breadcrumbJsonLd, faqPageJsonLd } from '@/compon
 import { LAND_COPY as c } from '@/content/ratgeber/laender/copy'
 import { LAND_PAGES } from '@/content/ratgeber/laender'
 import type { LandPage } from '@/content/ratgeber/laender/types'
+import { getVersetzungPage } from '@/content/ratgeber/versetzung'
 
 const OVERVIEW = '/ratgeber/halbjahreszeugnis-bedeutung'
 const h2 = 'text-2xl font-bold text-neutral-900 dark:text-white mb-4'
@@ -25,6 +26,8 @@ export async function LandArticle({ page, locale }: { page: LandPage; locale: st
   ]
   // The CTA block is rendered by RatgeberBlocks from the article's cta.
   const cta = c.cta
+  // The Land's Versetzung page: what the grades on this report mean for the summer.
+  const versetzung = getVersetzungPage(page.slug)
 
   return (
     <>
@@ -117,6 +120,16 @@ export async function LandArticle({ page, locale }: { page: LandPage; locale: st
                     <RichText text={item} />
                   </li>
                 ))}
+                {versetzung && (
+                  <li>
+                    <Link
+                      href={versetzung.path}
+                      className="text-primary-600 dark:text-primary-400 underline underline-offset-2"
+                    >
+                      {c.versetzungLink(versetzung.title)}
+                    </Link>
+                  </li>
+                )}
               </ul>
             </div>
             <CalculatorCta {...cta} className="my-8" />

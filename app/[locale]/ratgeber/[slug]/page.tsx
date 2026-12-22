@@ -14,6 +14,12 @@ import { RATGEBER_INDEX, getRatgeberMeta } from '@/content/ratgeber/index'
 import { getRatgeberArticle } from '@/content/ratgeber/registry'
 import { LAND_LOCALE, LAND_PAGES, getLandPageBySlug } from '@/content/ratgeber/laender'
 import { LandArticle } from '@/components/ratgeber/LandArticle'
+import {
+  VERSETZUNG_LOCALE,
+  VERSETZUNG_PAGES,
+  getVersetzungPageBySlug,
+} from '@/content/ratgeber/versetzung'
+import { VersetzungArticle } from '@/components/ratgeber/VersetzungArticle'
 
 type Params = Promise<{ locale: string; slug: string }>
 
@@ -21,6 +27,10 @@ export function generateStaticParams() {
   return [
     ...RATGEBER_INDEX.map(({ locale, slug }) => ({ locale, slug })),
     ...LAND_PAGES.map((p) => ({ locale: LAND_LOCALE, slug: p.path.split('/').at(-1)! })),
+    ...VERSETZUNG_PAGES.map((p) => ({
+      locale: VERSETZUNG_LOCALE,
+      slug: p.path.split('/').at(-1)!,
+    })),
   ]
 }
 
@@ -29,9 +39,14 @@ function landPageFor(locale: string, slug: string) {
   return locale === LAND_LOCALE ? getLandPageBySlug(slug) : undefined
 }
 
+/** A Versetzung page per Land (content/ratgeber/versetzung), German only. */
+function versetzungPageFor(locale: string, slug: string) {
+  return locale === VERSETZUNG_LOCALE ? getVersetzungPageBySlug(slug) : undefined
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, slug } = await params
-  const land = landPageFor(locale, slug)
+  const land = landPageFor(locale, slug) ?? versetzungPageFor(locale, slug)
   if (land) {
     return {
       title: land.title,
@@ -72,6 +87,17 @@ export default async function RatgeberArticlePage({ params }: { params: Params }
       <div className="min-h-screen bg-white dark:bg-neutral-900">
         <AppHeader variant="public" isAuthed={Boolean(landSession?.user)} />
         <LandArticle page={land} locale={locale} />
+        <Footer />
+      </div>
+    )
+  }
+  const versetzung = versetzungPageFor(locale, slug)
+  if (versetzung) {
+    const versetzungSession = await auth()
+    return (
+      <div className="min-h-screen bg-white dark:bg-neutral-900">
+        <AppHeader variant="public" isAuthed={Boolean(versetzungSession?.user)} />
+        <VersetzungArticle page={versetzung} locale={locale} />
         <Footer />
       </div>
     )

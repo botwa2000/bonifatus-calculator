@@ -13,6 +13,8 @@ export const LAND_COPY = {
     '**Schwache Noten einordnen.** Das Halbjahreszeugnis ist ein Zwischenstand, keine Versetzungsentscheidung. Fragen, die beim Sortieren helfen: [Schlechtes Zeugnis: Was tun?](/ratgeber/schlechtes-zeugnis-was-tun)',
     '**Die Regel fürs Jahreszeugnis jetzt vereinbaren.** Ein halbes Schuljahr bleibt – genug Zeit, eine Belohnung vorher festzulegen statt am Zeugnistag zu verhandeln.',
   ],
+  /** Link to the Land's Versetzung page (content/ratgeber/versetzung). */
+  versetzungLink: (title: string) => `Was die Noten für die Versetzung bedeuten: ${title}`,
   cta: {
     title: 'Was gäbe es fürs Jahreszeugnis?',
     text: 'Rechnen Sie mit den Noten des Halbjahreszeugnisses durch, was eine Regel ergäbe – pro Note, pro Verbesserung oder pauschal.',
