@@ -97,7 +97,7 @@ const body: RatgeberBody = {
       blocks: [
         {
           type: 'p',
-          text: 'Das ist unsere Einschätzung, keine wissenschaftliche Norm: Ein Kind, das sich in Mathematik von einer Fünf auf eine Drei gearbeitet hat, hat in diesem Halbjahr mehr geleistet als eines, das seine Eins ohne Mühe gehalten hat. Dafür spricht auch die Motivationsforschung. In Experimenten mit Fünftklässlern hielten Kinder, die für ihre Anstrengung gelobt wurden, nach einem Rückschlag länger durch als Kinder, die für ihre Intelligenz gelobt wurden.[^4] Wer Anstrengung sichtbar anerkennt, sagt dem Kind: Es lohnt sich, dranzubleiben.',
+          text: 'Das ist unsere Einschätzung, keine wissenschaftliche Norm: Ein Kind, das sich in Mathematik von einer Fünf auf eine Drei gearbeitet hat, hat in diesem Halbjahr mehr geleistet als eines, das seine Eins ohne Mühe gehalten hat. Dafür spricht auch die Motivationsforschung. In Experimenten mit Fünftklässlern hielten Kinder, die für ihre Anstrengung gelobt wurden, nach einem Rückschlag länger durch als Kinder, die für ihre Intelligenz gelobt wurden.[^4] Wer Anstrengung sichtbar anerkennt, sagt dem Kind: Es lohnt sich, dranzubleiben. Wann eine Belohnung hilft und wann sie eher schadet, lesen Sie unter [Schulnoten belohnen – ja oder nein?](/ratgeber/schulnoten-belohnen)',
         },
         {
           type: 'p',

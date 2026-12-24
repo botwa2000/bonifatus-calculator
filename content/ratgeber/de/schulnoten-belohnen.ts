@@ -2,131 +2,174 @@ import type { RatgeberBody } from '../registry'
 
 const body: RatgeberBody = {
   intro: [
-    'Kaum ein Erziehungsthema wird so gegensätzlich diskutiert wie Belohnungen für Schulnoten. Die einen sagen: Erwachsene werden für ihre Arbeit bezahlt, warum nicht auch Kinder für ihre? Die anderen warnen: Wer für Noten bezahlt, erzieht Kinder dazu, nur noch für Geld zu lernen.',
-    'Beide Seiten haben Argumente. Dieser Ratgeber stellt die Forschung so dar, wie sie ist – einschließlich der Ergebnisse, die gegen Belohnungen sprechen. Vorweg: Bonifatus ist eine App für Notenbelohnungen. Gerade deshalb halten wir es für wichtig, die Einwände nicht kleinzureden.',
+    '**Kurz gesagt:** Geld für gute Noten schadet nicht zwangsläufig, macht Noten aber nach der Studienlage im Durchschnitt auch kaum besser. Wenn Ihr Kind gern lernt, lassen Sie es lieber. Wenn Sie belohnen möchten, dann klein, für Anstrengung und Verbesserung statt nur für Einsen – und nach einer Regel, die Ihr Kind mitbestimmt hat.',
+    'Vorweg: Bonifatus ist eine App für Notenbelohnungen. Gerade deshalb stehen hier auch die Ergebnisse, die gegen Belohnungen sprechen.',
   ],
   sections: [
     {
-      id: 'einwand',
-      heading: 'Der stärkste Einwand: Belohnungen können die eigene Motivation verdrängen',
+      id: 'entscheidung',
+      heading: 'Ja oder nein? Eine Entscheidungshilfe',
       blocks: [
         {
           type: 'p',
-          text: 'Die Psychologie unterscheidet zwischen intrinsischer Motivation – etwas tun, weil es einen interessiert – und extrinsischer Motivation – etwas tun, um eine Belohnung zu bekommen. Seit den 1970er-Jahren zeigen Experimente immer wieder, dass Belohnungen die intrinsische Motivation schwächen können.',
+          text: 'Die Studien geben kein allgemeines Ja oder Nein her. Es kommt auf Ihr Kind an. Die Tabelle ist unsere Einschätzung auf Grundlage der Forschung, die weiter unten steht:',
         },
         {
+          type: 'table',
+          head: ['Ihre Situation', 'Unser Rat'],
+          rows: [
+            [
+              'Ihr Kind lernt gern und aus eigenem Antrieb',
+              '**Eher nein.** Es gibt wenig zu gewinnen und etwas zu verlieren. Zeigen Sie Interesse und loben Sie konkret.',
+            ],
+            [
+              'Ihr Kind könnte mehr, findet aber keinen Anfang',
+              '**Möglich.** Belohnen Sie, was es selbst in der Hand hat: regelmäßiges Üben, ein gelesenes Buch, eine verbesserte Note.',
+            ],
+            [
+              'Ihr Kind lernt viel, die Noten bleiben schwach',
+              '**Nein.** Hier fehlt kein Anreiz, sondern Unterstützung. Sprechen Sie mit den Lehrkräften.',
+            ],
+            [
+              'Ihr Kind hat Prüfungsangst oder steht unter Druck',
+              '**Nein.** Geld kann den Druck erhöhen.',
+            ],
+            [
+              'Sie möchten ein gutes Halbjahr einfach feiern',
+              '**Ja, ohne Tarif.** Eine Überraschung oder ein Ausflug nach dem Zeugnis ist unproblematisch.',
+            ],
+            [
+              'Geschwister vergleichen, jedes Zeugnis wird verhandelt',
+              '**Eine Regel kann helfen** – vorher vereinbart, klein und für alle nach denselben Grundsätzen.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pro-contra',
+      heading: 'Geld für gute Noten: Argumente dafür und dagegen',
+      blocks: [
+        {
+          type: 'table',
+          head: ['Dafür spricht', 'Dagegen spricht'],
+          rows: [
+            [
+              'Anstrengung wird sichtbar anerkannt.',
+              'Vorher versprochene Belohnungen können das eigene Interesse schwächen.[^1]',
+            ],
+            [
+              'Manche Kinder reagieren deutlich auf Anreize, auch wenn der Durchschnitt es nicht tut.[^4]',
+              'Im Durchschnitt verbessern sich die Leistungen kaum.[^3][^4]',
+            ],
+            [
+              'Eine feste Regel erspart die Verhandlung am Zeugnistag.',
+              'Wer die Note bezahlt, bewertet das Ergebnis, nicht den Weg dorthin.',
+            ],
+            [
+              'Kinder können über eigenes Geld entscheiden.',
+              'Kinder mit Lernschwierigkeiten gehen trotz Mühe leer aus.',
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      id: 'einwand',
+      heading: 'Der stärkste Einwand: Belohnungen können Motivation verdrängen',
+      blocks: [
+        {
           type: 'p',
-          text: 'Die bekannteste Zusammenfassung dieser Forschung ist eine Meta-Analyse von Edward Deci, Richard Koestner und Richard Ryan aus dem Jahr 1999, die 128 Studien auswertet.[^1] Die zentralen Ergebnisse:',
+          text: 'Wer etwas aus Interesse tut, ist intrinsisch motiviert; wer es für eine Belohnung tut, extrinsisch. Eine Meta-Analyse von Edward Deci, Richard Koestner und Richard Ryan wertete 1999 dazu 128 Studien aus:[^1]',
         },
         {
           type: 'ul',
           items: [
-            '**Greifbare, erwartete Belohnungen** – etwa Geld, das vorher in Aussicht gestellt wird – senkten die Bereitschaft, sich in der freien Zeit weiter mit einer Aufgabe zu beschäftigen.',
-            '**Leistungsabhängige Belohnungen** wirkten ebenfalls dämpfend, wenn auch etwas schwächer.',
-            '**Bei Kindern** fiel der negative Effekt greifbarer Belohnungen tendenziell stärker aus als bei Studierenden.',
-            '**Unerwartete Belohnungen**, die erst nach der Aufgabe überraschend kamen, hatten keinen messbaren Effekt.',
-            '**Positives Feedback**, also ernst gemeintes Lob, steigerte die Motivation dagegen.',
+            '**Greifbare, vorher versprochene Belohnungen** senkten die Bereitschaft, sich in der freien Zeit weiter mit einer Aufgabe zu beschäftigen – bei Kindern tendenziell stärker als bei Studierenden.',
+            '**Unerwartete Belohnungen** hatten keinen messbaren Effekt.',
+            '**Positives Feedback**, also ernst gemeintes Lob, steigerte die Motivation.',
           ],
         },
         {
           type: 'p',
-          text: 'Für eine Notenregel ist das unbequem: Ein vorher vereinbarter Betrag pro Note ist genau die Art von erwarteter, greifbarer Belohnung, die in diesen Studien am deutlichsten negativ wirkte.',
-        },
-        {
-          type: 'p',
-          text: 'Unumstritten sind die Ergebnisse allerdings nicht. Judy Cameron und W. David Pierce kamen in ihrer eigenen Meta-Analyse zu dem Schluss, dass der Verdrängungseffekt kleiner und an engere Bedingungen geknüpft ist.[^2] Außerdem stammen die meisten Befunde aus kurzen Laborexperimenten mit Aufgaben, die die Teilnehmenden ohnehin interessant fanden. Schularbeit über ein ganzes Halbjahr ist eine andere Situation.',
+          text: 'Für eine Notenregel ist das unbequem, denn ein fester Betrag pro Note ist genau so eine erwartete, greifbare Belohnung. Unumstritten ist das Ergebnis nicht: Judy Cameron und W. David Pierce fanden in ihrer eigenen Meta-Analyse nur unter engen Bedingungen einen kleinen negativen Effekt.[^2] Viele der Experimente waren zudem kurz und fanden im Labor statt. Ein Schulhalbjahr ist etwas anderes.',
         },
       ],
     },
     {
       id: 'feldstudie',
-      heading: 'Was passiert, wenn man Schülerinnen und Schüler tatsächlich bezahlt?',
+      heading: 'Was passiert, wenn Schüler tatsächlich Geld bekommen?',
       blocks: [
         {
           type: 'p',
-          text: 'Die größte Feldstudie dazu stammt vom Harvard-Ökonomen Roland Fryer. In den Schuljahren 2007/08 und 2008/09 lief an 203 Schulen in Chicago, Dallas und New York ein randomisiertes Experiment mit rund 27.000 Schülerinnen und Schülern (Versuchs- und Kontrollgruppen zusammen).[^3] Was belohnt wurde, unterschied sich je nach Stadt:',
+          text: 'Mehrere Studien haben genau das ausprobiert. Wer eine Belohnung bekommen konnte, entschied dabei der Zufall:',
         },
         {
-          type: 'ul',
-          items: [
-            '**Dallas:** Zweitklässler bekamen 2 US-Dollar pro gelesenem Buch, wenn sie danach einen kurzen Test bestanden.',
-            '**New York:** Viert- und Siebtklässler wurden für ihre Ergebnisse in Zwischentests bezahlt.',
-            '**Chicago:** Neuntklässler erhielten Geld für ihre Noten in fünf Kernfächern.',
+          type: 'table',
+          head: ['Wer und wofür', 'Ergebnis'],
+          rows: [
+            [
+              '**USA, 203 Schulen** in Chicago, Dallas und New York: Geld je nach Stadt für Noten, Testergebnisse oder gelesene Bücher[^3]',
+              'Im Durchschnitt kein nachweisbarer Effekt auf staatliche Tests. Besser wurden nur englischsprachige Kinder, die fürs Lesen bezahlt wurden.',
+            ],
+            [
+              '**England, 63 Schulen,** über 10.000 Jugendliche: bis zu 80 Pfund je Fünf-Wochen-Abschnitt oder ein Ausflug für Anwesenheit, Verhalten, Mitarbeit und Hausaufgaben[^4]',
+              'Im Durchschnitt kaum ein Effekt auf die Abschlussprüfungen. Die Hälfte, die am stärksten ansprach, verbesserte sich spürbar.',
+            ],
+            [
+              '**USA, Coshocton (Ohio),** Klassen 3 bis 6: Geld für bestandene standardisierte Tests[^5]',
+              'Etwas bessere Ergebnisse in Mathematik, keine Verbesserung in Lesen, Gesellschaftskunde und Naturwissenschaften.',
+            ],
           ],
         },
         {
           type: 'p',
-          text: 'Das Ergebnis war ernüchternd: Auf die Ergebnisse in den staatlichen Leistungstests hatten die Zahlungen in keiner der drei Städte einen statistisch nachweisbaren Effekt. In Chicago stiegen die bezahlten Noten leicht, der Effekt war aber nur knapp signifikant. Die einzige deutliche Verbesserung zeigte sich in Dallas – bei englischsprachigen Kindern, die fürs Lesen bezahlt wurden. Fryer weist selbst darauf hin, dass seine Studie kleine Effekte nicht ausschließen kann.[^3]',
-        },
-        {
-          type: 'p',
-          text: 'Zwei weitere Befunde sind für Eltern interessant. Erstens fand Fryer kaum Hinweise darauf, dass die Bezahlung die intrinsische Motivation der Kinder gesenkt hätte – anders, als die Laborstudien befürchten lassen. Zweitens fiel es den New Yorker Schülerinnen und Schülern schwer zu sagen, was sie tun könnten, um beim nächsten Test mehr Geld zu verdienen. Sie nannten Test-Tricks wie „die Fragen genauer lesen“ – aber niemand nannte, mehr zu lernen, Hausaufgaben zu machen oder Lehrkräfte um Hilfe zu bitten.[^3]',
-        },
-        {
-          type: 'p',
-          text: 'Fryers eigene, ausdrücklich vorsichtige Deutung: Belohnungen wirken eher, wenn sie an Dinge geknüpft sind, die Kinder direkt beeinflussen können – wie das Lesen eines Buches –, als an Ergebnisse, bei denen sie nicht wissen, wie sie sie verbessern sollen.',
+          text: 'Zwei Beobachtungen aus der US-Studie helfen Eltern weiter. Erstens fand der Autor Roland Fryer kaum Hinweise darauf, dass die Bezahlung das eigene Interesse gesenkt hätte. Zweitens wussten viele Kinder nicht, wie sie sich verbessern könnten: Gefragt, was ihnen beim nächsten Test mehr Geld bringen würde, nannten sie Tricks wie „die Fragen genauer lesen“ – aber niemand nannte, mehr zu lernen oder um Hilfe zu bitten.[^3] Seine vorsichtige Deutung: Belohnungen wirken eher bei Dingen, die Kinder direkt beeinflussen können.',
         },
       ],
     },
     {
-      id: 'was-folgt',
-      heading: 'Was daraus für Familien folgt',
+      id: 'deutschland',
+      heading: 'Und in Deutschland? Was ein Schulexperiment zeigt',
       blocks: [
         {
           type: 'p',
-          text: 'Ein einfaches Ja oder Nein lässt sich aus der Forschung nicht ableiten. Ziemlich klar ist aber:',
+          text: '**Mathetest an weiterführenden Schulen.** Valentin Wagner und Gerhard Riener verglichen bei 2.113 Kindern der Klassen 5 und 6, was vor einem Mathetest anspornt: eine Medaille, ein Lobbrief an die Eltern oder eine Belohnung nach Wahl. Geld war nicht dabei. An Gymnasien verdrängten vorgegebene Belohnungen die eigene Motivation; an anderen Schulformen konnten sie die Leistung verbessern. Durften die Kinder selbst wählen, waren sie eher bereit, sich vorzubereiten, und der negative Effekt an Gymnasien fiel schwächer aus.[^6]',
         },
         {
-          type: 'ul',
-          items: [
-            '**Geld für Noten ist kein Wundermittel.** Wer erwartet, dass ein Bonus allein die Noten verbessert, wird nach der Studienlage wahrscheinlich enttäuscht.',
-            '**Das Verdrängungsrisiko ist ernst zu nehmen** – nach der Theorie hinter diesen Studien vor allem dann, wenn Kinder sich ohnehin für ein Fach interessieren und eine Belohnung als Kontrolle erleben.',
-            '**Lob und echtes Interesse wirken.** Konkretes, ehrliches Feedback hatte in der Meta-Analyse einen positiven Effekt auf die Motivation.[^1]',
-            '**Kinder brauchen einen Weg.** Eine Belohnung hilft wenig, wenn das Kind nicht weiß, was es anders machen soll.',
-          ],
+          type: 'p',
+          text: '**Nicht jedes Kind reagiert gleich.** Dazu passt eine neuere Studie: Ein Forschungsteam um Jonas Radl ließ 1.360 Kinder der 5. Klasse einfache, aber anstrengende Aufgaben unter verschiedenen Belohnungsbedingungen lösen. Wie sehr sie sich anstrengten, hing etwas von der sozialen Herkunft ab – am stärksten ohne Belohnung. Gab es etwas zu gewinnen, wurde der insgesamt eher kleine Unterschied deutlich geringer.[^7]',
         },
-      ],
-    },
-    {
-      id: 'verzichten',
-      heading: 'Wann Sie besser auf Belohnungen verzichten',
-      blocks: [
         {
-          type: 'ul',
-          items: [
-            'Ihr Kind lernt gern und aus eigenem Antrieb. Dann gibt es wenig zu gewinnen – und etwas zu verlieren.',
-            'Ihr Kind steht ohnehin unter starkem Leistungsdruck oder hat Prüfungsangst. Geld kann den Druck erhöhen.',
-            'Die Belohnung soll eine Lernschwierigkeit lösen. Hier helfen eher Gespräche mit den Lehrkräften und gezielte Förderung.',
-            'Sie wissen schon jetzt, dass Sie die Regel nicht durchhalten oder bei schlechten Noten in Abzüge umwandeln würden.',
-          ],
+          type: 'p',
+          text: 'Beide Studien maßen einzelne Aufgaben, keine Zeugnisnoten. Sie sprechen aber dafür, auf das einzelne Kind zu schauen, statt auf ein Rezept für alle zu setzen – und es mitbestimmen zu lassen.',
         },
       ],
     },
     {
       id: 'risiko-klein-halten',
-      heading: 'Wenn Sie belohnen: So halten Sie das Risiko klein',
+      heading: 'Wenn Sie belohnen: sechs Regeln',
       blocks: [
         {
           type: 'p',
-          text: 'Viele Familien entscheiden sich trotzdem für eine Form der Anerkennung – knapp 60 Prozent der Eltern belohnen das Zeugnis in irgendeiner Form.[^4] Dann hilft ein System, das die Forschung ernst nimmt:',
+          text: 'Knapp 60 Prozent der Eltern belohnen das Zeugnis in irgendeiner Form, 21 Prozent mit Geld.[^8] Gehören Sie dazu, halten diese Regeln das Risiko klein:',
         },
         {
           type: 'ol',
           items: [
-            '**Transparent statt spontan.** Eine vorher vereinbarte Regel nimmt dem Zeugnistag die Verhandlung und behandelt Geschwister gleich. Der Preis dafür: Die Belohnung ist erwartet. Umso wichtiger sind die folgenden Punkte.',
-            '**Verbesserung und Anstrengung zählen lassen**, nicht nur Bestnoten. Ein Bonus für eine verbesserte Note belohnt etwas, das Ihr Kind selbst beeinflussen kann.',
-            '**Klein halten.** Der Bonus sollte eine Anerkennung bleiben, nicht der Grund zum Lernen. Ein Anhaltspunkt ist das monatliche Taschengeld.',
-            '**Vom Taschengeld trennen.** Das Deutsche Jugendinstitut rät, Taschengeld nicht an Noten zu koppeln und nicht zur Strafe zu kürzen.[^5]',
-            '**Keine Abzüge.** Schlechte Noten sind ein Anlass für Unterstützung, nicht für Strafen.',
-            '**Mit Lob verbinden.** Sprechen Sie über das, was gut lief, und darüber, was Ihr Kind gelernt hat – nicht nur über den Betrag.',
-            '**Mitgestalten lassen.** Wenn Ihr Kind die Regel mit aushandelt, erlebt es sie eher als Vereinbarung denn als Kontrolle.',
+            '**Gemeinsam aushandeln.** Lassen Sie Ihr Kind mitentscheiden, was zählt und was es dafür gibt.',
+            '**Verbesserung und Anstrengung zählen lassen**, nicht nur Bestnoten.',
+            '**Den Weg besprechen.** Was genau will Ihr Kind anders machen? Ohne Antwort hilft auch Geld nicht.',
+            '**Klein halten und vom Taschengeld trennen.** Das Deutsche Jugendinstitut rät, Taschengeld nicht als Belohnung für Noten einzusetzen und nicht zur Strafe zu kürzen.[^9] Einen Maßstab für die Höhe finden Sie unter [Zeugnisgeld: Wie viel ist fair?](/ratgeber/zeugnisgeld)',
+            '**Keine Abzüge.** Schwache Noten sind ein Anlass für Unterstützung.',
+            '**Immer mit Lob verbinden.** Sagen Sie, was Ihnen aufgefallen ist – nicht nur, was es dafür gibt.',
           ],
         },
+        { type: 'cta' },
         {
           type: 'p',
-          text: 'Wie eine solche Regel konkret aussehen kann, zeigt der Ratgeber [Zeugnisgeld: Wie viel ist fair?](/ratgeber/zeugnisgeld)',
+          text: 'Sie möchten lieber ganz auf Geld verzichten? Ideen dafür sammelt der Ratgeber [Belohnen ohne Geld](/ratgeber/belohnen-ohne-geld).',
         },
-        { type: 'cta' },
       ],
     },
   ],
@@ -138,32 +181,27 @@ const body: RatgeberBody = {
     {
       question: 'Ist Geld für gute Noten schädlich?',
       answer:
-        'Nicht zwangsläufig, aber es ist auch kein Wundermittel. Laborstudien zeigen, dass erwartete Geldbelohnungen das eigene Interesse an einer Aufgabe schwächen können, besonders bei Kindern. In einer großen Feldstudie an US-Schulen fand sich dieser Effekt kaum – die Leistungen verbesserten sich durch Geld aber auch nicht nennenswert.',
+        'Nicht zwangsläufig. In Laborstudien schwächten vorher versprochene Belohnungen das eigene Interesse, bei Kindern tendenziell stärker. In einer großen Studie an US-Schulen fand sich dieser Effekt kaum – die Leistungen verbesserten sich durch Geld im Durchschnitt aber auch nicht.',
     },
     {
       question: 'Was wirkt besser als Geld?',
       answer:
-        'Konkretes Lob, Interesse an dem, was Ihr Kind lernt, und Unterstützung bei Schwierigkeiten. Positives Feedback hat in der Meta-Analyse von Deci, Koestner und Ryan die Motivation gesteigert.',
+        'Konkretes, ehrliches Lob, Interesse an dem, was Ihr Kind lernt, und Unterstützung bei Schwierigkeiten. Positives Feedback steigerte in der Meta-Analyse von Deci, Koestner und Ryan die Motivation.',
     },
     {
       question: 'Soll man Anstrengung oder Noten belohnen?',
       answer:
-        'Wenn Sie belohnen, dann eher etwas, das Ihr Kind selbst beeinflussen kann – zum Beispiel Verbesserungen. In der Studie von Roland Fryer zeigte die Belohnung fürs Lesen als einzige einen deutlichen Effekt, Geld für Testergebnisse dagegen nicht.',
+        'Eher Anstrengung und Verbesserung, denn darauf hat Ihr Kind direkten Einfluss. Ein Garant ist auch das nicht: In einer englischen Studie mit über 10.000 Jugendlichen wurden Anwesenheit, Mitarbeit und Hausaufgaben belohnt, und nur ein Teil von ihnen verbesserte sich.',
     },
     {
-      question: 'Ist eine vorher vereinbarte Belohnung besser als eine spontane?',
+      question: 'Vorher vereinbaren oder spontan belohnen?',
       answer:
-        'Hier gibt es einen echten Zielkonflikt. Unerwartete Belohnungen schwächten die Motivation in Studien nicht, vorher zugesagte schon eher. Eine vorher vereinbarte Regel ist dafür fairer und vermeidet Streit am Zeugnistag. Wer sich für eine Regel entscheidet, sollte sie klein halten, Verbesserungen einbeziehen und mit Lob verbinden.',
+        'Das ist ein echter Zielkonflikt. Überraschungen schwächten die Motivation in Studien nicht, versprochene Belohnungen schon eher. Eine vereinbarte Regel ist dafür berechenbar und vermeidet Streit am Zeugnistag.',
     },
     {
-      question: 'Wie viel Geld für gute Noten ist angemessen?',
+      question: 'Sollte mein Kind die Belohnung selbst aussuchen?',
       answer:
-        'Eine offizielle Norm gibt es nicht. Ein praktischer Maßstab ist das monatliche Taschengeld: Ein Bonus weit darüber rückt das Geld in den Mittelpunkt. Halten Sie den Bonus getrennt vom Taschengeld selbst.',
-    },
-    {
-      question: 'Soll es für schlechte Noten Abzüge geben?',
-      answer:
-        'Wir raten davon ab. Abzüge machen aus einem Bonus ein Druckmittel; schlechte Noten sind ein Anlass für ein Gespräch und für Unterstützung.',
+        'Vieles spricht dafür. In einem Experiment an deutschen Schulen waren Kinder, die ihre Belohnung wählen durften, eher bereit, für den Test zu lernen. Den Rahmen, also Höhe und Obergrenze, legen Sie als Eltern fest.',
     },
   ],
   sources: [
@@ -180,6 +218,22 @@ const body: RatgeberBody = {
       url: 'https://www.povertyactionlab.org/sites/default/files/research-paper/919_Financialincentives_and_student_Fryer_2011.pdf',
     },
     {
+      text: 'Burgess, S., Metcalfe, R. & Sadoff, S. (2021): Understanding the response to financial and non-financial incentives in education: Field experimental evidence using high-stakes assessments. Economics of Education Review, 85, 102195.',
+      url: 'https://doi.org/10.1016/j.econedurev.2021.102195',
+    },
+    {
+      text: 'Bettinger, E. P. (2012): Paying to Learn: The Effect of Financial Incentives on Elementary School Test Scores. The Review of Economics and Statistics, 94(3), 686–698.',
+      url: 'https://doi.org/10.1162/rest_a_00217',
+    },
+    {
+      text: 'Wagner, V. & Riener, G. (2015): Peers or Parents? On Non-Monetary Incentives in Schools. DICE Discussion Paper Nr. 203, Heinrich-Heine-Universität Düsseldorf (Arbeitspapier).',
+      url: 'https://www.hhu.de/fileadmin/redaktion/DUP/Info_PDFs/Reihen/Wirtschaftswissenschaften/DICE_DP/203_Wagner_Riener.pdf',
+    },
+    {
+      text: 'Radl, J., Foley, W., Kröger, L. et al. (2026): The Social Origins of Effort: How Incentives Reduce Socioeconomic Disparities among Children. American Sociological Review, 91(1), 89–122.',
+      url: 'https://doi.org/10.1177/00031224251401933',
+    },
+    {
       text: 'Studienkreis: „Belohnung zum Zeugnis“ – repräsentative forsa-Umfrage unter rund 1.000 Eltern von Schulkindern zwischen 10 und 18 Jahren, 2018.',
       url: 'https://www.studienkreis.de/infothek/journal/belohnung-zum-zeugnis/',
     },
@@ -188,7 +242,7 @@ const body: RatgeberBody = {
       url: 'https://www.dji.de/fileadmin/user_upload/dasdji/publikationen/Broschueren_2025/Expertise_Taschengeld_ChaburskyLangmeyer2025_aktualisiert.pdf',
     },
   ],
-  related: ['zeugnisgeld', 'belohnen-ohne-geld', 'taschengeld-tabelle'],
+  related: ['zeugnisgeld', 'belohnen-ohne-geld', 'zeugnis-gespraech-fuehren'],
 }
 
 export default body

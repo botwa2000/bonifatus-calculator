@@ -59,7 +59,7 @@ const body: RatgeberBody = {
         },
         {
           type: 'p',
-          text: 'Zugleich nimmt die Wirkung von Geld nicht automatisch zu. In der Chicagoer Studie reagierten ältere Schülerinnen und Schüler schwächer auf die Belohnungen als jüngere, und bei einer kleinen Geldprämie von 10 Dollar deutete sich bei ihnen sogar ein negativer Effekt an.[^2] In einem anderen Experiment bekamen Neuntklässler in Chicago Geld für ihre Noten; die Noten stiegen nur leicht, und auf standardisierte Tests hatte das keinen nachweisbaren Effekt.[^3]',
+          text: 'Zugleich nimmt die Wirkung von Geld nicht automatisch zu. In der Chicagoer Studie reagierten ältere Schülerinnen und Schüler schwächer auf die Belohnungen als jüngere, und bei einer kleinen Geldprämie von 10 Dollar deutete sich bei ihnen sogar ein negativer Effekt an.[^2] In einem anderen Experiment bekamen Neuntklässler in Chicago Geld für ihre Noten; die Noten stiegen nur leicht, und auf standardisierte Tests hatte das keinen nachweisbaren Effekt.[^3] Ob sich Geld für gute Noten überhaupt lohnt, klärt der Ratgeber [Schulnoten belohnen – ja oder nein?](/ratgeber/schulnoten-belohnen)',
         },
         {
           type: 'ul',
@@ -157,7 +157,7 @@ const body: RatgeberBody = {
       url: 'https://www.studienkreis.de/fileadmin/dateien/unternehmen/presse/pressemitteilungen/2018/studienkreis-nachhilfe-pressemitteilung-belohnung-zeugnis-2018.pdf',
     },
   ],
-  related: ['zeugnisgeld', 'geschwister-gerechtigkeit', 'taschengeld-tabelle'],
+  related: ['zeugnisgeld', 'schulnoten-belohnen', 'geschwister-gerechtigkeit'],
 }
 
 export default body

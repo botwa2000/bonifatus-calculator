@@ -43,11 +43,11 @@ export const RATGEBER_INDEX: readonly RatgeberMeta[] = [
     slug: 'schulnoten-belohnen',
     locale: 'de',
     shortTitle: 'Schulnoten belohnen',
-    title: 'Schulnoten belohnen – ja oder nein? Was die Forschung wirklich sagt',
+    title: 'Geld für gute Noten: Schulnoten belohnen – ja oder nein?',
     description:
-      'Geld für gute Noten: Was Studien zu Belohnungen und Motivation zeigen, warum die Einwände ernst zu nehmen sind – und wann ein transparentes System trotzdem hilft.',
+      'Soll man gute Noten mit Geld belohnen? Entscheidungshilfe für Eltern: wann es hilft, wann es schadet, Pro und Contra – mit Studien aus Deutschland, England und den USA.',
     publishedAt: '2026-10-09',
-    updatedAt: '2026-12-19',
+    updatedAt: '2026-12-24',
     readingTimeMinutes: 7,
   },
   {
@@ -58,7 +58,7 @@ export const RATGEBER_INDEX: readonly RatgeberMeta[] = [
     description:
       'Grundschule, Mittelstufe, Oberstufe: Warum ein fester Betrag pro Note nicht mitwächst, was Kinder in welchem Alter motiviert und wie Sie eine Zeugnisregel mitwachsen lassen.',
     publishedAt: '2026-10-10',
-    updatedAt: '2026-10-10',
+    updatedAt: '2026-12-24',
     readingTimeMinutes: 6,
   },
   {
@@ -80,7 +80,7 @@ export const RATGEBER_INDEX: readonly RatgeberMeta[] = [
     description:
       '„Warum bekommt sie mehr als ich?“ Was die Forschung über Gerechtigkeit zwischen Geschwistern zeigt, warum gleiche Beträge nicht automatisch fair sind – und wann eine Drei mehr wert ist als eine Eins.',
     publishedAt: '2026-10-10',
-    updatedAt: '2026-10-10',
+    updatedAt: '2026-12-24',
     readingTimeMinutes: 6,
   },
   {
