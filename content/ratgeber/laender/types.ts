@@ -17,11 +17,14 @@ export interface LandDraft {
   short?: string
   /** "im Saarland"; default "in <short>". */
   inLand?: string
-  /** Start of the title when the query uses another word ("Zwischenzeugnis Bayern"). */
-  titleSubject?: string
   /**
-   * Meta description, written for "halbjahreszeugnisse <land> 2027": it opens with the exact
-   * date ("Freitag, 29. Januar 2027") so the snippet answers the query.
+   * H1 and <title>: opens with the 2027 date, then the Land ("29. Januar 2027:
+   * Halbjahreszeugnisse Berlin"). Without a statewide date it opens with the Land and says so.
+   */
+  title: string
+  /**
+   * Meta description, at most 160 characters: a sentence that answers "wann gibt es
+   * halbjahreszeugnisse in <land> 2027" with the exact day, then what else matters that day.
    */
   description: string
   /** The two facts in the box at the top. */
@@ -42,7 +45,6 @@ export interface LandPage extends Omit<LandDraft, 'facts' | 'short' | 'inLand'> 
   short: string
   inLand: string
   path: string
-  title: string
   facts: { zeugnis: string; ferien: string }
   publishedAt: string
   updatedAt: string

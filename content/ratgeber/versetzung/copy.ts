@@ -14,7 +14,7 @@ export const VERSETZUNG_COPY = {
     '**Den Schnitt nachrechnen.** Mit dem [Notendurchschnitt-Rechner](/tools/notendurchschnitt-rechner) sehen Sie in einer Minute, wo die Noten stehen.',
   ],
   /** Link to the Land's Halbjahreszeugnis page, the date of the first warning. */
-  halbjahrLink: (title: string) => `Wann es das Halbjahreszeugnis gibt: ${title}`,
+  halbjahrLink: (title: string) => `Nächster Zeugnistag – ${title}`,
   cta: {
     title: 'Verbesserung belohnen statt nur gute Noten',
     text: 'Wenn es fürs Jahreszeugnis knapp wird, zählt jeder Schritt nach oben. Rechnen Sie aus, was eine Regel ergäbe, die Verbesserungen belohnt.',

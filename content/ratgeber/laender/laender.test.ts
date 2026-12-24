@@ -45,22 +45,38 @@ describe('Halbjahreszeugnis pages per Land', () => {
     }
   })
 
-  it('titles match the query ("halbjahreszeugnisse <land> 2027")', () => {
+  const NO_DATE = ['hamburg', 'mecklenburg-vorpommern']
+  const day = (text: string) => text.match(/\d+\. (?:Januar|Februar) 2027/)?.[0]
+
+  it('titles open with the 2027 date from the facts box, then name the Land', () => {
     const title = (slug: string) => LAND_PAGES.find((p) => p.slug === slug)?.title
-    expect(title('berlin')).toBe('Halbjahreszeugnisse Berlin 2027: Termin & Ferien')
-    expect(title('nordrhein-westfalen')).toBe('Halbjahreszeugnisse NRW 2027: Termin & Ferien')
-    expect(title('rheinland-pfalz')).toBe('Halbjahreszeugnisse RLP 2027: Termin & Ferien')
-    expect(title('bayern')).toBe('Zwischenzeugnis Bayern 2027: Termin & Ferien')
-    for (const p of LAND_PAGES) expect(p.title).toMatch(/^\S+ \S+ 2027: Termin & Ferien$/)
+    expect(title('berlin')).toBe('29. Januar 2027: Halbjahreszeugnisse Berlin')
+    expect(title('nordrhein-westfalen')).toBe('12. Februar 2027: Halbjahreszeugnisse NRW')
+    expect(title('bayern')).toBe('19. Februar 2027: Zwischenzeugnis Bayern')
+    // Hessen sets a rule, not a day: the title must say so.
+    expect(title('hessen')).toContain('Regeltermin')
+    for (const p of LAND_PAGES) {
+      expect(p.title, p.slug).toContain(p.short)
+      expect(p.title.length, p.slug).toBeLessThanOrEqual(65)
+      if (NO_DATE.includes(p.slug)) {
+        expect(p.title, p.slug).toMatch(/^Halbjahreszeugnisse .+ 2027: /)
+        expect(day(p.title), p.slug).toBeUndefined()
+      } else {
+        expect(p.title, p.slug).toMatch(/^\d/)
+        expect(day(p.title), p.slug).toBe(day(p.facts.zeugnis))
+      }
+    }
+    expect(new Set(LAND_PAGES.map((p) => p.title)).size).toBe(16)
     expect(LAND_PAGES.find((p) => p.slug === 'saarland')?.inLand).toBe('im Saarland')
   })
 
-  it('meta descriptions open with the query and the date the page gives', () => {
+  it('meta descriptions answer the query with the date and the Land, within 160 characters', () => {
     for (const p of LAND_PAGES) {
-      expect(p.description.slice(0, 80), p.slug).toContain(`${p.short} 2027:`)
-      // The exact day from the facts box ("Freitag, 29. Januar 2027"), where the Land sets one.
-      const day = p.facts.zeugnis.match(/Freitag, \d+\. \w+ 2027/)?.[0]
-      if (day && !p.facts.zeugnis.startsWith('kein')) expect(p.description, p.slug).toContain(day)
+      expect(p.description.length, p.slug).toBeLessThanOrEqual(160)
+      expect(p.description.slice(0, 80), p.slug).toContain(p.short)
+      expect(p.description.slice(0, 80), p.slug).toContain('2027')
+      if (!NO_DATE.includes(p.slug))
+        expect(p.description.slice(0, 60), p.slug).toContain(day(p.facts.zeugnis))
     }
   })
 
@@ -131,5 +147,15 @@ describe('Halbjahreszeugnis pages per Land', () => {
     expect(table?.type).toBe('table')
     const firstColumn = table!.type === 'table' ? table!.rows.map((r) => r[0]).join(' ') : ''
     for (const p of LAND_PAGES) expect(firstColumn).toContain(`](${landPath(p.slug)})`)
+  })
+
+  it('the overview gives Land dates only in its table and links the Länder it names', () => {
+    const overview = getRatgeberArticle('de', 'halbjahreszeugnis-bedeutung')!
+    const answer = overview.faqs[0].answer
+    for (const text of [overview.intro[0], answer]) {
+      for (const slug of ['baden-wuerttemberg', 'bayern', 'nordrhein-westfalen', 'sachsen'])
+        expect(text).toContain(`](${landPath(slug)})`)
+      expect(text).not.toMatch(/\d+\. Februar/)
+    }
   })
 })

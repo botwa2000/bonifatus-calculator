@@ -14,7 +14,7 @@ export const RATGEBER_INDEX: readonly RatgeberMeta[] = [
     description:
       'Wann gibt es 2027 Halbjahreszeugnisse? Termine für alle 16 Bundesländer mit amtlicher Quelle – und was das Halbjahreszeugnis für Versetzung und Klasse 4 bedeutet.',
     publishedAt: '2026-11-09',
-    updatedAt: '2026-11-27',
+    updatedAt: '2026-12-24',
     readingTimeMinutes: 7,
   },
   {

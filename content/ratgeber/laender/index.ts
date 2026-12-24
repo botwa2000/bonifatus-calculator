@@ -5,7 +5,7 @@ import type { LandDraft, LandPage } from './types'
 
 export const LAND_LOCALE = 'de'
 export const LAND_PUBLISHED = '2026-11-27'
-export const LAND_UPDATED = '2026-11-27'
+export const LAND_UPDATED = '2026-12-24'
 const PREFIX = 'halbjahreszeugnis-'
 
 export const landPath = (slug: string) => `/ratgeber/${PREFIX}${slug}`
@@ -60,7 +60,6 @@ function compileLand(d: LandDraft): LandPage {
     short,
     inLand: d.inLand ?? `in ${short}`,
     path: landPath(d.slug),
-    title: `${d.titleSubject ?? `Halbjahreszeugnisse ${short}`} 2027: Termin & Ferien`,
     intro: d.intro.map(num),
     termin: blocks(d.termin),
     ferien: blocks(d.ferien),

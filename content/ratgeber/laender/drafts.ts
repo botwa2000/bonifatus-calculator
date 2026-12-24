@@ -12,8 +12,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'baden-wuerttemberg',
     name: 'Baden-Württemberg',
     abbr: 'BW',
+    title: '1.–10. Februar 2027: Halbjahreszeugnisse Baden-Württemberg',
     description:
-      'Halbjahreszeugnisse Baden-Württemberg 2027: zwischen 1. und 10. Februar 2027, den Tag legt die Schule fest. Meist als Halbjahresinformation. Keine Winterferien.',
+      'Vom 1. bis 10. Februar 2027 gibt es in Baden-Württemberg Halbjahreszeugnisse, meist als Halbjahresinformation. Den Tag legt die Schule fest. Keine Winterferien.',
     facts: {
       zeugnis: '1. bis 10. Februar 2027 (Tag legt die Schule fest)',
       ferien: 'keine Winterferien; Osterferien 30. März – 3. April',
@@ -75,9 +76,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'bayern',
     name: 'Bayern',
     abbr: 'BY',
-    titleSubject: 'Zwischenzeugnis Bayern',
+    title: '19. Februar 2027: Zwischenzeugnis Bayern',
     description:
-      'Zwischenzeugnis (Halbjahreszeugnis) Bayern 2027: Freitag, 19. Februar 2027, nach den Frühjahrsferien. Klasse 4: Zwischeninformation 22. Januar, Übertrittszeugnis 3. Mai.',
+      'Am Freitag, 19. Februar 2027, gibt es in Bayern Zwischenzeugnisse (Halbjahreszeugnisse). Klasse 4: Zwischeninformation 22. Januar, Übertrittszeugnis 3. Mai.',
     facts: {
       zeugnis: 'Freitag, 19. Februar 2027 (Zwischenzeugnis)',
       ferien: 'Frühjahrsferien 8. – 12. Februar 2027',
@@ -139,8 +140,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'berlin',
     name: 'Berlin',
     abbr: 'BE',
+    title: '29. Januar 2027: Halbjahreszeugnisse Berlin',
     description:
-      'Halbjahreszeugnisse Berlin 2027: Freitag, 29. Januar 2027, Unterricht nur bis zur 3. Stunde. Danach Winterferien vom 1. bis 6. Februar. Mit amtlicher Quelle.',
+      'Am Freitag, 29. Januar 2027, gibt es in Berlin Halbjahreszeugnisse; Unterricht nur bis zur 3. Stunde. Danach Winterferien vom 1. bis 6. Februar.',
     facts: {
       zeugnis: 'Freitag, 29. Januar 2027',
       ferien: 'Winterferien 1. – 6. Februar 2027',
@@ -201,8 +203,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'brandenburg',
     name: 'Brandenburg',
     abbr: 'BB',
+    title: '29. Januar 2027: Halbjahreszeugnisse Brandenburg',
     description:
-      'Halbjahreszeugnisse Brandenburg 2027: Freitag, 29. Januar 2027, mit Grundschulgutachten und Anmeldung für Klasse 7. Winterferien 1. bis 6. Februar.',
+      'Am Freitag, 29. Januar 2027, gibt es in Brandenburg Halbjahreszeugnisse, dazu Grundschulgutachten und Anmeldung für Klasse 7. Winterferien 1. bis 6. Februar.',
     facts: {
       zeugnis: 'Freitag, 29. Januar 2027',
       ferien: 'Winterferien 1. – 6. Februar 2027',
@@ -257,8 +260,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'bremen',
     name: 'Bremen',
     abbr: 'HB',
+    title: '29. Januar 2027: Halbjahreszeugnisse Bremen',
     description:
-      'Halbjahreszeugnisse Bremen 2027: Freitag, 29. Januar 2027, laut Ferienverordnung für Bremen und Bremerhaven. Danach frei am 1. und 2. Februar.',
+      'Am Freitag, 29. Januar 2027, gibt es in Bremen und Bremerhaven Halbjahreszeugnisse, laut Ferienverordnung. Danach frei am 1. und 2. Februar.',
     facts: {
       zeugnis: 'Freitag, 29. Januar 2027',
       ferien: 'Winterferien 1. – 2. Februar 2027',
@@ -309,8 +313,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'hamburg',
     name: 'Hamburg',
     abbr: 'HH',
+    title: 'Halbjahreszeugnisse Hamburg 2027: Den Tag nennt die Schule',
     description:
-      'Halbjahreszeugnisse Hamburg 2027: Einen landesweiten Zeugnistag gibt es nicht, die Schule nennt ihn. Halbjahrespause am Freitag, 29. Januar 2027. Keine Winterferien.',
+      'Halbjahreszeugnisse 2027 in Hamburg: Einen landesweiten Zeugnistag gibt es nicht, die Schule nennt ihn. Halbjahrespause ist am Freitag, 29. Januar 2027.',
     facts: {
       zeugnis: 'kein landesweiter Termin – Halbjahrespause Fr, 29. Januar 2027',
       ferien: 'keine Winterferien; Frühjahrsferien 1. – 12. März 2027',
@@ -371,8 +376,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'hessen',
     name: 'Hessen',
     abbr: 'HE',
+    title: '29. Januar 2027 (Regeltermin): Halbjahreszeugnisse Hessen',
     description:
-      'Halbjahreszeugnisse Hessen 2027: in der Regel Freitag, 29. Januar 2027 – letzter Unterrichtstag vor dem ersten Montag im Februar. Keine Winterferien.',
+      'In der Regel am Freitag, 29. Januar 2027, gibt es in Hessen Halbjahreszeugnisse: am letzten Unterrichtstag vor dem ersten Montag im Februar. Keine Winterferien.',
     facts: {
       zeugnis: 'in der Regel Freitag, 29. Januar 2027',
       ferien: 'keine Winterferien; Osterferien 22. März – 2. April',
@@ -433,8 +439,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'mecklenburg-vorpommern',
     name: 'Mecklenburg-Vorpommern',
     abbr: 'MV',
+    title: 'Halbjahreszeugnisse Mecklenburg-Vorpommern 2027: kein fester Tag',
     description:
-      'Halbjahreszeugnisse Mecklenburg-Vorpommern 2027: Ein landesweiter Termin ist nicht veröffentlicht, den Tag nennt die Schule. Winterferien 8. bis 19. Februar 2027.',
+      'Halbjahreszeugnisse 2027 in Mecklenburg-Vorpommern: Ein landesweiter Termin ist nicht veröffentlicht, den Tag nennt die Schule. Winterferien 8. bis 19. Februar.',
     facts: {
       zeugnis: 'kein landesweiter Termin veröffentlicht',
       ferien: 'Winterferien 8. – 19. Februar 2027',
@@ -489,8 +496,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'niedersachsen',
     name: 'Niedersachsen',
     abbr: 'NI',
+    title: '29. Januar 2027: Halbjahreszeugnisse Niedersachsen',
     description:
-      'Halbjahreszeugnisse Niedersachsen 2027: Freitag, 29. Januar 2027, laut Ferienordnung des Kultusministeriums. Danach Halbjahresferien am 1. und 2. Februar.',
+      'Am Freitag, 29. Januar 2027, gibt es in Niedersachsen Halbjahreszeugnisse, laut Ferienordnung des Kultusministeriums. Danach frei am 1. und 2. Februar.',
     facts: {
       zeugnis: 'Freitag, 29. Januar 2027',
       ferien: 'Halbjahresferien 1. – 2. Februar 2027',
@@ -540,8 +548,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     name: 'Nordrhein-Westfalen',
     abbr: 'NRW',
     short: 'NRW',
+    title: '12. Februar 2027: Halbjahreszeugnisse NRW',
     description:
-      'Zeugnisse NRW 2027: Halbjahreszeugnisse am Freitag, 12. Februar 2027, an Grundschulen 8. bis 12. Februar. Klasse 4: Schulformempfehlung. Blauer Brief, Förderempfehlung.',
+      'Am Freitag, 12. Februar 2027, gibt es in NRW Halbjahreszeugnisse, an Grundschulen vom 8. bis 12. Februar. Klasse 4: mit Schulformempfehlung.',
     facts: {
       zeugnis: 'Freitag, 12. Februar 2027 (Grundschulen 8. – 12. Februar)',
       ferien: 'keine Winterferien; Osterferien 22. März – 3. April',
@@ -601,8 +610,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     name: 'Rheinland-Pfalz',
     abbr: 'RLP',
     short: 'RLP',
+    title: '29. Januar 2027: Halbjahreszeugnisse RLP',
     description:
-      'Halbjahreszeugnisse RLP 2027: Freitag, 29. Januar 2027 – letzter Freitag im Januar laut Schulordnung. Keine Winterferien, Osterferien ab 22. März.',
+      'Am Freitag, 29. Januar 2027, gibt es in RLP (Rheinland-Pfalz) Halbjahreszeugnisse: am letzten Freitag im Januar. Keine Winterferien, Osterferien ab 22. März.',
     facts: {
       zeugnis: 'Freitag, 29. Januar 2027',
       ferien: 'keine Winterferien; Osterferien 22. März – 2. April',
@@ -653,8 +663,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     name: 'Saarland',
     abbr: 'SL',
     inLand: 'im Saarland',
+    title: '29. Januar 2027: Halbjahreszeugnisse Saarland',
     description:
-      'Halbjahreszeugnisse Saarland 2027: Freitag, 29. Januar 2027 an Gymnasien und Gemeinschaftsschulen, Oberstufe 18. Dezember 2026. Winterferien 8. bis 12. Februar.',
+      'Am Freitag, 29. Januar 2027, gibt es im Saarland Halbjahreszeugnisse an Gymnasien und Gemeinschaftsschulen, Oberstufe 18. Dezember. Winterferien ab 8. Februar.',
     facts: {
       zeugnis: 'Freitag, 29. Januar 2027 (Gymnasien, Gemeinschaftsschulen)',
       ferien: 'Winterferien 8. – 12. Februar 2027',
@@ -709,8 +720,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'sachsen',
     name: 'Sachsen',
     abbr: 'SN',
+    title: '5. Februar 2027: Halbjahreszeugnisse Sachsen',
     description:
-      'Halbjahreszeugnisse Sachsen 2027: Freitag, 5. Februar 2027, auch Halbjahresinformationen und in Klasse 4 die Bildungsempfehlung. Winterferien 8. bis 19. Februar.',
+      'Am Freitag, 5. Februar 2027, gibt es in Sachsen Halbjahreszeugnisse und Halbjahresinformationen, in Klasse 4 die Bildungsempfehlung. Winterferien ab 8. Februar.',
     facts: {
       zeugnis: 'Freitag, 5. Februar 2027',
       ferien: 'Winterferien 8. – 19. Februar 2027',
@@ -768,8 +780,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'sachsen-anhalt',
     name: 'Sachsen-Anhalt',
     abbr: 'ST',
+    title: '29. Januar 2027: Halbjahreszeugnisse Sachsen-Anhalt',
     description:
-      'Halbjahreszeugnisse Sachsen-Anhalt 2027: Freitag, 29. Januar 2027, laut Ferientermine des Bildungsministeriums. Danach Winterferien vom 1. bis 6. Februar.',
+      'Am Freitag, 29. Januar 2027, gibt es in Sachsen-Anhalt Halbjahreszeugnisse. Direkt danach beginnen die Winterferien vom 1. bis 6. Februar.',
     facts: {
       zeugnis: 'Freitag, 29. Januar 2027',
       ferien: 'Winterferien 1. – 6. Februar 2027',
@@ -818,8 +831,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'schleswig-holstein',
     name: 'Schleswig-Holstein',
     abbr: 'SH',
+    title: '29. Januar 2027: Halbjahreszeugnisse Schleswig-Holstein',
     description:
-      'Halbjahreszeugnisse Schleswig-Holstein 2027: Freitag, 29. Januar 2027 – letzter Freitag vor dem Halbjahresende am 31. Januar. Keine Winterferien.',
+      'Am Freitag, 29. Januar 2027, gibt es in Schleswig-Holstein Halbjahreszeugnisse: am letzten Freitag vor dem Halbjahresende am 31. Januar. Keine Winterferien.',
     facts: {
       zeugnis: 'Freitag, 29. Januar 2027',
       ferien: 'keine Winterferien; Osterferien 30. März – 10. April',
@@ -874,8 +888,9 @@ export const LAND_DRAFTS: LandDraft[] = [
     slug: 'thueringen',
     name: 'Thüringen',
     abbr: 'TH',
+    title: '29. Januar 2027: Halbjahreszeugnisse Thüringen',
     description:
-      'Halbjahreszeugnisse Thüringen 2027: Freitag, 29. Januar 2027, letzter Schultag vor den Winterferien (1. bis 6. Februar). Neu: Vermerk bei gefährdeter Versetzung.',
+      'Am Freitag, 29. Januar 2027, gibt es in Thüringen Halbjahreszeugnisse: am letzten Schultag vor den Winterferien (1. bis 6. Februar).',
     facts: {
       zeugnis: 'Freitag, 29. Januar 2027',
       ferien: 'Winterferien 1. – 6. Februar 2027',

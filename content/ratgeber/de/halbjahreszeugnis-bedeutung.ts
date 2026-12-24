@@ -2,7 +2,7 @@ import type { RatgeberBody } from '../registry'
 
 const body: RatgeberBody = {
   intro: [
-    'Wann gibt es 2027 Halbjahreszeugnisse? In den meisten Ländern am Freitag, 29. Januar 2027. Sachsen folgt am 5. Februar, Nordrhein-Westfalen am 12. Februar und Bayern am 19. Februar; in Baden-Württemberg legt die Schule den Tag zwischen dem 1. und 10. Februar fest. Die Tabelle zeigt alle 16 Länder, jeweils mit amtlicher Quelle.',
+    'Wann gibt es 2027 Halbjahreszeugnisse? In den meisten Ländern am Freitag, 29. Januar 2027. Später sind [Sachsen](/ratgeber/halbjahreszeugnis-sachsen), [Nordrhein-Westfalen](/ratgeber/halbjahreszeugnis-nordrhein-westfalen) und [Bayern](/ratgeber/halbjahreszeugnis-bayern) dran, in [Baden-Württemberg](/ratgeber/halbjahreszeugnis-baden-wuerttemberg) legt die Schule den Tag fest. Wählen Sie in der Tabelle Ihr Bundesland: Auf seiner Seite stehen Termin, Ferien und Besonderheiten, mit amtlicher Quelle.',
     'Für viele Familien ist der Zeugnistag angespannt – oft angespannter, als nötig wäre. Denn das Halbjahreszeugnis wird häufig behandelt, als ginge es schon um Versetzung oder Schulwechsel. Meistens geht es darum noch nicht. Dieser Ratgeber erklärt, was ein Halbjahreszeugnis aussagt, was es nicht entscheidet – und wann es doch Gewicht hat. Schulrecht ist Ländersache; wo wir Beispiele nennen, geben wir an, für welches Land sie gelten.',
   ],
   sections: [
@@ -88,7 +88,7 @@ const body: RatgeberBody = {
         { type: 'zeugnisErinnerung' },
         {
           type: 'p',
-          text: 'Die Länder unterscheiden sich nicht nur im Datum: In Bayern heißt das Halbjahreszeugnis Zwischenzeugnis, in Baden-Württemberg und Sachsen gibt es Halbjahresinformationen, in Berlin und im Saarland endet das Halbjahr der Oberstufe früher. Das Wichtigste dazu steht auf der Seite des jeweiligen Landes.',
+          text: 'Die Länder unterscheiden sich nicht nur im Datum: In [Bayern](/ratgeber/halbjahreszeugnis-bayern) heißt das Halbjahreszeugnis Zwischenzeugnis, in [Baden-Württemberg](/ratgeber/halbjahreszeugnis-baden-wuerttemberg) und [Sachsen](/ratgeber/halbjahreszeugnis-sachsen) gibt es Halbjahresinformationen, in [Berlin](/ratgeber/halbjahreszeugnis-berlin) und im [Saarland](/ratgeber/halbjahreszeugnis-saarland) endet das Halbjahr der Oberstufe früher. Das Wichtigste dazu steht auf der Seite des jeweiligen Landes.',
         },
         {
           type: 'p',
@@ -184,7 +184,7 @@ const body: RatgeberBody = {
     {
       question: 'Wann gibt es 2027 Halbjahreszeugnisse?',
       answer:
-        'Das hängt vom Land ab. In den meisten Ländern am Freitag, 29. Januar 2027; in Sachsen am 5. Februar, in Nordrhein-Westfalen am 12. Februar und in Bayern am 19. Februar. In Baden-Württemberg legt die Schule den Tag zwischen dem 1. und 10. Februar fest. Für Hamburg und Mecklenburg-Vorpommern nennt die Schule den Tag.',
+        'Das hängt vom Land ab. In den meisten Ländern ist es Freitag, der 29. Januar 2027. Später sind [Sachsen](/ratgeber/halbjahreszeugnis-sachsen), [Nordrhein-Westfalen](/ratgeber/halbjahreszeugnis-nordrhein-westfalen) und [Bayern](/ratgeber/halbjahreszeugnis-bayern) dran, in [Baden-Württemberg](/ratgeber/halbjahreszeugnis-baden-wuerttemberg) legt die Schule den Tag fest; ebenso in [Hamburg](/ratgeber/halbjahreszeugnis-hamburg) und [Mecklenburg-Vorpommern](/ratgeber/halbjahreszeugnis-mecklenburg-vorpommern). Was in Ihrem Land gilt, steht auf seiner Seite.',
     },
     {
       question: 'Zählt das Halbjahreszeugnis für die Versetzung?',
